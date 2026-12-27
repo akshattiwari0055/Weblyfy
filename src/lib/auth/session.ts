@@ -146,6 +146,9 @@ export function resolveLandingRoute(ctx: AuthContext): string {
     if (ctx.activeRole === "waiter") {
       return "/staff/floor";
     }
+    if (ctx.activeRole === "cashier") {
+      return "/pos";
+    }
     return "/dashboard";
   }
 

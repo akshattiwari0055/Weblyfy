@@ -15,6 +15,7 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  Receipt,
   Search,
   Settings,
   Store,
@@ -51,6 +52,8 @@ const OWNER_NAV = [
   { label: "Live Floor", href: "/dashboard/floor", icon: LayoutGrid },
   { label: "Menus", href: "/dashboard/menu", icon: UtensilsCrossed },
   { label: "Kitchen Display", href: "/kitchen", icon: ChefHat },
+  { label: "POS Terminal", href: "/pos", icon: Store },
+  { label: "Billing & GST", href: "/dashboard/billing", icon: Receipt },
   { label: "Staff & Shifts", href: "/dashboard/staff", icon: Users },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];

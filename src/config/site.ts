@@ -57,10 +57,9 @@ export const DASHBOARD_NAV_ITEMS: NavItem[] = [
   {
     id: "pos",
     label: "POS & Billing",
-    href: "/overview?section=pos",
+    href: "/pos",
     icon: "receipt",
     requiredPermission: "operations:pos",
-    comingSoon: true,
   },
   {
     id: "team",

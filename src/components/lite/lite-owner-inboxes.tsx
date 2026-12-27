@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { WEEKDAY_NAMES } from "@/constants/lite";
 import { formatMoney } from "@/constants/ordering";
 import { cn } from "@/lib/utils/cn";
+import { broadcastLiteOrderUpdate } from "@/lib/utils/lite-realtime";
 import {
   markLiteOrderPaidAction,
   saveLiteBookingRulesAction,
@@ -62,6 +63,15 @@ export function LiteOrdersInbox({
   );
   const [showSettings, setShowSettings] = React.useState(false);
   const [busyId] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        React.startTransition(() => router.refresh());
+      }
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [router]);
   const [statusFilter, setStatusFilter] = React.useState<string>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
 
@@ -133,8 +143,13 @@ export function LiteOrdersInbox({
       if (!input || !input.trim()) return;
       reason = input.trim();
     }
+    const targetOrder = orders.find((o) => String(o.id) === orderId);
     React.startTransition(async () => {
       applyOrderPatch({ id: orderId, lite_status: nextStatus });
+      broadcastLiteOrderUpdate(
+        targetOrder?.order_token ? String(targetOrder.order_token) : null,
+        { lite_status: nextStatus }
+      );
       const res = await transitionLiteOrderStatusAction(orderId, nextStatus, reason);
       if (res.error) {
         toast.error(res.error);
@@ -147,8 +162,13 @@ export function LiteOrdersInbox({
   }
 
   async function handleMarkPaid(orderId: string) {
+    const targetOrder = orders.find((o) => String(o.id) === orderId);
     React.startTransition(async () => {
       applyOrderPatch({ id: orderId, payment_status: "paid" });
+      broadcastLiteOrderUpdate(
+        targetOrder?.order_token ? String(targetOrder.order_token) : null,
+        { payment_status: "paid" }
+      );
       const res = await markLiteOrderPaidAction(orderId);
       if (res.error) {
         toast.error(res.error);

@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 import { formatMoney } from "@/constants/ordering";
 import { cn } from "@/lib/utils/cn";
+import { broadcastLiteOrderUpdate } from "@/lib/utils/lite-realtime";
 import {
   getLiteAvailableSlotsAction,
   markLiteOrderPaidAction,
@@ -75,6 +76,10 @@ export function LiteOrderDetailView({
     }
     React.startTransition(async () => {
       setOptimisticSt(target);
+      broadcastLiteOrderUpdate(
+        order.order_token ? String(order.order_token) : null,
+        { lite_status: target }
+      );
       const res = await transitionLiteOrderStatusAction(id, target, reason);
       if (res.error) {
         toast.error(res.error);
@@ -89,6 +94,10 @@ export function LiteOrderDetailView({
   async function handleMarkPaid() {
     React.startTransition(async () => {
       setOptimisticPayStatus("paid");
+      broadcastLiteOrderUpdate(
+        order.order_token ? String(order.order_token) : null,
+        { payment_status: "paid" }
+      );
       const res = await markLiteOrderPaidAction(id);
       if (res.error) {
         toast.error(res.error);

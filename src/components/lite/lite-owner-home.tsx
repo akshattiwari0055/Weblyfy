@@ -24,6 +24,7 @@ import { isBusinessOpenNow } from "@/constants/business-page";
 import { formatMoney } from "@/constants/ordering";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
+import { broadcastLiteOrderUpdate } from "@/lib/utils/lite-realtime";
 import {
   transitionLiteBookingStatusAction,
   transitionLiteOrderStatusAction,
@@ -148,7 +149,14 @@ export function LiteOwnerHome({
         setConnected(status === "SUBSCRIBED");
       });
 
+    const fallbackPoll = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        React.startTransition(() => router.refresh());
+      }
+    }, 4000);
+
     return () => {
+      window.clearInterval(fallbackPoll);
       void supabase.removeChannel(channel);
     };
   }, [organisation.id, router, soundEnabled]);
@@ -183,8 +191,13 @@ export function LiteOwnerHome({
       }
       reason = input.trim();
     }
+    const targetOrder = orders.find((o) => String(o.id) === orderId);
     React.startTransition(async () => {
       applyOrderPatch({ id: orderId, lite_status: target });
+      broadcastLiteOrderUpdate(
+        targetOrder?.order_token ? String(targetOrder.order_token) : null,
+        { lite_status: target }
+      );
       const res = await transitionLiteOrderStatusAction(orderId, target, reason);
       if (res.error) {
         toast.error(res.error);

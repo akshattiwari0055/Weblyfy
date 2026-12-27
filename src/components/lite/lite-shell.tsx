@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
   CalendarCheck,
@@ -45,6 +45,7 @@ export function LiteShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const org = authContext.activeOrganisation;
   const orgName = org?.name ?? "My Business";
 
@@ -68,19 +69,22 @@ export function LiteShell({
       .on(
         "postgres_changes",
         {
-          event: "INSERT",
+          event: "*",
           schema: "public",
           table: "orders",
           filter: `organisation_id=eq.${org.id}`,
         },
         (payload) => {
-          playWhistleOrderSound();
-          const row = payload.new as { order_number?: string } | undefined;
-          toast.success(
-            row?.order_number
-              ? `New order ${row.order_number} received!`
-              : "New customer order received!"
-          );
+          if (payload.eventType === "INSERT") {
+            playWhistleOrderSound();
+            const row = payload.new as { order_number?: string } | undefined;
+            toast.success(
+              row?.order_number
+                ? `New order ${row.order_number} received!`
+                : "New customer order received!"
+            );
+          }
+          React.startTransition(() => router.refresh());
         }
       )
       .subscribe();
@@ -88,7 +92,7 @@ export function LiteShell({
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [org?.id]);
+  }, [org?.id, router]);
   const interactionMode = org?.interaction_mode ?? "ordering";
   const supportsOrdering = interactionMode === "ordering" || interactionMode === "both";
   const supportsBookings = interactionMode === "booking" || interactionMode === "both";

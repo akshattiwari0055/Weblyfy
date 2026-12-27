@@ -112,31 +112,62 @@ export function LiteOrderTracker({
   }, [order.order_token]);
 
   React.useEffect(() => {
-    const supabase = createSupabaseBrowserClient();
-    const poll = setInterval(refreshOrder, 15000);
-    if (!supabase) return () => clearInterval(poll);
+    const isFinal =
+      order.lite_status === "completed" ||
+      order.lite_status === "rejected" ||
+      order.lite_status === "cancelled";
 
-    const channel = supabase
-      .channel(`lite-order-${order.order_token}`)
+    const supabase = createSupabaseBrowserClient();
+    const poll = isFinal
+      ? null
+      : window.setInterval(() => {
+          if (document.visibilityState === "visible") {
+            void refreshOrder();
+          }
+        }, 1500);
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible" && !isFinal) {
+        void refreshOrder();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    if (!supabase) {
+      return () => {
+        if (poll) window.clearInterval(poll);
+        document.removeEventListener("visibilitychange", onVisibility);
+      };
+    }
+
+    const broadcastChannel = supabase
+      .channel(`lite-order-broadcast-${order.order_token}`)
       .on(
-        "postgres_changes",
-        {
-          event: "UPDATE",
-          schema: "public",
-          table: "orders",
-          filter: `order_token=eq.${order.order_token}`,
-        },
-        () => {
+        "broadcast",
+        { event: "status_update" },
+        ({ payload }: { payload: { lite_status?: string; payment_status?: string } }) => {
+          if (payload && (payload.lite_status || payload.payment_status)) {
+            setOrder((curr) => ({
+              ...curr,
+              ...(payload.lite_status
+                ? { lite_status: payload.lite_status as LiteOrderTrackingPayload["lite_status"] }
+                : {}),
+              ...(payload.payment_status
+                ? { payment_status: payload.payment_status as LiteOrderTrackingPayload["payment_status"] }
+                : {}),
+            }));
+          }
           void refreshOrder();
         }
       )
       .subscribe();
 
     return () => {
-      clearInterval(poll);
-      void supabase.removeChannel(channel);
+      if (poll) window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisibility);
+      void supabase.removeChannel(broadcastChannel);
     };
-  }, [order.order_token, refreshOrder]);
+  }, [order.order_token, order.lite_status, refreshOrder]);
 
   const steps = React.useMemo(() => {
     if (order.fulfilment_type === "delivery") {

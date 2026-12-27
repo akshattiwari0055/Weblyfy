@@ -130,6 +130,9 @@ export function LiteOrdersInbox({
   const [deliveryFee, setDeliveryFee] = React.useState(
     String((settings?.delivery_fee as number | undefined) ?? 0)
   );
+  const [packingCharge, setPackingCharge] = React.useState(
+    String((settings?.packing_charge as number | undefined) ?? 0)
+  );
   const [freeDeliveryAbove, setFreeDeliveryAbove] = React.useState(
     settings?.free_delivery_above != null ? String(settings.free_delivery_above) : ""
   );
@@ -209,6 +212,7 @@ export function LiteOrdersInbox({
       pickup_instructions: pickupInstructions,
       estimated_prep_minutes: Number(prepMinutes),
       delivery_fee: Number(deliveryFee),
+      packing_charge: Number(packingCharge),
       free_delivery_above: freeDeliveryAbove === "" ? null : Number(freeDeliveryAbove),
       service_area_cities: serviceCities,
       service_area_postal_codes: servicePostals,
@@ -297,6 +301,17 @@ export function LiteOrdersInbox({
                 step="0.01"
                 value={taxPct}
                 onChange={(e) => setTaxPct(e.target.value)}
+              />
+            </div>
+            <div className="space-y-1">
+              <Label>Packing Charge (INR)</Label>
+              <Input
+                type="number"
+                step="0.01"
+                min="0"
+                value={packingCharge}
+                onChange={(e) => setPackingCharge(e.target.value)}
+                placeholder="e.g. 10"
               />
             </div>
             <div className="space-y-1">

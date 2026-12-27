@@ -33,6 +33,7 @@ export const liteStorefrontCheckoutSchema = z
       .optional()
       .or(z.literal("")),
     specialInstructions: z.string().trim().max(500).optional(),
+    wantsPacking: z.boolean().optional().default(false),
     deliveryAddress: z
       .object({
         address: z.string().trim().max(300).optional(),
@@ -91,6 +92,7 @@ export const liteFulfilmentSettingsSchema = z.object({
   pickup_instructions: z.string().trim().max(400).optional().or(z.literal("")),
   estimated_prep_minutes: z.coerce.number().int().min(1).max(480),
   delivery_fee: z.coerce.number().min(0).max(10000),
+  packing_charge: z.coerce.number().min(0).max(5000).optional().default(0),
   free_delivery_above: z.preprocess(
     (v) => (v === "" || v === null || v === undefined ? null : Number(v)),
     z.number().min(0).max(100000).nullable()

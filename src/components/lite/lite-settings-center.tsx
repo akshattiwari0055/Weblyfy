@@ -175,6 +175,9 @@ export function LiteSettingsCenter({
   const [deliveryFee, setDeliveryFee] = React.useState(
     String((settings?.delivery_fee as number | undefined) ?? 0)
   );
+  const [packingCharge, setPackingCharge] = React.useState(
+    String((settings?.packing_charge as number | undefined) ?? 0)
+  );
   const [freeDeliveryAbove, setFreeDeliveryAbove] = React.useState(
     settings?.free_delivery_above != null
       ? String(settings.free_delivery_above)
@@ -280,6 +283,7 @@ export function LiteSettingsCenter({
       pickup_instructions: pickupInstructions,
       estimated_prep_minutes: Number(prepMinutes),
       delivery_fee: Number(deliveryFee),
+      packing_charge: Number(packingCharge),
       free_delivery_above:
         freeDeliveryAbove === "" ? null : Number(freeDeliveryAbove),
       tax_percentage: Number(taxPct),
@@ -626,6 +630,10 @@ export function LiteSettingsCenter({
             <div className="space-y-1">
               <Label>Delivery Fee (INR)</Label>
               <Input type="number" step="0.01" value={deliveryFee} onChange={(e) => setDeliveryFee(e.target.value)} />
+            </div>
+            <div className="space-y-1">
+              <Label>Packing Charge (INR)</Label>
+              <Input type="number" step="0.01" min="0" value={packingCharge} onChange={(e) => setPackingCharge(e.target.value)} placeholder="e.g. 10" />
             </div>
             <div className="space-y-1">
               <Label>Free Delivery Above (INR)</Label>

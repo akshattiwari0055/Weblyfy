@@ -132,6 +132,7 @@ export interface PublicBusinessPagePayload {
     pickup_instructions: string | null;
     estimated_prep_minutes: number;
     delivery_fee: number;
+    packing_charge?: number;
     free_delivery_above: number | null;
     service_area_cities: string[];
     service_area_postal_codes: string[];

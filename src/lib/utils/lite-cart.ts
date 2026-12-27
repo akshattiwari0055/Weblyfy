@@ -48,6 +48,8 @@ export function computeLiteCartTotals(params: {
   fulfilmentType?: "pickup" | "delivery" | "dine_in";
   deliveryFee?: number;
   freeDeliveryAbove?: number | null;
+  wantsPacking?: boolean;
+  packingCharge?: number;
 }) {
   const subtotal = Number(
     params.items
@@ -72,10 +74,13 @@ export function computeLiteCartTotals(params: {
     }
   }
 
-  const total = Number((subtotal + taxAmount + deliveryFee).toFixed(2));
+  const packingFee =
+    params.wantsPacking && subtotal > 0 ? Number((params.packingCharge ?? 0).toFixed(2)) : 0;
+
+  const total = Number((subtotal + taxAmount + deliveryFee + packingFee).toFixed(2));
   const itemCount = params.items.reduce((acc, item) => acc + item.quantity, 0);
 
-  return { subtotal, taxPercentage, taxAmount, deliveryFee, total, itemCount };
+  return { subtotal, taxPercentage, taxAmount, deliveryFee, packingFee, total, itemCount };
 }
 
 function getStorageKey(businessSlug: string) {

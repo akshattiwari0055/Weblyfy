@@ -18,6 +18,8 @@ export interface LiteOrderTrackingPayload {
   subtotal: number;
   tax_amount: number;
   delivery_fee: number;
+  packing_fee?: number;
+  wants_packing?: boolean;
   total_amount: number;
   currency: string;
   estimated_prep_minutes: number | null;

@@ -71,6 +71,7 @@ export function LiteCheckoutView({
   const [customerPhone, setCustomerPhone] = React.useState("");
   const [customerEmail, setCustomerEmail] = React.useState("");
   const [specialInstructions, setSpecialInstructions] = React.useState("");
+  const [wantsPacking, setWantsPacking] = React.useState(false);
   const [address, setAddress] = React.useState("");
   const [landmark, setLandmark] = React.useState("");
   const [city, setCity] = React.useState(business.city ?? "");
@@ -88,12 +89,15 @@ export function LiteCheckoutView({
     return () => window.clearTimeout(id);
   }, [business.slug]);
 
+  const packingCharge = Number(f?.packing_charge ?? 0);
   const totals = computeLiteCartTotals({
     items: cart,
     taxPercentage: f?.tax_percentage ?? 0,
     fulfilmentType,
     deliveryFee: f?.delivery_fee ?? 0,
     freeDeliveryAbove: f?.free_delivery_above ?? null,
+    wantsPacking,
+    packingCharge,
   });
 
   const onlineAvailable =
@@ -135,6 +139,7 @@ export function LiteCheckoutView({
         customerPhone,
         customerEmail,
         specialInstructions,
+        wantsPacking,
         deliveryAddress:
           fulfilmentType === "delivery"
             ? {
@@ -291,6 +296,18 @@ export function LiteCheckoutView({
                   </p>
                   {f?.pickup_instructions && <p>{f.pickup_instructions}</p>}
                 </div>
+              )}
+
+              {packingCharge > 0 && (
+                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-3 text-xs font-medium text-[#111827]">
+                  <span>Add Takeaway Packing (+{formatMoney(packingCharge)})</span>
+                  <input
+                    type="checkbox"
+                    checked={wantsPacking}
+                    onChange={(e) => setWantsPacking(e.target.checked)}
+                    className="h-4 w-4 accent-[#E62E4D]"
+                  />
+                </label>
               )}
             </section>
 
@@ -484,6 +501,12 @@ export function LiteCheckoutView({
                         ? "Free"
                         : formatMoney(totals.deliveryFee)}
                     </span>
+                  </div>
+                )}
+                {totals.packingFee > 0 && (
+                  <div className="flex justify-between text-[#64748B]">
+                    <span>Packing Charge</span>
+                    <span>{formatMoney(totals.packingFee)}</span>
                   </div>
                 )}
                 <div className="flex justify-between border-t border-[#E5E7EB] pt-2 text-base font-bold text-[#111827]">

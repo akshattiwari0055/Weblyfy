@@ -108,6 +108,7 @@ export async function placeLiteStorefrontOrderAction(
     p_special_instructions: parsed.data.specialInstructions || null,
     p_delivery_address: deliveryPayload,
     p_items: parsed.data.items,
+    p_wants_packing: Boolean(parsed.data.wantsPacking),
   });
 
   if (error || !data) {
@@ -438,6 +439,7 @@ export async function saveLiteFulfilmentSettingsAction(raw: unknown) {
       pickup_instructions: parsed.data.pickup_instructions || null,
       estimated_prep_minutes: parsed.data.estimated_prep_minutes,
       delivery_fee: parsed.data.delivery_fee,
+      packing_charge: parsed.data.packing_charge ?? 0,
       free_delivery_above: parsed.data.free_delivery_above,
       service_area_cities: cities,
       service_area_postal_codes: postalCodes,

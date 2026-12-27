@@ -343,6 +343,12 @@ export function LiteOrderTracker({
                 <span>{formatMoney(Number(order.delivery_fee))}</span>
               </div>
             )}
+            {Number(order.packing_fee ?? 0) > 0 && (
+              <div className="flex justify-between">
+                <span>Packing Charge</span>
+                <span>{formatMoney(Number(order.packing_fee))}</span>
+              </div>
+            )}
             <div className="flex justify-between pt-1 text-sm font-bold text-[#111827]">
               <span>Total</span>
               <span>{formatMoney(Number(order.total_amount))}</span>

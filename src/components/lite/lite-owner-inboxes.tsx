@@ -1,12 +1,14 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   CalendarCheck,
   Check,
   Clock,
   CreditCard,
+  Search,
   Settings2,
   ShoppingBag,
   Truck,
@@ -40,6 +42,25 @@ export function LiteOrdersInbox({
   const router = useRouter();
   const [showSettings, setShowSettings] = React.useState(false);
   const [busyId, setBusyId] = React.useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = React.useState<string>("all");
+  const [searchQuery, setSearchQuery] = React.useState("");
+
+  const filteredOrders = React.useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return orders.filter((o) => {
+      const st = String(o.lite_status ?? "new");
+      if (statusFilter !== "all" && st !== statusFilter) return false;
+      if (
+        q &&
+        !String(o.order_number ?? "").toLowerCase().includes(q) &&
+        !String(o.customer_name ?? "").toLowerCase().includes(q) &&
+        !String(o.customer_phone ?? "").toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [orders, searchQuery, statusFilter]);
 
   const [pickupEnabled, setPickupEnabled] = React.useState(
     (settings?.pickup_enabled as boolean | undefined) ?? true
@@ -86,8 +107,14 @@ export function LiteOrdersInbox({
   );
 
   async function handleStatus(orderId: string, nextStatus: string) {
+    let reason: string | undefined;
+    if (nextStatus === "rejected" || nextStatus === "cancelled") {
+      const input = window.prompt(`Reason for ${nextStatus}:`);
+      if (!input || !input.trim()) return;
+      reason = input.trim();
+    }
     setBusyId(orderId);
-    const res = await transitionLiteOrderStatusAction(orderId, nextStatus);
+    const res = await transitionLiteOrderStatusAction(orderId, nextStatus, reason);
     setBusyId(null);
     if (res.error) {
       toast.error(res.error);
@@ -294,17 +321,57 @@ export function LiteOrdersInbox({
         </form>
       )}
 
-      {orders.length === 0 ? (
+      {/* Search & Status Filters */}
+      <div className="space-y-3">
+        <div className="relative max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+          <Input
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search order #, name, or phone..."
+            className="h-9 bg-white pl-9 text-xs"
+          />
+        </div>
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {[
+            "all",
+            "new",
+            "accepted",
+            "preparing",
+            "ready",
+            ...(deliveryEnabled ? ["out_for_delivery"] : []),
+            "completed",
+            "rejected",
+            "cancelled",
+          ].map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStatusFilter(st)}
+              className={cn(
+                "shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition",
+                statusFilter === st
+                  ? "bg-[#111827] text-white"
+                  : "border border-[#E5E7EB] bg-white text-[#64748B]"
+              )}
+            >
+              {st.replace(/_/g, " ")}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {filteredOrders.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#E5E7EB] bg-white p-12 text-center space-y-2">
           <ShoppingBag className="mx-auto h-9 w-9 text-[#94A3B8]" />
-          <p className="text-sm font-semibold text-[#111827]">No orders yet</p>
+          <p className="text-sm font-semibold text-[#111827]">No matching orders</p>
           <p className="text-xs text-[#64748B]">
             Share your business QR code so customers can place orders.
           </p>
         </div>
       ) : (
         <div className="space-y-3">
-          {orders.map((o) => {
+          {filteredOrders.map((o) => {
             const id = String(o.id);
             const st = String(o.lite_status ?? "new");
             const fulfilment = String(o.fulfilment_type ?? "pickup");
@@ -318,9 +385,9 @@ export function LiteOrdersInbox({
                 className="rounded-2xl border border-[#E5E7EB] bg-white p-5 space-y-3"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
+                  <Link href={`/dashboard/lite/orders/${id}`} className="group">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-[#111827]">
+                      <span className="text-sm font-bold text-[#111827] group-hover:underline">
                         #{String(o.order_number)}
                       </span>
                       <Badge variant="outline" className="capitalize text-xs">
@@ -334,7 +401,7 @@ export function LiteOrdersInbox({
                       {String(o.customer_name ?? "Customer")} •{" "}
                       {String(o.customer_phone ?? "")}
                     </p>
-                  </div>
+                  </Link>
 
                   <div className="text-right">
                     <p className="text-base font-bold text-[#111827]">
@@ -537,8 +604,14 @@ export function LiteBookingsInbox({
   }
 
   async function handleTransition(bookingId: string, nextStatus: string) {
+    let reason: string | undefined;
+    if (nextStatus === "rejected" || nextStatus === "cancelled") {
+      const input = window.prompt(`Reason for ${nextStatus}:`);
+      if (!input || !input.trim()) return;
+      reason = input.trim();
+    }
     setBusyId(bookingId);
-    const res = await transitionLiteBookingStatusAction(bookingId, nextStatus);
+    const res = await transitionLiteBookingStatusAction(bookingId, nextStatus, reason);
     setBusyId(null);
     if (res.error) {
       toast.error(res.error);
@@ -719,9 +792,9 @@ export function LiteBookingsInbox({
                 className="rounded-2xl border border-[#E5E7EB] bg-white p-5 space-y-3"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
+                  <Link href={`/dashboard/lite/bookings/${id}`} className="group">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-[#111827]">
+                      <span className="text-sm font-bold text-[#111827] group-hover:underline">
                         #{String(b.booking_number)} — {String(b.service_name_snapshot)}
                       </span>
                       <Badge variant="outline" className="capitalize text-xs">
@@ -731,7 +804,7 @@ export function LiteBookingsInbox({
                     <p className="mt-1 text-xs text-[#64748B]">
                       {String(b.customer_name)} • {String(b.customer_phone)}
                     </p>
-                  </div>
+                  </Link>
                   <div className="text-right text-xs text-[#111827]">
                     <p className="font-bold">
                       {String(b.booking_date)} • {String(b.slot_start_time)} –{" "}

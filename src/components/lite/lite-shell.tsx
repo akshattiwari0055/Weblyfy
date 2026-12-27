@@ -4,12 +4,15 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Bell,
   CalendarCheck,
+  History,
   Home,
   LogOut,
   Package,
   ShoppingBag,
   Store,
+  Users,
 } from "lucide-react";
 import type { AuthContext } from "@/lib/auth/session";
 import { cn } from "@/lib/utils/cn";
@@ -19,8 +22,19 @@ const LITE_NAV = [
   { label: "Home", href: "/dashboard/lite", icon: Home },
   { label: "Orders", href: "/dashboard/lite/orders", icon: ShoppingBag },
   { label: "Bookings", href: "/dashboard/lite/bookings", icon: CalendarCheck },
+  { label: "History", href: "/dashboard/lite/history", icon: History },
+  { label: "Customers", href: "/dashboard/lite/customers", icon: Users },
+  { label: "Notifications", href: "/dashboard/lite/notifications", icon: Bell },
   { label: "Products", href: "/dashboard/business-page/catalogue", icon: Package },
   { label: "My Business", href: "/dashboard/business-page", icon: Store },
+];
+
+const MOBILE_NAV = [
+  { label: "Home", href: "/dashboard/lite", icon: Home },
+  { label: "Orders", href: "/dashboard/lite/orders", icon: ShoppingBag },
+  { label: "Bookings", href: "/dashboard/lite/bookings", icon: CalendarCheck },
+  { label: "Products", href: "/dashboard/business-page/catalogue", icon: Package },
+  { label: "Business", href: "/dashboard/business-page", icon: Store },
 ];
 
 export function LiteShell({
@@ -34,15 +48,17 @@ export function LiteShell({
   const orgName = authContext.activeOrganisation?.name ?? "My Business";
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#111827] pb-20 md:pb-0 md:flex">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#111827] dark:bg-[#0B0F19] dark:text-[#F8FAFC] pb-20 md:pb-0 md:flex">
       {/* Desktop Compact Sidebar */}
-      <aside className="hidden md:flex md:w-60 md:flex-col md:border-r md:border-[#E5E7EB] md:bg-white">
-        <div className="flex h-16 items-center gap-2 border-b border-[#E5E7EB] px-5">
+      <aside className="hidden md:flex md:w-60 md:flex-col md:border-r md:border-[#E5E7EB] dark:md:border-[#263244] md:bg-white dark:md:bg-[#111827]">
+        <div className="flex h-16 items-center gap-2 border-b border-[#E5E7EB] dark:border-[#263244] px-5">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E62E4D] font-bold text-white">
             W
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-[#111827]">WEBLYFY</p>
+            <p className="truncate text-sm font-bold text-[#111827] dark:text-[#F8FAFC]">
+              WEBLYFY
+            </p>
             <p className="text-[10px] font-semibold uppercase tracking-wider text-[#E62E4D]">
               Lite
             </p>
@@ -63,8 +79,8 @@ export function LiteShell({
                 className={cn(
                   "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
                   active
-                    ? "bg-[#FFF1F3] text-[#E62E4D] font-semibold"
-                    : "text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#111827]"
+                    ? "bg-[#FFF1F3] text-[#E62E4D] font-semibold dark:bg-[#E62E4D]/15"
+                    : "text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:bg-[#182131] dark:hover:text-[#F8FAFC]"
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -74,11 +90,11 @@ export function LiteShell({
           })}
         </nav>
 
-        <div className="border-t border-[#E5E7EB] p-3">
+        <div className="border-t border-[#E5E7EB] dark:border-[#263244] p-3">
           <form action={signOutAction}>
             <button
               type="submit"
-              className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#111827]"
+              className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:bg-[#182131] dark:hover:text-[#F8FAFC]"
             >
               <LogOut className="h-4 w-4" />
               <span>Sign Out</span>
@@ -89,30 +105,41 @@ export function LiteShell({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#E5E7EB] bg-white px-4 md:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] px-4 md:px-6">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E62E4D] text-xs font-bold text-white md:hidden">
               W
             </span>
-            <p className="truncate text-sm font-semibold text-[#111827]">{orgName}</p>
+            <p className="truncate text-sm font-semibold text-[#111827] dark:text-[#F8FAFC]">
+              {orgName}
+            </p>
           </div>
-          <form action={signOutAction} className="md:hidden">
-            <button
-              type="submit"
-              className="rounded-lg p-1.5 text-[#64748B] hover:text-[#111827]"
-              aria-label="Sign out"
+          <div className="flex items-center gap-2">
+            <Link
+              href="/dashboard/lite/notifications"
+              className="rounded-lg p-1.5 text-[#64748B] hover:text-[#111827] dark:text-[#94A3B8] md:hidden"
+              aria-label="Notifications"
             >
-              <LogOut className="h-4 w-4" />
-            </button>
-          </form>
+              <Bell className="h-4 w-4" />
+            </Link>
+            <form action={signOutAction} className="md:hidden">
+              <button
+                type="submit"
+                className="rounded-lg p-1.5 text-[#64748B] hover:text-[#111827] dark:text-[#94A3B8]"
+                aria-label="Sign out"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </form>
+          </div>
         </header>
 
         <main className="flex-1 p-4 md:p-6">{children}</main>
       </div>
 
-      {/* Mobile Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-[#E5E7EB] bg-white md:hidden">
-        {LITE_NAV.map((item) => {
+      {/* Mobile Fixed Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] md:hidden">
+        {MOBILE_NAV.map((item) => {
           const active =
             item.href === "/dashboard/lite"
               ? pathname === item.href
@@ -124,7 +151,9 @@ export function LiteShell({
               href={item.href}
               className={cn(
                 "flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium",
-                active ? "text-[#E62E4D]" : "text-[#64748B]"
+                active
+                  ? "text-[#E62E4D]"
+                  : "text-[#64748B] dark:text-[#94A3B8]"
               )}
             >
               <Icon className="h-4 w-4" />

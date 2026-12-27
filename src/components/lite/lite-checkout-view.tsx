@@ -258,34 +258,87 @@ export function LiteCheckoutView({
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Fulfilment Option */}
             <section className="rounded-2xl border border-[#E5E7EB] bg-white p-5 space-y-3">
-              <h2 className="text-sm font-bold text-[#111827]">Fulfilment Option</h2>
-              <div className="grid gap-2 sm:grid-cols-3">
-                {availableFulfilments.map((opt) => {
-                  const active = fulfilmentType === opt;
-                  const label =
-                    opt === "pickup"
-                      ? "Pickup at Shop"
-                      : opt === "delivery"
-                        ? "Local Delivery"
-                        : "Dine-in";
-                  const Icon = opt === "delivery" ? Truck : Store;
-                  return (
+              <h2 className="text-sm font-bold text-[#111827]">
+                Choose How You Want Your Order
+              </h2>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {(f?.pickup_enabled ?? true) && (
+                  <>
                     <button
-                      key={opt}
                       type="button"
-                      onClick={() => setFulfilmentType(opt)}
+                      onClick={() => {
+                        setFulfilmentType("pickup");
+                        setWantsPacking(false);
+                      }}
                       className={cn(
-                        "flex items-center gap-2 rounded-xl border p-3 text-left text-xs font-semibold transition",
-                        active
-                          ? "border-[#111827] bg-[#F8FAFC] text-[#111827]"
-                          : "border-[#E5E7EB] text-[#64748B]"
+                        "flex items-start gap-2.5 rounded-xl border p-3.5 text-left transition",
+                        fulfilmentType === "pickup" && !wantsPacking
+                          ? "border-[#E62E4D] bg-[#FFF1F3] text-[#111827] ring-1 ring-[#E62E4D]"
+                          : "border-[#E5E7EB] text-[#64748B] hover:border-[#CBD5E1]"
                       )}
                     >
-                      <Icon className="h-4 w-4 shrink-0" />
-                      {label}
+                      <Store className="mt-0.5 h-4 w-4 shrink-0 text-[#E62E4D]" />
+                      <div>
+                        <p className="text-xs font-bold text-[#111827]">Eat at Shop</p>
+                        <p className="text-[11px] text-[#64748B]">
+                          Have it here • No packing fee
+                        </p>
+                      </div>
                     </button>
-                  );
-                })}
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFulfilmentType("pickup");
+                        setWantsPacking(true);
+                      }}
+                      className={cn(
+                        "flex items-start gap-2.5 rounded-xl border p-3.5 text-left transition",
+                        fulfilmentType === "pickup" && wantsPacking
+                          ? "border-[#E62E4D] bg-[#FFF1F3] text-[#111827] ring-1 ring-[#E62E4D]"
+                          : "border-[#E5E7EB] text-[#64748B] hover:border-[#CBD5E1]"
+                      )}
+                    >
+                      <Store className="mt-0.5 h-4 w-4 shrink-0 text-[#E62E4D]" />
+                      <div>
+                        <p className="text-xs font-bold text-[#111827]">
+                          Takeaway (Packing)
+                        </p>
+                        <p className="text-[11px] text-[#64748B]">
+                          {packingCharge > 0
+                            ? `Packed to go • +${formatMoney(packingCharge)} packing`
+                            : "Packed to go"}
+                        </p>
+                      </div>
+                    </button>
+                  </>
+                )}
+
+                {f?.delivery_enabled && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFulfilmentType("delivery");
+                      setWantsPacking(packingCharge > 0);
+                    }}
+                    className={cn(
+                      "flex items-start gap-2.5 rounded-xl border p-3.5 text-left transition",
+                      fulfilmentType === "delivery"
+                        ? "border-[#E62E4D] bg-[#FFF1F3] text-[#111827] ring-1 ring-[#E62E4D]"
+                        : "border-[#E5E7EB] text-[#64748B] hover:border-[#CBD5E1]"
+                    )}
+                  >
+                    <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[#E62E4D]" />
+                    <div>
+                      <p className="text-xs font-bold text-[#111827]">Local Delivery</p>
+                      <p className="text-[11px] text-[#64748B]">
+                        {packingCharge > 0
+                          ? `Delivered • +${formatMoney(packingCharge)} packing`
+                          : "Delivered to your address"}
+                      </p>
+                    </div>
+                  </button>
+                )}
               </div>
 
               {fulfilmentType === "pickup" && (
@@ -296,18 +349,6 @@ export function LiteCheckoutView({
                   </p>
                   {f?.pickup_instructions && <p>{f.pickup_instructions}</p>}
                 </div>
-              )}
-
-              {packingCharge > 0 && (
-                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-3 text-xs font-medium text-[#111827]">
-                  <span>Add Takeaway Packing (+{formatMoney(packingCharge)})</span>
-                  <input
-                    type="checkbox"
-                    checked={wantsPacking}
-                    onChange={(e) => setWantsPacking(e.target.checked)}
-                    className="h-4 w-4 accent-[#E62E4D]"
-                  />
-                </label>
               )}
             </section>
 

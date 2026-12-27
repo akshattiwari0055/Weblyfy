@@ -10,6 +10,7 @@ import {
   Check,
   ChefHat,
   ChevronsUpDown,
+  CreditCard,
   LayoutDashboard,
   LayoutGrid,
   LogOut,
@@ -62,6 +63,7 @@ const OWNER_NAV = [
   { label: "Feedback", href: "/dashboard/feedback", icon: MessageSquare },
   { label: "Marketing", href: "/dashboard/marketing", icon: Megaphone },
   { label: "Staff & Shifts", href: "/dashboard/staff", icon: Users },
+  { label: "Subscription", href: "/dashboard/subscription", icon: CreditCard },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 

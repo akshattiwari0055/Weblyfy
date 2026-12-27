@@ -1,128 +1,152 @@
-import type { Metadata } from "next";
-import { AlertCircle, CreditCard } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { DEMO_SUBSCRIPTIONS } from "@/constants/admin-demo";
+import Link from "next/link";
+import { CreditCard, Clock, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { getAdminSaaSBillingData } from "@/services/subscription-service";
+import { formatMoney } from "@/constants/ordering";
 
-export const metadata: Metadata = {
-  title: "Subscriptions",
+export const dynamic = "force-dynamic";
+
+const STATUS_BADGE: Record<string, string> = {
+  active: "bg-emerald-50 text-emerald-700",
+  trialing: "bg-sky-50 text-sky-700",
+  past_due: "bg-amber-50 text-amber-700",
+  pending: "bg-slate-100 text-slate-700",
+  cancelled: "bg-rose-50 text-rose-700",
+  suspended: "bg-rose-50 text-rose-700",
+  expired: "bg-slate-100 text-slate-600",
 };
 
-export default function AdminSubscriptionsPage() {
-  const total = DEMO_SUBSCRIPTIONS.length;
-  const active = DEMO_SUBSCRIPTIONS.filter((s) => s.status === "Active").length;
-  const trial = DEMO_SUBSCRIPTIONS.filter((s) => s.status === "Trial").length;
-  const expired = DEMO_SUBSCRIPTIONS.filter(
-    (s) => s.status === "Expired"
-  ).length;
-  const mrr = DEMO_SUBSCRIPTIONS.filter((s) => s.status === "Active").reduce(
-    (sum, s) => sum + s.amountInr,
-    0
-  );
+export default async function AdminSubscriptionsPage() {
+  const data = await getAdminSaaSBillingData();
+  const subs = data.subscriptions;
 
-  const summary = [
-    { label: "Total Subscriptions", value: total.toString() },
-    { label: "Active Subscriptions", value: active.toString() },
-    { label: "Trial Subscriptions", value: trial.toString() },
-    { label: "Expired Subscriptions", value: expired.toString() },
-    {
-      label: "Monthly Recurring Revenue",
-      value: `₹${mrr.toLocaleString("en-IN")}`,
-    },
-  ];
+  const activeCount = subs.filter((s) => s.subscription_status === "active").length;
+  const trialCount = subs.filter((s) => s.subscription_status === "trialing").length;
+  const pastDueCount = subs.filter((s) => s.subscription_status === "past_due").length;
+  const mrr = subs
+    .filter((s) => s.subscription_status === "active")
+    .reduce(
+      (sum, s) =>
+        sum +
+        (s.billing_interval === "annual"
+          ? Math.round((s.annual_price ?? 0) / 12)
+          : s.monthly_price ?? 0),
+      0
+    );
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          Subscriptions &amp; Billing
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Monitor SaaS plan distribution and recurring revenue across
-          organisations.
-        </p>
-      </div>
-
-      <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-800 dark:text-amber-200">
-        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-semibold">
-            Demo Billing Preview — Payment Gateway Integration Pending
-          </p>
-          <p className="mt-0.5 opacity-90">
-            Subscription records below are clearly labelled demo data. Live
-            billing requires Stripe/Razorpay webhook tables and{" "}
-            <code className="font-mono">organisation_subscriptions</code>{" "}
-            persistence in a future module.
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+            Platform Subscriptions
+          </h1>
+          <p className="mt-1 text-sm text-[#64748B]">
+            Live SaaS subscriptions across all Weblyfy restaurant &amp; hotel organisations.
           </p>
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {summary.map((item) => (
-          <div
-            key={item.label}
-            className="rounded-xl border border-border bg-surface p-4 shadow-2xs"
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/admin/plans"
+            className="rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2 text-xs font-semibold text-[#111827] hover:bg-[#F8FAFC]"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">{item.label}</span>
-              <CreditCard className="h-3.5 w-3.5 text-accent" />
-            </div>
-            <p className="mt-2 font-mono text-xl font-semibold text-foreground">
-              {item.value}
-            </p>
-          </div>
-        ))}
+            Manage Plans
+          </Link>
+          <Link
+            href="/admin/revenue"
+            className="rounded-lg bg-[#E62E4D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D12240]"
+          >
+            Revenue Dashboard
+          </Link>
+        </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xs">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-border bg-muted/50 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              <tr>
-                <th className="px-4 py-3">Organisation</th>
-                <th className="px-4 py-3">Plan</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Start Date</th>
-                <th className="px-4 py-3">Renewal Date</th>
-                <th className="px-4 py-3 text-right">Amount</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {DEMO_SUBSCRIPTIONS.map((sub) => (
-                <tr key={sub.id} className="hover:bg-muted/40">
-                  <td className="px-4 py-3.5 font-medium text-foreground">
-                    {sub.organisation}
-                  </td>
-                  <td className="px-4 py-3.5 text-muted-foreground">
-                    {sub.plan}
-                  </td>
-                  <td className="px-4 py-3.5">
-                    <Badge
-                      variant={
-                        sub.status === "Active"
-                          ? "success"
-                          : sub.status === "Trial"
-                          ? "warning"
-                          : "destructive"
-                      }
-                    >
-                      {sub.status}
-                    </Badge>
-                  </td>
-                  <td className="px-4 py-3.5 font-mono text-muted-foreground">
-                    {sub.startDate}
-                  </td>
-                  <td className="px-4 py-3.5 font-mono text-muted-foreground">
-                    {sub.renewalDate}
-                  </td>
-                  <td className="px-4 py-3.5 text-right font-mono font-medium text-foreground">
-                    ₹{sub.amountInr.toLocaleString("en-IN")}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5">
+          <div className="flex items-center justify-between text-xs text-[#64748B]">
+            <span>Monthly Recurring Revenue</span>
+            <CreditCard className="h-4 w-4 text-[#E62E4D]" />
+          </div>
+          <p className="mt-2 text-2xl font-bold text-[#111827]">{formatMoney(mrr)}</p>
         </div>
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5">
+          <div className="flex items-center justify-between text-xs text-[#64748B]">
+            <span>Active Paid</span>
+            <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
+          </div>
+          <p className="mt-2 text-2xl font-bold text-[#111827]">{activeCount}</p>
+        </div>
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5">
+          <div className="flex items-center justify-between text-xs text-[#64748B]">
+            <span>Active Trials</span>
+            <Clock className="h-4 w-4 text-sky-500" />
+          </div>
+          <p className="mt-2 text-2xl font-bold text-[#111827]">{trialCount}</p>
+        </div>
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5">
+          <div className="flex items-center justify-between text-xs text-[#64748B]">
+            <span>Past Due</span>
+            <AlertTriangle className="h-4 w-4 text-amber-500" />
+          </div>
+          <p className="mt-2 text-2xl font-bold text-[#111827]">{pastDueCount}</p>
+        </div>
+      </div>
+
+      <div className="rounded-xl border border-[#E5E7EB] bg-white">
+        {subs.length === 0 ? (
+          <div className="p-12 text-center text-sm text-[#64748B]">
+            No organisation subscriptions recorded yet.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-[#E5E7EB] bg-[#F8FAFC] text-xs uppercase text-[#64748B]">
+                <tr>
+                  <th className="px-5 py-3">Organisation</th>
+                  <th className="px-5 py-3">Plan</th>
+                  <th className="px-5 py-3">Interval</th>
+                  <th className="px-5 py-3">Status</th>
+                  <th className="px-5 py-3">Period End</th>
+                  <th className="px-5 py-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E7EB]">
+                {subs.map((s) => (
+                  <tr key={s.id} className="hover:bg-[#F8FAFC]">
+                    <td className="px-5 py-3 font-medium text-[#111827]">
+                      {s.organisation_name}
+                    </td>
+                    <td className="px-5 py-3 text-[#111827]">{s.plan_name}</td>
+                    <td className="px-5 py-3 capitalize text-[#64748B]">
+                      {s.billing_interval}
+                    </td>
+                    <td className="px-5 py-3">
+                      <span
+                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
+                          STATUS_BADGE[s.subscription_status] ?? "bg-slate-100 text-slate-700"
+                        }`}
+                      >
+                        {s.subscription_status.replace(/_/g, " ")}
+                      </span>
+                    </td>
+                    <td className="px-5 py-3 text-[#64748B]">
+                      {s.current_period_end
+                        ? new Date(s.current_period_end).toLocaleDateString("en-IN")
+                        : "—"}
+                    </td>
+                    <td className="px-5 py-3">
+                      <Link
+                        href={`/admin/subscriptions/${s.id}`}
+                        className="text-xs font-semibold text-[#E62E4D] hover:underline"
+                      >
+                        View Details
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -21,42 +21,69 @@ export function unlockKitchenAudio(): boolean {
   return Boolean(ctx);
 }
 
+function triggerRingTones(
+  ctx: AudioContext,
+  kind: "new_order" | "urgent" | "ready",
+  volumePercent: number
+): void {
+  const gainLevel = Math.max(0.05, Math.min(1, volumePercent / 100)) * 0.85;
+  const now = ctx.currentTime;
+
+  const notes =
+    kind === "new_order"
+      ? [880, 1174.66, 880, 1174.66, 1318.51]
+      : kind === "urgent"
+        ? [783.99, 1046.5, 783.99, 1046.5]
+        : [659.25, 987.77];
+
+  const step = kind === "new_order" ? 0.16 : 0.14;
+  const duration = kind === "new_order" ? 0.32 : 0.22;
+
+  notes.forEach((freq, idx) => {
+    const startAt = now + idx * step;
+    const osc = ctx.createOscillator();
+    const overtone = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, startAt);
+
+    overtone.type = "sine";
+    overtone.frequency.setValueAtTime(freq * 2, startAt);
+
+    gain.gain.setValueAtTime(0.001, startAt);
+    gain.gain.exponentialRampToValueAtTime(gainLevel, startAt + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+    osc.connect(gain);
+    overtone.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(startAt);
+    overtone.start(startAt);
+    osc.stop(startAt + duration + 0.02);
+    overtone.stop(startAt + duration + 0.02);
+  });
+}
+
 export function playKitchenChime(
   kind: "new_order" | "urgent" | "ready",
   volumePercent = 80
 ): void {
   const ctx = getAudioContext();
-  if (!ctx || ctx.state !== "running") return;
+  if (!ctx) return;
 
-  const gainLevel = Math.max(0.02, Math.min(1, volumePercent / 100)) * 0.28;
-  const now = ctx.currentTime;
+  if (ctx.state === "running") {
+    triggerRingTones(ctx, kind, volumePercent);
+    return;
+  }
 
-  const notes =
-    kind === "new_order"
-      ? [659.25, 880]
-      : kind === "urgent"
-        ? [523.25, 523.25, 783.99]
-        : [587.33, 783.99];
-
-  notes.forEach((freq, idx) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = kind === "urgent" ? "triangle" : "sine";
-    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-
-    gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-    gain.gain.exponentialRampToValueAtTime(
-      gainLevel,
-      now + idx * 0.14 + 0.02
-    );
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      now + idx * 0.14 + 0.18
-    );
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now + idx * 0.14);
-    osc.stop(now + idx * 0.14 + 0.2);
-  });
+  void ctx
+    .resume()
+    .then(() => {
+      if (ctx.state === "running") {
+        triggerRingTones(ctx, kind, volumePercent);
+      }
+    })
+    .catch(() => {});
 }

@@ -207,7 +207,7 @@ export function ApplicantStatusView({
 
             {app.status === "approved" && (
               <Button asChild>
-                <Link href="/overview">
+                <Link href="/dashboard">
                   Open Owner Dashboard
                   <ArrowRight className="h-4 w-4" />
                 </Link>

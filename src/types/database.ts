@@ -195,6 +195,35 @@ export interface Organisation {
   organisation_type: OrganisationType;
   status: OrganisationStatus;
   logo_url: string | null;
+  legal_name?: string | null;
+  description?: string | null;
+  category?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  website?: string | null;
+  year_established?: number | null;
+  country?: string | null;
+  state?: string | null;
+  city?: string | null;
+  full_address?: string | null;
+  postal_code?: string | null;
+  gst_number?: string | null;
+  fssai_number?: string | null;
+  registration_number?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrganisationBranding {
+  id: string;
+  organisation_id: string;
+  logo_url: string | null;
+  cover_image_url: string | null;
+  primary_color: string;
+  secondary_color: string;
+  instagram_url: string | null;
+  facebook_url: string | null;
+  twitter_url: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -218,13 +247,52 @@ export interface RestaurantOutlet {
   organisation_id: string;
   name: string;
   slug: string;
+  outlet_type?: string;
+  description?: string | null;
+  email?: string | null;
   address: string | null;
   city: string | null;
   state: string | null;
   country: string | null;
+  postal_code?: string | null;
   timezone: string;
   phone: string | null;
+  opening_hours_summary?: string | null;
+  table_count?: number | null;
+  logo_url?: string | null;
+  cover_image_url?: string | null;
+  accent_color?: string | null;
   status: OutletStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OutletTimeSlot {
+  open: string;
+  close: string;
+}
+
+export interface OutletBusinessHour {
+  id: string;
+  outlet_id: string;
+  day_of_week: number;
+  is_open: boolean;
+  slots: OutletTimeSlot[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OutletSettings {
+  id: string;
+  outlet_id: string;
+  default_currency: string;
+  timezone: string;
+  language: string;
+  tax_percentage: number;
+  tax_label: string;
+  service_charge_enabled: boolean;
+  service_charge_percentage: number;
+  special_closed_dates: string[];
   created_at: string;
   updated_at: string;
 }

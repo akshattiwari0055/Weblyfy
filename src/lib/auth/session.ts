@@ -11,6 +11,7 @@ import type {
 } from "@/types/database";
 
 export const ACTIVE_ORG_COOKIE = "weblyfy_active_org_id";
+export const ACTIVE_OUTLET_COOKIE = "weblyfy_active_outlet_id";
 
 export interface AuthContext {
   userId: string;
@@ -22,6 +23,7 @@ export interface AuthContext {
   activeOrganisation: Organisation | null;
   activeRole: PlatformRole | null;
   outlets: RestaurantOutlet[];
+  activeOutlet: RestaurantOutlet | null;
 }
 
 export function hasPermission(
@@ -97,6 +99,10 @@ export async function getAuthContext(): Promise<AuthContext | null> {
     outlets = (outletsData as RestaurantOutlet[] | null) ?? [];
   }
 
+  const cookieOutletId = cookieStore.get(ACTIVE_OUTLET_COOKIE)?.value;
+  const activeOutlet =
+    outlets.find((o) => o.id === cookieOutletId) ?? outlets[0] ?? null;
+
   return {
     userId: user.id,
     email: user.email ?? profile?.email ?? "",
@@ -107,6 +113,7 @@ export async function getAuthContext(): Promise<AuthContext | null> {
     activeOrganisation,
     activeRole,
     outlets,
+    activeOutlet,
   };
 }
 

@@ -19,6 +19,7 @@ import { WEEKDAY_NAMES } from "@/constants/lite";
 import { formatMoney } from "@/constants/ordering";
 import { cn } from "@/lib/utils/cn";
 import { broadcastLiteOrderUpdate } from "@/lib/utils/lite-realtime";
+import { playWhistleOrderSound } from "@/lib/utils/ui-sound";
 import {
   markLiteOrderPaidAction,
   saveLiteBookingRulesAction,
@@ -63,6 +64,25 @@ export function LiteOrdersInbox({
   );
   const [showSettings, setShowSettings] = React.useState(false);
   const [busyId] = React.useState<string | null>(null);
+  const knownOrderIdsRef = React.useRef<Set<string> | null>(null);
+
+  React.useEffect(() => {
+    const currentIds = new Set(initialOrders.map((o) => String(o.id)));
+    if (knownOrderIdsRef.current === null) {
+      knownOrderIdsRef.current = currentIds;
+      return;
+    }
+    const hasNewOrder = initialOrders.some(
+      (o) =>
+        !knownOrderIdsRef.current!.has(String(o.id)) &&
+        String(o.lite_status ?? "new") === "new"
+    );
+    knownOrderIdsRef.current = currentIds;
+    if (hasNewOrder) {
+      playWhistleOrderSound();
+      toast.success("New customer order received!");
+    }
+  }, [initialOrders]);
 
   React.useEffect(() => {
     const id = window.setInterval(() => {

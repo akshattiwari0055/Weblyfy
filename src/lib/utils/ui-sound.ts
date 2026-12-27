@@ -67,11 +67,19 @@ export function unlockAudioContext(): void {
   }
 }
 
+let lastOrderRingAt = 0;
+
 /**
- * Plays a crisp, attention-grabbing two-chirp whistle sound for new customer orders.
+ * Plays a clear, unmistakable restaurant order-received ring bell sound
+ * using the Web Audio API. Includes a 1.5s dedup guard so Realtime + polling
+ * never double-ring for the same order.
  */
 export function playWhistleOrderSound(): void {
   if (typeof window === "undefined") return;
+  const nowMs = Date.now();
+  if (nowMs - lastOrderRingAt < 1500) return;
+  lastOrderRingAt = nowMs;
+
   try {
     const AudioCtx =
       window.AudioContext ||
@@ -88,30 +96,36 @@ export function playWhistleOrderSound(): void {
 
     const now = sharedCtx.currentTime;
 
-    const triggerChirp = (startAt: number, f1: number, f2: number, f3: number, dur: number) => {
+    const triggerRingPulse = (startAt: number, baseFreq: number, dur: number) => {
       if (!sharedCtx) return;
-      const osc = sharedCtx.createOscillator();
+      const osc1 = sharedCtx.createOscillator();
+      const osc2 = sharedCtx.createOscillator();
       const gain = sharedCtx.createGain();
 
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(f1, startAt);
-      osc.frequency.exponentialRampToValueAtTime(f2, startAt + dur * 0.55);
-      osc.frequency.exponentialRampToValueAtTime(f3, startAt + dur);
+      // Classic restaurant service-bell / ring harmonic pair
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(baseFreq, startAt);
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(baseFreq * 1.5, startAt);
 
       gain.gain.setValueAtTime(0.001, startAt);
-      gain.gain.exponentialRampToValueAtTime(0.28, startAt + 0.025);
-      gain.gain.setValueAtTime(0.24, startAt + dur * 0.7);
-      gain.gain.exponentialRampToValueAtTime(0.0008, startAt + dur);
+      gain.gain.exponentialRampToValueAtTime(0.35, startAt + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, startAt + dur);
 
-      osc.connect(gain);
+      osc1.connect(gain);
+      osc2.connect(gain);
       gain.connect(sharedCtx.destination);
-      osc.start(startAt);
-      osc.stop(startAt + dur + 0.02);
+
+      osc1.start(startAt);
+      osc2.start(startAt);
+      osc1.stop(startAt + dur + 0.02);
+      osc2.stop(startAt + dur + 0.02);
     };
 
-    // Two-chirp whistle: rising alert whistle
-    triggerChirp(now, 1180, 1720, 1520, 0.16);
-    triggerChirp(now + 0.19, 1380, 1980, 1820, 0.24);
+    // Crisp 3-pulse restaurant order ring
+    triggerRingPulse(now, 1046.5, 0.22);
+    triggerRingPulse(now + 0.24, 1318.5, 0.22);
+    triggerRingPulse(now + 0.48, 1567.98, 0.36);
   } catch {
     // Ignore audio errors on restricted devices
   }

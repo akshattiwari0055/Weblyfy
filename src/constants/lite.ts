@@ -29,11 +29,11 @@ export const LITE_BUSINESS_TYPES: Array<{
   { value: "juice_shop", label: "Juice Shop", subtitle: "Fresh juices, shakes & bowls", defaultInteraction: "ordering" },
   { value: "food_stall", label: "Food Stall", subtitle: "Street food & takeaway counter", defaultInteraction: "ordering" },
   { value: "home_kitchen", label: "Home Kitchen", subtitle: "Tiffin, homemade meals & catering", defaultInteraction: "ordering" },
-  { value: "salon", label: "Salon", subtitle: "Hair, grooming & beauty services", defaultInteraction: "booking" },
-  { value: "repair_shop", label: "Repair Shop", subtitle: "Electronics, bike & appliance service", defaultInteraction: "both" },
-  { value: "clothing_store", label: "Clothing Store", subtitle: "Apparel, tailoring & boutique", defaultInteraction: "both" },
-  { value: "local_services", label: "Local Services", subtitle: "Fitness, tutoring, clinic & home care", defaultInteraction: "booking" },
-  { value: "other", label: "Other", subtitle: "Any small shop or local business", defaultInteraction: "enquiry" },
+  { value: "salon", label: "Salon", subtitle: "Hair, grooming & beauty services", defaultInteraction: "ordering" },
+  { value: "repair_shop", label: "Repair Shop", subtitle: "Electronics, bike & appliance service", defaultInteraction: "ordering" },
+  { value: "clothing_store", label: "Clothing Store", subtitle: "Apparel, tailoring & boutique", defaultInteraction: "ordering" },
+  { value: "local_services", label: "Local Services", subtitle: "Fitness, tutoring, clinic & home care", defaultInteraction: "ordering" },
+  { value: "other", label: "Other", subtitle: "Any small shop or local business", defaultInteraction: "ordering" },
 ];
 
 export const INTERACTION_MODE_OPTIONS: Array<{
@@ -45,16 +45,6 @@ export const INTERACTION_MODE_OPTIONS: Array<{
     value: "ordering",
     label: "Customers order products",
     description: "Display items with prices so customers can browse and place orders.",
-  },
-  {
-    value: "booking",
-    label: "Customers book appointments",
-    description: "Let customers pick a service and request an appointment slot.",
-  },
-  {
-    value: "both",
-    label: "Both orders & bookings",
-    description: "Sell products and accept service appointments from one page.",
   },
   {
     value: "enquiry",

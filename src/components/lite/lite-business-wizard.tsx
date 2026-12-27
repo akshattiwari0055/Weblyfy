@@ -7,15 +7,12 @@ import {
   ArrowLeft,
   ArrowRight,
   Briefcase,
-  CalendarCheck,
   Check,
   Coffee,
   Croissant,
   CupSoda,
-  MessageSquare,
   Scissors,
   Shirt,
-  ShoppingBag,
   ShoppingCart,
   Sparkles,
   Store,
@@ -26,10 +23,8 @@ import {
 import { toast } from "sonner";
 import {
   DEFAULT_LITE_HOURS,
-  INTERACTION_MODE_OPTIONS,
   LITE_BUSINESS_TYPES,
   WEEKDAY_NAMES,
-  type InteractionMode,
   type LiteBusinessHourInput,
   type LiteBusinessType,
 } from "@/constants/lite";
@@ -55,13 +50,6 @@ const TYPE_ICONS: Record<LiteBusinessType, React.ComponentType<{ className?: str
   other: Sparkles,
 };
 
-const INTERACTION_ICONS: Record<InteractionMode, React.ComponentType<{ className?: string }>> = {
-  ordering: ShoppingBag,
-  booking: CalendarCheck,
-  both: Sparkles,
-  enquiry: MessageSquare,
-};
-
 export function LiteBusinessWizard({
   defaultOwnerName,
   defaultEmail,
@@ -70,12 +58,12 @@ export function LiteBusinessWizard({
   defaultEmail: string;
 }) {
   const router = useRouter();
-  const [step, setStep] = React.useState<1 | 2 | 3 | 4 | 5>(1);
+  const [step, setStep] = React.useState<1 | 2 | 3 | 4>(1);
   const [submitting, setSubmitting] = React.useState(false);
   const [uploadingLogo, setUploadingLogo] = React.useState(false);
 
   const [businessType, setBusinessType] = React.useState<LiteBusinessType>("cafe");
-  const [interactionMode, setInteractionMode] = React.useState<InteractionMode>("ordering");
+  const interactionMode = "ordering" as const;
 
   const [businessName, setBusinessName] = React.useState("");
   const [ownerName, setOwnerName] = React.useState(defaultOwnerName);
@@ -90,8 +78,6 @@ export function LiteBusinessWizard({
 
   function selectType(val: LiteBusinessType) {
     setBusinessType(val);
-    const meta = LITE_BUSINESS_TYPES.find((t) => t.value === val);
-    if (meta) setInteractionMode(meta.defaultInteraction);
   }
 
   async function handleLogoUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -134,7 +120,7 @@ export function LiteBusinessWizard({
     }
   }
 
-  function nextFromStep3() {
+  function nextFromStep2() {
     if (businessName.trim().length < 2) {
       toast.error("Please enter your business name.");
       return;
@@ -155,7 +141,7 @@ export function LiteBusinessWizard({
       toast.error("Please complete your business address, city, and postal code.");
       return;
     }
-    setStep(4);
+    setStep(3);
   }
 
   async function handleCreateBusiness() {
@@ -188,26 +174,22 @@ export function LiteBusinessWizard({
   }
 
   const selectedTypeMeta = LITE_BUSINESS_TYPES.find((t) => t.value === businessType);
-  const selectedInteractionMeta = INTERACTION_MODE_OPTIONS.find(
-    (m) => m.value === interactionMode
-  );
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       {/* Progress Bar */}
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs font-medium text-[#64748B]">
-          <span>Step {step} of 5</span>
+          <span>Step {step} of 4</span>
           <span>
             {step === 1 && "Business Type"}
-            {step === 2 && "Customer Interaction"}
-            {step === 3 && "Business Details"}
-            {step === 4 && "Opening Hours"}
-            {step === 5 && "Review & Launch"}
+            {step === 2 && "Business Details"}
+            {step === 3 && "Opening Hours"}
+            {step === 4 && "Review & Launch"}
           </span>
         </div>
-        <div className="grid grid-cols-5 gap-1.5">
-          {[1, 2, 3, 4, 5].map((n) => (
+        <div className="grid grid-cols-4 gap-1.5">
+          {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
               className={cn(
@@ -281,67 +263,8 @@ export function LiteBusinessWizard({
         </div>
       )}
 
-      {/* Step 2: Interaction Mode */}
+      {/* Step 2: Basic Business Details */}
       {step === 2 && (
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 space-y-5 shadow-2xs">
-          <div>
-            <h1 className="text-xl font-bold text-[#111827]">
-              How will customers interact with you?
-            </h1>
-            <p className="mt-1 text-sm text-[#64748B]">
-              Choose what appears on your public Weblyfy page. You can change this anytime.
-            </p>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            {INTERACTION_MODE_OPTIONS.map((opt) => {
-              const Icon = INTERACTION_ICONS[opt.value];
-              const active = interactionMode === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => {
-                    playBubbleClickSound();
-                    setInteractionMode(opt.value);
-                  }}
-                  className={cn(
-                    "flex items-start gap-3 rounded-xl border p-4 text-left transition",
-                    active
-                      ? "border-[#E62E4D] bg-[#FFF1F3] ring-1 ring-[#E62E4D]"
-                      : "border-[#E5E7EB] bg-white hover:border-[#CBD5E1]"
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "rounded-lg p-2 shrink-0",
-                      active ? "bg-[#E62E4D] text-white" : "bg-[#F8FAFC] text-[#64748B]"
-                    )}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-[#111827]">{opt.label}</p>
-                    <p className="mt-0.5 text-xs text-[#64748B]">{opt.description}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex justify-between pt-2">
-            <Button variant="outline" onClick={() => setStep(1)}>
-              <ArrowLeft className="mr-1.5 h-4 w-4" /> Back
-            </Button>
-            <Button onClick={() => setStep(3)}>
-              Continue <ArrowRight className="ml-1.5 h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {/* Step 3: Basic Business Details */}
-      {step === 3 && (
         <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 space-y-5 shadow-2xs">
           <div>
             <h1 className="text-xl font-bold text-[#111827]">Tell us about your business</h1>
@@ -446,18 +369,18 @@ export function LiteBusinessWizard({
           </div>
 
           <div className="flex justify-between pt-2">
-            <Button variant="outline" onClick={() => setStep(2)}>
+            <Button variant="outline" onClick={() => setStep(1)}>
               <ArrowLeft className="mr-1.5 h-4 w-4" /> Back
             </Button>
-            <Button onClick={nextFromStep3}>
+            <Button onClick={nextFromStep2}>
               Continue <ArrowRight className="ml-1.5 h-4 w-4" />
             </Button>
           </div>
         </div>
       )}
 
-      {/* Step 4: Business Hours */}
-      {step === 4 && (
+      {/* Step 3: Business Hours */}
+      {step === 3 && (
         <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 space-y-5 shadow-2xs">
           <div>
             <h1 className="text-xl font-bold text-[#111827]">Weekly Opening Hours</h1>
@@ -519,18 +442,18 @@ export function LiteBusinessWizard({
           </div>
 
           <div className="flex justify-between pt-2">
-            <Button variant="outline" onClick={() => setStep(3)}>
+            <Button variant="outline" onClick={() => setStep(2)}>
               <ArrowLeft className="mr-1.5 h-4 w-4" /> Back
             </Button>
-            <Button onClick={() => setStep(5)}>
+            <Button onClick={() => setStep(4)}>
               Review <ArrowRight className="ml-1.5 h-4 w-4" />
             </Button>
           </div>
         </div>
       )}
 
-      {/* Step 5: Review & Create */}
-      {step === 5 && (
+      {/* Step 4: Review & Create */}
+      {step === 4 && (
         <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 space-y-5 shadow-2xs">
           <div>
             <h1 className="text-xl font-bold text-[#111827]">
@@ -548,7 +471,7 @@ export function LiteBusinessWizard({
             </div>
             <div>
               <p className="text-xs text-[#64748B]">Customer Interaction</p>
-              <p className="font-semibold text-[#111827]">{selectedInteractionMeta?.label}</p>
+              <p className="font-semibold text-[#111827]">Customers order products</p>
             </div>
             <div>
               <p className="text-xs text-[#64748B]">Business Name</p>
@@ -569,7 +492,7 @@ export function LiteBusinessWizard({
           </div>
 
           <div className="flex justify-between pt-2">
-            <Button variant="outline" onClick={() => setStep(4)}>
+            <Button variant="outline" onClick={() => setStep(3)}>
               <ArrowLeft className="mr-1.5 h-4 w-4" /> Back
             </Button>
             <Button disabled={submitting} onClick={() => void handleCreateBusiness()}>

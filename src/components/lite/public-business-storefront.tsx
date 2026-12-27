@@ -159,10 +159,8 @@ export function PublicBusinessStorefront({
     }
   }
 
-  const showOrdering =
-    business.interaction_mode === "ordering" || business.interaction_mode === "both";
-  const showBooking =
-    business.interaction_mode === "booking" || business.interaction_mode === "both";
+  const showOrdering = business.interaction_mode !== "enquiry";
+  const showBooking = false;
 
   return (
     <div

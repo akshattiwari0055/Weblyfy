@@ -437,8 +437,8 @@ BEGIN
   SET status = p_target_status, version = version + 1
   WHERE id = p_table_id;
 
-  INSERT INTO public.table_status_history (table_id, outlet_id, previous_status, new_status, changed_by, notes)
-  VALUES (p_table_id, v_table.outlet_id, v_table.status, p_target_status, v_actor, 'Floor lifecycle update');
+  INSERT INTO public.table_status_history (table_id, changed_by, from_status, to_status, note)
+  VALUES (p_table_id, v_actor, v_table.status, p_target_status, 'Floor lifecycle update');
 
   INSERT INTO public.floor_activity_logs (
     organisation_id, outlet_id, table_id, actor_profile_id, activity_type, metadata

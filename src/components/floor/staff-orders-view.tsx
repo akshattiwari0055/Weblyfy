@@ -227,10 +227,17 @@ export function StaffOrdersView({
                         Mark Served to Table
                       </Button>
                     ) : order.status === "served" ? (
-                      <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-emerald-600">
-                        <Utensils className="h-3.5 w-3.5" />
-                        Served — awaiting POS billing (Part 12)
-                      </p>
+                      <div className="space-y-2">
+                        <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-emerald-600">
+                          <Utensils className="h-3.5 w-3.5" />
+                          Served — ready for POS billing
+                        </p>
+                        <Button asChild size="sm" variant="outline" className="w-full text-xs">
+                          <Link href={`/pos/checkout/${order.id}?outlet=${outlet.id}`}>
+                            Collect Payment &amp; Complete
+                          </Link>
+                        </Button>
+                      </div>
                     ) : (
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">

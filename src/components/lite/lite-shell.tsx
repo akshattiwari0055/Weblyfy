@@ -19,17 +19,18 @@ import {
 import type { AuthContext } from "@/lib/auth/session";
 import { cn } from "@/lib/utils/cn";
 import { signOutAction } from "@/services/auth-actions";
+import { GuideLauncher, GuideProvider } from "@/components/guide/guide-provider";
 
 const LITE_NAV = [
-  { label: "Home", href: "/dashboard/lite", icon: Home },
-  { label: "Orders", href: "/dashboard/lite/orders", icon: ShoppingBag },
-  { label: "Bookings", href: "/dashboard/lite/bookings", icon: CalendarCheck },
+  { label: "Home", href: "/dashboard/lite", icon: Home, tour: "dashboard-overview" },
+  { label: "Orders", href: "/dashboard/lite/orders", icon: ShoppingBag, tour: "dashboard-orders" },
+  { label: "Bookings", href: "/dashboard/lite/bookings", icon: CalendarCheck, tour: "bookings" },
   { label: "History", href: "/dashboard/lite/history", icon: History },
   { label: "Customers", href: "/dashboard/lite/customers", icon: Users },
-  { label: "Notifications", href: "/dashboard/lite/notifications", icon: Bell },
-  { label: "Products", href: "/dashboard/business-page/catalogue", icon: Package },
-  { label: "My Business", href: "/dashboard/business-page", icon: Store },
-  { label: "Settings", href: "/dashboard/lite/settings", icon: Settings },
+  { label: "Notifications", href: "/dashboard/lite/notifications", icon: Bell, tour: "notifications" },
+  { label: "Products", href: "/dashboard/business-page/catalogue", icon: Package, tour: "sidebar-products" },
+  { label: "My Business", href: "/dashboard/business-page", icon: Store, tour: "business-profile" },
+  { label: "Settings", href: "/dashboard/lite/settings", icon: Settings, tour: "settings" },
   { label: "Upgrade to Pro", href: "/dashboard/upgrade", icon: Sparkles },
 ];
 
@@ -49,9 +50,17 @@ export function LiteShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const orgName = authContext.activeOrganisation?.name ?? "My Business";
+  const org = authContext.activeOrganisation;
+  const orgName = org?.name ?? "My Business";
 
   return (
+    <GuideProvider
+      businessId={org?.id ?? ""}
+      businessName={orgName}
+      businessMode="lite"
+      businessType={org?.business_type ?? "other"}
+      interactionMode={org?.interaction_mode ?? "ordering"}
+    >
     <div className="min-h-screen bg-[#F8FAFC] text-[#111827] dark:bg-[#0B0F19] dark:text-[#F8FAFC] pb-20 md:pb-0 md:flex">
       {/* Desktop Compact Sidebar */}
       <aside className="hidden md:flex md:w-60 md:flex-col md:border-r md:border-[#E5E7EB] dark:md:border-[#263244] md:bg-white dark:md:bg-[#111827]">
@@ -80,6 +89,7 @@ export function LiteShell({
               <Link
                 key={item.href}
                 href={item.href}
+                data-tour={item.tour}
                 className={cn(
                   "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
                   active
@@ -119,6 +129,7 @@ export function LiteShell({
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <GuideLauncher className="h-8 text-xs" />
             <Link
               href="/dashboard/lite/notifications"
               className="rounded-lg p-1.5 text-[#64748B] hover:text-[#111827] dark:text-[#94A3B8] md:hidden"
@@ -167,5 +178,6 @@ export function LiteShell({
         })}
       </nav>
     </div>
+    </GuideProvider>
   );
 }

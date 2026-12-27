@@ -50,25 +50,26 @@ import {
   switchActiveOrganisation,
 } from "@/services/auth-actions";
 import { switchActiveOutletAction } from "@/services/owner-actions";
+import { GuideLauncher, GuideProvider } from "@/components/guide/guide-provider";
 
 const OWNER_NAV = [
-  { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Overview", href: "/dashboard", icon: LayoutDashboard, tour: "pro-overview" },
   { label: "My Business", href: "/dashboard/business", icon: Building2 },
-  { label: "Outlets", href: "/dashboard/outlets", icon: Store },
-  { label: "Tables & Floor", href: "/dashboard/tables", icon: LayoutGrid },
+  { label: "Outlets", href: "/dashboard/outlets", icon: Store, tour: "pro-outlets" },
+  { label: "Tables & Floor", href: "/dashboard/tables", icon: LayoutGrid, tour: "pro-tables" },
   { label: "Live Floor", href: "/dashboard/floor", icon: LayoutGrid },
-  { label: "Menus", href: "/dashboard/menu", icon: UtensilsCrossed },
-  { label: "Kitchen Display", href: "/kitchen", icon: ChefHat },
-  { label: "POS Terminal", href: "/pos", icon: Store },
+  { label: "Menus", href: "/dashboard/menu", icon: UtensilsCrossed, tour: "pro-menus" },
+  { label: "Kitchen Display", href: "/kitchen", icon: ChefHat, tour: "pro-kitchen" },
+  { label: "POS Terminal", href: "/pos", icon: Store, tour: "pro-pos" },
   { label: "Billing & GST", href: "/dashboard/billing", icon: Receipt },
-  { label: "Inventory", href: "/dashboard/inventory", icon: Boxes },
-  { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+  { label: "Inventory", href: "/dashboard/inventory", icon: Boxes, tour: "pro-inventory" },
+  { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3, tour: "pro-analytics" },
   { label: "AI Insights", href: "/dashboard/ai-insights", icon: BrainCircuit },
-  { label: "Customers", href: "/dashboard/customers", icon: Users },
+  { label: "Customers", href: "/dashboard/customers", icon: Users, tour: "pro-customers" },
   { label: "Loyalty", href: "/dashboard/loyalty", icon: Award },
   { label: "Feedback", href: "/dashboard/feedback", icon: MessageSquare },
   { label: "Marketing", href: "/dashboard/marketing", icon: Megaphone },
-  { label: "Staff & Shifts", href: "/dashboard/staff", icon: Users },
+  { label: "Staff & Shifts", href: "/dashboard/staff", icon: Users, tour: "pro-staff" },
   { label: "Notifications", href: "/dashboard/notifications", icon: Bell },
   { label: "Subscription", href: "/dashboard/subscription", icon: CreditCard },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
@@ -223,6 +224,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
             <Link
               key={item.href}
               href={item.href}
+              data-tour={item.tour}
               onClick={() => setMobileOpen(false)}
               title={collapsed ? item.label : undefined}
               className={cn(
@@ -255,7 +257,16 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
     </div>
   );
 
+  const org = authContext.activeOrganisation;
+
   return (
+    <GuideProvider
+      businessId={org?.id ?? ""}
+      businessName={org?.name ?? "Restaurant"}
+      businessMode="pro"
+      businessType={org?.business_type ?? "restaurant"}
+      interactionMode={org?.interaction_mode ?? "ordering"}
+    >
     <div className="flex min-h-screen w-full bg-[#F8FAFC] text-[#111827] dark:bg-background dark:text-foreground">
       {/* Desktop Sidebar */}
       <aside
@@ -341,6 +352,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <GuideLauncher className="h-9 text-xs" />
             <form onSubmit={handleSearch} className="hidden md:block">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -416,5 +428,6 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
         <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>
+    </GuideProvider>
   );
 }

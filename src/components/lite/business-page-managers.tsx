@@ -26,6 +26,7 @@ import {
   type QrPosterTemplate,
 } from "@/constants/business-page";
 import { formatMoney } from "@/constants/ordering";
+import { dispatchGuideAction } from "@/constants/guide-registry";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
 import {
@@ -257,11 +258,12 @@ export function BusinessAppearanceClient({
     setSaving(false);
     if (res.error) return toast.error(res.error);
     toast.success("Appearance settings saved!");
+    dispatchGuideAction("publication_completed");
     router.refresh();
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
+    <div data-tour="business-profile" className="grid gap-6 lg:grid-cols-12">
       <form
         onSubmit={handleSave}
         className="rounded-2xl border border-[#E5E7EB] bg-white p-6 space-y-5 lg:col-span-7"
@@ -489,6 +491,7 @@ export function BusinessCatalogueClient({
     setSavingItem(false);
     if (res.error) return toast.error(res.error);
     toast.success("Product / service added!");
+    dispatchGuideAction("database_record_created");
     setName("");
     setDescription("");
     setImageUrl("");
@@ -509,7 +512,11 @@ export function BusinessCatalogueClient({
         </Button>
       </form>
 
-      <form onSubmit={handleAddItem} className="rounded-2xl border border-[#E5E7EB] bg-white p-6 space-y-4">
+      <form
+        data-tour="add-product"
+        onSubmit={handleAddItem}
+        className="rounded-2xl border border-[#E5E7EB] bg-white p-6 space-y-4"
+      >
         <h2 className="text-base font-bold text-[#111827]">Add Product or Service</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-1.5">
@@ -636,7 +643,7 @@ export function BusinessQrPosterClient({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
+    <div data-tour="business-qr" className="grid gap-6 lg:grid-cols-12">
       <div className="space-y-4 lg:col-span-5 print:hidden">
         <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 space-y-4">
           <h2 className="text-sm font-bold text-[#111827]">Poster Template</h2>

@@ -26,6 +26,10 @@ import {
   liteBookingCreateSchema,
   liteStorefrontCheckoutSchema,
 } from "../../src/lib/validations/lite-ordering.ts";
+import {
+  getPersonalizedLiteGuide,
+  getPersonalizedProGuide,
+} from "../../src/constants/guide-registry.ts";
 
 test("convertInventoryUnit converts compatible metric units accurately", () => {
   assert.equal(convertInventoryUnit(2, "kg", "g"), 2000);
@@ -220,4 +224,26 @@ test("Lite checkout and booking schemas enforce required delivery address and va
     customerPhone: "9876543210",
   });
   assert.equal(validBooking.success, true);
+});
+
+test("Personalized Lite and Pro guides adapt to interaction mode and entitlements", () => {
+  const salonGuide = getPersonalizedLiteGuide({
+    businessType: "salon",
+    interactionMode: "booking",
+  });
+  assert.ok(salonGuide.steps.some((s) => s.id === "lite-bookings"));
+  assert.ok(!salonGuide.steps.some((s) => s.id === "lite-orders"));
+
+  const bakeryGuide = getPersonalizedLiteGuide({
+    businessType: "bakery",
+    interactionMode: "ordering",
+  });
+  assert.ok(bakeryGuide.steps.some((s) => s.id === "lite-orders"));
+  assert.ok(!bakeryGuide.steps.some((s) => s.id === "lite-bookings"));
+
+  const proGuide = getPersonalizedProGuide({
+    enabledFeatures: { can_manage_inventory: false, can_use_advanced_crm: false },
+  });
+  assert.ok(!proGuide.steps.some((s) => s.id === "pro-inventory"));
+  assert.ok(!proGuide.steps.some((s) => s.id === "pro-customers"));
 });

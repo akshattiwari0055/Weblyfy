@@ -251,7 +251,10 @@ export function LiteOwnerHome({
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       {/* Header */}
-      <section className="rounded-2xl border border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] p-5 space-y-4">
+      <section
+        data-tour="dashboard-overview"
+        className="rounded-2xl border border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] p-5 space-y-4"
+      >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             {organisation.logo_url && (
@@ -325,7 +328,10 @@ export function LiteOwnerHome({
         </div>
 
         {/* Availability Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F8FAFC] dark:bg-[#182131] p-3.5 text-xs">
+        <div
+          data-tour="availability-controls"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F8FAFC] dark:bg-[#182131] p-3.5 text-xs"
+        >
           <div className="space-y-0.5">
             <p className="font-semibold text-[#111827] dark:text-[#F8FAFC]">
               {tempPaused
@@ -600,6 +606,7 @@ export function LiteOwnerHome({
           <Link
             href={`/b/${organisation.slug}`}
             target="_blank"
+            data-tour="public-business-page"
             className="flex flex-col items-start gap-2 rounded-2xl border border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] p-4 hover:border-[#CBD5E1]"
           >
             <ExternalLink className="h-5 w-5 text-[#2563EB]" />

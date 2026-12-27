@@ -298,7 +298,7 @@ BEGIN
         'image_url', mi.image_url,
         'base_price', mi.base_price,
         'discounted_price', mi.discounted_price,
-        'preparation_time_mins', mi.preparation_time_mins,
+        'preparation_time_mins', mi.prep_time_minutes,
         'is_available', mi.is_available,
         'availability_status', mi.availability_status,
         'tags', mi.tags,

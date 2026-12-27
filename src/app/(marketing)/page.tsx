@@ -205,44 +205,29 @@ const FAQ_ITEMS: FaqItem[] = [
 
 export default function MarketingPage() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#0B0B10] text-zinc-100 selection:bg-rose-500/30 selection:text-white">
+    <div className="relative flex min-h-screen flex-col bg-white text-[#111827] selection:bg-[#E62E4D]/15 selection:text-[#111827]">
       {/* Header */}
       <MarketingNavbar />
 
       <main className="relative flex-1 overflow-x-hidden pt-[76px]">
         {/* Hero */}
-        <section className="relative border-b border-white/[0.06]">
-          {/* Subtle architectural grid */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,#000_40%,transparent_100%)]"
-          />
-          {/* Deep burgundy ambient lighting */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-32 left-1/2 h-[540px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.28)_0%,rgba(76,5,25,0.12)_45%,transparent_72%)] blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-[-10%] top-20 h-[420px] w-[420px] rounded-full bg-rose-700/15 blur-[120px]"
-          />
-
+        <section className="relative border-b border-[#E5E7EB] bg-gradient-to-b from-[#FFF1F3]/45 via-white to-white">
           <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-14 pt-8 sm:gap-12 sm:px-6 sm:pb-24 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-24 lg:pt-20">
             {/* Left Column: Left-Aligned Copy */}
             <Reveal className="lg:col-span-6">
-              <h1 className="text-[31px] font-bold leading-[1.09] tracking-[-0.03em] text-[#F4F4F6] min-[390px]:text-[36px] sm:text-5xl xl:text-[56px]">
+              <h1 className="text-[31px] font-bold leading-[1.09] tracking-[-0.03em] text-[#111827] min-[390px]:text-[36px] sm:text-5xl xl:text-[56px]">
                 Hospitality software
                 <br />
                 built for{" "}
-                <span className="text-[#F43F5E]">multi-outlet</span>
+                <span className="text-[#E62E4D]">multi-outlet</span>
                 <br />
-                <span className="text-[#F43F5E]">scale.</span>
+                <span className="text-[#E62E4D]">scale.</span>
               </h1>
 
-              <p className="mt-5 max-w-lg text-[15px] leading-[1.65] text-zinc-400 sm:mt-6 sm:text-base">
-                One platform. Every table. Every order. Unify restaurant dining
-                rooms, hotel outlets, kitchen preparation, and role-based access
-                control on a single commercial platform.
+              <p className="mt-5 max-w-lg text-[15px] leading-[1.65] text-[#64748B] sm:mt-6 sm:text-base">
+                One platform. Every table. Every order. Unify local shops,
+                restaurant dining rooms, hotel outlets, kitchen preparation, and
+                role-based access control on a single commercial platform.
               </p>
 
               <div className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
@@ -259,31 +244,31 @@ export default function MarketingPage() {
 
                 <Link
                   href="/login"
-                  className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-white/[0.14] bg-transparent px-6 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60 sm:w-auto"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-[#E5E7EB] bg-white px-6 text-sm font-medium text-[#111827] transition-colors hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60 sm:w-auto"
                 >
                   Sign in
                 </Link>
               </div>
 
               {/* Feature Highlights with Subtle Separators */}
-              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-white/[0.08] pt-5 text-xs font-medium text-zinc-400 sm:mt-10 sm:gap-x-0 sm:pt-6">
-                <span className="inline-flex items-center gap-2 sm:border-r sm:border-white/[0.1] sm:pr-4">
+              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-[#E5E7EB] pt-5 text-xs font-medium text-[#64748B] sm:mt-10 sm:gap-x-0 sm:pt-6">
+                <span className="inline-flex items-center gap-2 sm:border-r sm:border-[#E5E7EB] sm:pr-4">
                   <Building2
-                    className="h-3.5 w-3.5 shrink-0 text-[#F43F5E]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#E62E4D]"
                     aria-hidden="true"
                   />
                   Hotel &amp; Outlet Hierarchy
                 </span>
-                <span className="inline-flex items-center gap-2 sm:border-r sm:border-white/[0.1] sm:px-4">
+                <span className="inline-flex items-center gap-2 sm:border-r sm:border-[#E5E7EB] sm:px-4">
                   <ShieldCheck
-                    className="h-3.5 w-3.5 shrink-0 text-[#F43F5E]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#E62E4D]"
                     aria-hidden="true"
                   />
                   PostgreSQL RLS
                 </span>
                 <span className="inline-flex items-center gap-2 sm:pl-4">
                   <MonitorSmartphone
-                    className="h-3.5 w-3.5 shrink-0 text-[#F43F5E]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#E62E4D]"
                     aria-hidden="true"
                   />
                   Desktop &amp; Mobile
@@ -291,7 +276,7 @@ export default function MarketingPage() {
               </div>
             </Reveal>
 
-            {/* Right Column: Charcoal Dashboard Showcase */}
+            {/* Right Column: Dashboard Showcase */}
             <Reveal delayMs={100} className="lg:col-span-6">
               <HeroShowcase />
             </Reveal>
@@ -299,9 +284,9 @@ export default function MarketingPage() {
         </section>
 
         {/* Scrolling Venue Strip with edge fade masks */}
-        <section className="relative py-14 sm:py-16">
+        <section className="relative bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500">
+            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-[#64748B]">
               Engineered across hospitality formats
             </p>
           </div>
@@ -309,11 +294,11 @@ export default function MarketingPage() {
           <div className="relative mt-7">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0B0B10] to-transparent sm:w-32"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-32"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0B0B10] to-transparent sm:w-32"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-32"
             />
 
             <div className="marquee-track space-y-3 overflow-hidden">
@@ -323,9 +308,9 @@ export default function MarketingPage() {
                   return (
                     <div
                       key={`${item.label}-${idx}`}
-                      className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-200 backdrop-blur-sm transition-colors hover:border-rose-500/30 hover:bg-white/[0.05]"
+                      className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-2 text-sm font-medium text-[#111827] transition-colors hover:border-[#E62E4D]/40 hover:bg-[#FFF1F3]"
                     >
-                      <Icon className="h-4 w-4 text-rose-400" aria-hidden="true" />
+                      <Icon className="h-4 w-4 text-[#E62E4D]" aria-hidden="true" />
                       <span>{item.label}</span>
                     </div>
                   );
@@ -338,9 +323,9 @@ export default function MarketingPage() {
                   return (
                     <div
                       key={`${item.label}-${idx}`}
-                      className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-200 backdrop-blur-sm transition-colors hover:border-rose-500/30 hover:bg-white/[0.05]"
+                      className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-2 text-sm font-medium text-[#111827] transition-colors hover:border-[#E62E4D]/40 hover:bg-[#FFF1F3]"
                     >
-                      <Icon className="h-4 w-4 text-rose-400" aria-hidden="true" />
+                      <Icon className="h-4 w-4 text-[#E62E4D]" aria-hidden="true" />
                       <span>{item.label}</span>
                     </div>
                   );
@@ -353,19 +338,14 @@ export default function MarketingPage() {
         {/* Core Architecture Pillars */}
         <section
           id="architecture"
-          className="relative scroll-mt-24 border-y border-white/[0.06] bg-[#0D0D14] py-14 sm:py-20 lg:py-24"
+          className="relative scroll-mt-24 border-y border-[#E5E7EB] bg-[#F8FAFC] py-14 sm:py-20 lg:py-24"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-500/35 to-transparent"
-          />
-
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E62E4D]">
                 Platform Foundation
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#111827] sm:text-4xl">
                 Built as an operating system, not a patchwork of tools.
               </h2>
             </Reveal>
@@ -375,37 +355,32 @@ export default function MarketingPage() {
                 const Icon = pillar.icon;
                 return (
                   <Reveal key={pillar.title} delayMs={idx * 80}>
-                    <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.015] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/30 hover:shadow-[0_24px_60px_-24px_rgba(230,46,77,0.28)]">
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                      />
-
+                    <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#E62E4D]/40 hover:shadow-md">
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
                             {pillar.eyebrow}
                           </span>
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-rose-500/25 bg-rose-500/10 text-rose-400 transition-colors group-hover:bg-rose-500/20">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E62E4D]/20 bg-[#FFF1F3] text-[#E62E4D]">
                             <Icon className="h-4 w-4" aria-hidden="true" />
                           </div>
                         </div>
-                        <h3 className="mt-5 text-lg font-semibold tracking-tight text-white">
+                        <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#111827]">
                           {pillar.title}
                         </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
                           {pillar.description}
                         </p>
                       </div>
 
-                      <ul className="mt-7 space-y-2.5 border-t border-white/[0.07] pt-5">
+                      <ul className="mt-7 space-y-2.5 border-t border-[#E5E7EB] pt-5">
                         {pillar.points.map((pt) => (
                           <li
                             key={pt}
-                            className="flex items-center gap-2.5 text-xs font-medium text-zinc-200"
+                            className="flex items-center gap-2.5 text-xs font-medium text-[#334155]"
                           >
                             <CheckCircle2
-                              className="h-3.5 w-3.5 shrink-0 text-rose-400"
+                              className="h-3.5 w-3.5 shrink-0 text-[#E62E4D]"
                               aria-hidden="true"
                             />
                             <span>{pt}</span>
@@ -421,21 +396,16 @@ export default function MarketingPage() {
         </section>
 
         {/* Interactive Module Showcase */}
-        <section id="modules" className="relative scroll-mt-24 py-14 sm:py-20 lg:py-24">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.16)_0%,transparent_70%)] blur-3xl"
-          />
-
+        <section id="modules" className="relative scroll-mt-24 bg-white py-14 sm:py-20 lg:py-24">
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="mx-auto max-w-2xl text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E62E4D]">
                 System Modules
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#111827] sm:text-4xl">
                 Every service surface in one interface
               </h2>
-              <p className="mt-3 text-sm text-zinc-400 sm:text-base">
+              <p className="mt-3 text-sm text-[#64748B] sm:text-base">
                 Inspect how Weblyfy connects kitchen tickets, table state,
                 billing, and multi-outlet governance.
               </p>
@@ -450,35 +420,29 @@ export default function MarketingPage() {
         {/* Operational Workflow */}
         <section
           id="workflow"
-          className="relative scroll-mt-24 border-y border-white/[0.06] bg-[#0D0D14] py-14 sm:py-20 lg:py-24"
+          className="relative scroll-mt-24 border-y border-[#E5E7EB] bg-[#F8FAFC] py-14 sm:py-20 lg:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E62E4D]">
                 Onboarding &amp; Rollout
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#111827] sm:text-4xl">
                 Structured setup from day one
               </h2>
             </Reveal>
 
             <div className="relative mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {/* Connecting hairline beam on desktop */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-10 right-10 top-10 hidden h-px bg-gradient-to-r from-rose-500/40 via-white/15 to-rose-500/40 md:block"
-              />
-
               {WORKFLOW_STEPS.map((step, idx) => (
                 <Reveal key={step.number} delayMs={idx * 80}>
-                  <div className="relative h-full rounded-2xl border border-white/[0.08] bg-white/[0.025] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/30 hover:bg-white/[0.04]">
-                    <span className="inline-flex h-8 items-center rounded-full border border-rose-500/30 bg-[#0B0B10] px-3 font-mono text-xs font-semibold text-rose-400 shadow-[0_0_20px_-6px_rgba(230,46,77,0.5)]">
+                  <div className="relative h-full rounded-2xl border border-[#E5E7EB] bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#E62E4D]/40">
+                    <span className="inline-flex h-8 items-center rounded-full border border-[#E62E4D]/30 bg-[#FFF1F3] px-3 font-mono text-xs font-semibold text-[#E62E4D]">
                       {step.number}
                     </span>
-                    <h3 className="mt-5 text-base font-semibold text-white">
+                    <h3 className="mt-5 text-base font-semibold text-[#111827]">
                       {step.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
                       {step.description}
                     </p>
                   </div>
@@ -489,13 +453,13 @@ export default function MarketingPage() {
         </section>
 
         {/* Venues Grid */}
-        <section id="venues" className="scroll-mt-24 py-14 sm:py-20 lg:py-24">
+        <section id="venues" className="scroll-mt-24 bg-white py-14 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="mx-auto max-w-2xl text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E62E4D]">
                 Hospitality Formats
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#111827] sm:text-4xl">
                 Built for every dining and service model
               </h2>
             </Reveal>
@@ -505,14 +469,14 @@ export default function MarketingPage() {
                 const Icon = item.icon;
                 return (
                   <Reveal key={item.title} delayMs={(idx % 4) * 55}>
-                    <div className="group h-full rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-rose-500/30 hover:bg-white/[0.045]">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-rose-500/20 bg-rose-500/10 text-rose-400 transition-colors group-hover:bg-rose-500/20">
+                    <div className="group h-full rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#E62E4D]/40">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E62E4D]/20 bg-[#FFF1F3] text-[#E62E4D]">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
-                      <h3 className="mt-5 text-sm font-semibold text-white">
+                      <h3 className="mt-5 text-sm font-semibold text-[#111827]">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                      <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
                         {item.description}
                       </p>
                     </div>
@@ -524,13 +488,13 @@ export default function MarketingPage() {
         </section>
 
         {/* Operator Perspectives */}
-        <section className="border-t border-white/[0.06] bg-[#0D0D14] py-14 sm:py-20 lg:py-24">
+        <section className="border-t border-[#E5E7EB] bg-[#F8FAFC] py-14 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E62E4D]">
                 Operator Perspectives
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#111827] sm:text-4xl">
                 Designed around real hospitality teams
               </h2>
             </Reveal>
@@ -538,21 +502,21 @@ export default function MarketingPage() {
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
               {OPERATOR_QUOTES.map((item, idx) => (
                 <Reveal key={item.name} delayMs={idx * 80}>
-                  <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.035] to-white/[0.01] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-7 shadow-xs">
                     <div>
                       <Quote
-                        className="h-6 w-6 text-rose-500/50"
+                        className="h-6 w-6 text-[#E62E4D]/50"
                         aria-hidden="true"
                       />
-                      <p className="mt-4 text-sm leading-relaxed text-zinc-200">
+                      <p className="mt-4 text-sm leading-relaxed text-[#334155]">
                         &ldquo;{item.quote}&rdquo;
                       </p>
                     </div>
-                    <div className="mt-6 border-t border-white/[0.07] pt-4">
-                      <p className="text-sm font-semibold text-white">
+                    <div className="mt-6 border-t border-[#E5E7EB] pt-4">
+                      <p className="text-sm font-semibold text-[#111827]">
                         {item.name}
                       </p>
-                      <p className="mt-0.5 text-xs text-zinc-400">
+                      <p className="mt-0.5 text-xs text-[#64748B]">
                         {item.title}
                       </p>
                     </div>
@@ -564,60 +528,45 @@ export default function MarketingPage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="scroll-mt-24 border-t border-white/[0.06] py-14 sm:py-20 lg:py-24">
+        <section id="faq" className="scroll-mt-24 border-t border-[#E5E7EB] bg-white py-14 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <Reveal className="text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E62E4D]">
                 Questions &amp; Architecture
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#111827] sm:text-4xl">
                 Frequently asked questions
               </h2>
             </Reveal>
 
             <Reveal delayMs={100} className="mt-12">
-              <FaqAccordion items={FAQ_ITEMS} variant="dark" />
+              <FaqAccordion items={FAQ_ITEMS} variant="light" />
             </Reveal>
           </div>
         </section>
 
         {/* Final CTA Banner */}
-        <section className="px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-6 lg:px-8">
+        <section className="bg-white px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-6 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <Reveal>
-              <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101017] px-5 py-12 text-center shadow-[0_24px_70px_-30px_rgba(0,0,0,0.85)] sm:rounded-3xl sm:px-12 sm:py-20">
-                {/* Subtle architectural grid inside card */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_0%,#000_25%,transparent_100%)]"
-                />
-                {/* Restrained burgundy top sheen */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-28 left-1/2 h-56 w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.28)_0%,rgba(76,5,25,0.08)_50%,transparent_75%)] blur-3xl"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/50 to-transparent"
-                />
-
+              <div className="relative overflow-hidden rounded-2xl border border-[#E62E4D]/20 bg-gradient-to-br from-[#FFF1F3] via-white to-[#F8FAFC] px-5 py-12 text-center shadow-sm sm:rounded-3xl sm:px-12 sm:py-20">
                 <div className="relative mx-auto max-w-2xl">
-                  <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
-                    <span aria-hidden="true" className="h-px w-5 bg-rose-500/60" />
+                  <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E62E4D]">
+                    <span aria-hidden="true" className="h-px w-5 bg-[#E62E4D]/50" />
                     Launch With Weblyfy
-                    <span aria-hidden="true" className="h-px w-5 bg-rose-500/60" />
+                    <span aria-hidden="true" className="h-px w-5 bg-[#E62E4D]/50" />
                   </p>
 
-                  <h2 className="mt-5 text-[28px] font-bold leading-[1.14] tracking-[-0.03em] text-[#F4F4F6] sm:text-[42px]">
+                  <h2 className="mt-5 text-[28px] font-bold leading-[1.14] tracking-[-0.03em] text-[#111827] sm:text-[42px]">
                     Ready to unify your
                     <br />
                     restaurant or{" "}
-                    <span className="text-[#F43F5E]">hotel group?</span>
+                    <span className="text-[#E62E4D]">business?</span>
                   </h2>
 
-                  <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
-                    Create your workspace in minutes with role-based access and
-                    multi-outlet governance built in from day one.
+                  <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#64748B] sm:text-base">
+                    Create your workspace in minutes with Weblyfy Lite or full
+                    multi-outlet Weblyfy Pro built in from day one.
                   </p>
 
                   <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
@@ -633,24 +582,24 @@ export default function MarketingPage() {
                     </Link>
                     <Link
                       href="/login"
-                      className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-white/[0.14] bg-white/[0.02] px-6 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E92750]/60 sm:w-auto"
+                      className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-[#E5E7EB] bg-white px-6 text-sm font-medium text-[#111827] transition-colors hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60 sm:w-auto"
                     >
                       Sign in
                     </Link>
                   </div>
 
                   {/* Subtle bottom trust strip */}
-                  <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/[0.07] pt-6 text-xs text-zinc-400">
+                  <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#E5E7EB] pt-6 text-xs text-[#64748B]">
                     <span className="inline-flex items-center gap-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#E62E4D]" aria-hidden="true" />
                       Multi-outlet ready
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <ShieldCheck className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#E62E4D]" aria-hidden="true" />
                       PostgreSQL RLS security
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                      <Clock className="h-3.5 w-3.5 text-[#E62E4D]" aria-hidden="true" />
                       Setup in minutes
                     </span>
                   </div>
@@ -662,38 +611,38 @@ export default function MarketingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.07] bg-[#08080C] py-12 sm:py-14">
+      <footer className="border-t border-[#E5E7EB] bg-[#F8FAFC] py-12 sm:py-14">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-4 lg:px-8">
           <div className="col-span-2 space-y-4 lg:col-span-1">
-            <WeblyfyLogo showTagline size="sm" inverted />
-            <p className="text-xs leading-relaxed text-zinc-400">
+            <WeblyfyLogo showTagline size="sm" />
+            <p className="text-xs leading-relaxed text-[#64748B]">
               {SITE_CONFIG.tagline} Enterprise multi-tenant Restaurant Operating
               System for restaurants, hotels, and hospitality chains.
             </p>
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-200">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111827]">
               Platform
             </h3>
-            <ul className="mt-4 space-y-2.5 text-xs text-zinc-400">
+            <ul className="mt-4 space-y-2.5 text-xs text-[#64748B]">
               <li>
-                <a href="#architecture" className="transition-colors hover:text-white">
+                <a href="#architecture" className="transition-colors hover:text-[#E62E4D]">
                   Architecture
                 </a>
               </li>
               <li>
-                <a href="#modules" className="transition-colors hover:text-white">
+                <a href="#modules" className="transition-colors hover:text-[#E62E4D]">
                   Modules
                 </a>
               </li>
               <li>
-                <a href="#workflow" className="transition-colors hover:text-white">
+                <a href="#workflow" className="transition-colors hover:text-[#E62E4D]">
                   Workflow
                 </a>
               </li>
               <li>
-                <a href="#faq" className="transition-colors hover:text-white">
+                <a href="#faq" className="transition-colors hover:text-[#E62E4D]">
                   FAQ
                 </a>
               </li>
@@ -701,27 +650,27 @@ export default function MarketingPage() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-200">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111827]">
               Workspace
             </h3>
-            <ul className="mt-4 space-y-2.5 text-xs text-zinc-400">
+            <ul className="mt-4 space-y-2.5 text-xs text-[#64748B]">
               <li>
-                <Link href="/login" className="transition-colors hover:text-white">
+                <Link href="/login" className="transition-colors hover:text-[#E62E4D]">
                   Sign in
                 </Link>
               </li>
               <li>
-                <Link href="/register" className="transition-colors hover:text-white">
+                <Link href="/register" className="transition-colors hover:text-[#E62E4D]">
                   Create account
                 </Link>
               </li>
               <li>
-                <Link href="/overview" className="transition-colors hover:text-white">
+                <Link href="/overview" className="transition-colors hover:text-[#E62E4D]">
                   Dashboard overview
                 </Link>
               </li>
               <li>
-                <Link href="/onboarding" className="transition-colors hover:text-white">
+                <Link href="/onboarding" className="transition-colors hover:text-[#E62E4D]">
                   Organisation onboarding
                 </Link>
               </li>
@@ -729,10 +678,10 @@ export default function MarketingPage() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-200">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111827]">
               Security
             </h3>
-            <ul className="mt-4 space-y-2.5 text-xs text-zinc-400">
+            <ul className="mt-4 space-y-2.5 text-xs text-[#64748B]">
               <li>PostgreSQL Row Level Security</li>
               <li>8 Hospitality &amp; Admin Roles</li>
               <li>Server-Verified Sessions</li>
@@ -741,7 +690,7 @@ export default function MarketingPage() {
           </div>
         </div>
 
-        <div className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-white/[0.06] px-4 pt-6 text-xs text-zinc-500 sm:flex-row sm:px-6">
+        <div className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-[#E5E7EB] px-4 pt-6 text-xs text-[#64748B] sm:flex-row sm:px-6">
           <span>© 2026 Weblyfy Technologies. All rights reserved.</span>
           <span>{SITE_CONFIG.tagline}</span>
         </div>

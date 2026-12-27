@@ -94,17 +94,17 @@ export function MarketingNavbar() {
         className={cn(
           "pointer-events-auto mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3 transition-[background-color,border-color,box-shadow,max-width] duration-300 ease-out sm:gap-3 sm:px-5",
           scrolled
-            ? "max-w-6xl border-white/[0.12] bg-[#101017]/85 shadow-[0_18px_48px_-14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
-            : "border-white/[0.06] bg-[#0B0B10]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-lg"
+            ? "max-w-6xl border-[#E5E7EB] bg-white/95 shadow-lg backdrop-blur-xl"
+            : "border-[#E5E7EB] bg-white/85 shadow-xs backdrop-blur-lg"
         )}
       >
         {/* Brand: Weblyfy */}
         <Link
           href="/"
-          className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60"
+          className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60"
         >
           <WeblyfyMark className="h-8 w-8 rounded-[9px]" />
-          <span className="text-[17px] font-extrabold tracking-[-0.035em] text-[#F4F4F6] whitespace-nowrap">
+          <span className="text-[17px] font-extrabold tracking-[-0.035em] text-[#111827] whitespace-nowrap">
             Weblyfy
           </span>
         </Link>
@@ -112,7 +112,7 @@ export function MarketingNavbar() {
         {/* Center Floating Glass Icon Nav Pill */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-md lg:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-[#E5E7EB] bg-[#F8FAFC] p-1 lg:flex"
         >
           {MARKETING_NAV_LINKS.map((item) => {
             const Icon = item.icon;
@@ -123,18 +123,18 @@ export function MarketingNavbar() {
                 href={item.href}
                 onClick={() => setActiveId(item.id)}
                 className={cn(
-                  "group relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60",
+                  "group relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60",
                   isActive
-                    ? "bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_0_1px_rgba(255,255,255,0.1)]"
-                    : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100"
+                    ? "bg-white text-[#111827] shadow-xs ring-1 ring-[#E5E7EB]"
+                    : "text-[#64748B] hover:bg-white/70 hover:text-[#111827]"
                 )}
               >
                 <Icon
                   className={cn(
                     "h-3.5 w-3.5 shrink-0 transition-all duration-200 group-hover:scale-110",
                     isActive
-                      ? "text-rose-400"
-                      : "text-zinc-500 group-hover:text-rose-400"
+                      ? "text-[#E62E4D]"
+                      : "text-[#94A3B8] group-hover:text-[#E62E4D]"
                   )}
                   aria-hidden="true"
                 />
@@ -147,7 +147,7 @@ export function MarketingNavbar() {
         {/* Compact Tablet Icon Dock (md to lg) */}
         <nav
           aria-label="Primary tablet"
-          className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 md:flex lg:hidden"
+          className="hidden items-center gap-1 rounded-full border border-[#E5E7EB] bg-[#F8FAFC] p-1 md:flex lg:hidden"
         >
           {MARKETING_NAV_LINKS.map((item) => {
             const Icon = item.icon;
@@ -160,10 +160,10 @@ export function MarketingNavbar() {
                 aria-label={item.label}
                 onClick={() => setActiveId(item.id)}
                 className={cn(
-                  "inline-flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60",
+                  "inline-flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60",
                   isActive
-                    ? "bg-white/[0.1] text-rose-400 ring-1 ring-white/15"
-                    : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
+                    ? "bg-white text-[#E62E4D] ring-1 ring-[#E5E7EB]"
+                    : "text-[#64748B] hover:bg-white hover:text-[#111827]"
                 )}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -176,9 +176,9 @@ export function MarketingNavbar() {
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/login"
-            className="hidden h-9 items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 text-[13px] font-medium text-zinc-200 whitespace-nowrap transition-all duration-200 hover:border-white/20 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60 sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-3.5 text-[13px] font-medium text-[#111827] whitespace-nowrap transition-all duration-200 hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60 sm:inline-flex"
           >
-            <LogIn className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+            <LogIn className="h-3.5 w-3.5 text-[#64748B]" aria-hidden="true" />
             <span>Sign In</span>
           </Link>
 

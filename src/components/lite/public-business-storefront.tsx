@@ -188,7 +188,7 @@ export function PublicBusinessStorefront({
           <div
             className="h-full w-full"
             style={{
-              background: `linear-gradient(135deg, ${business.accent_color} 0%, #111827 100%)`,
+              background: `linear-gradient(135deg, ${business.accent_color} 0%, #9F1239 100%)`,
             }}
           />
         )}

@@ -57,28 +57,28 @@ export function MobileNav() {
         <button
           type="button"
           aria-label="Open navigation menu"
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.05] text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.1] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60 md:hidden cursor-pointer"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#111827] transition-colors hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60 md:hidden cursor-pointer"
         >
           <Menu className="h-4 w-4" aria-hidden="true" />
         </button>
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-80 border-l border-white/[0.1] bg-[#0E0E15] p-0 text-white"
+        className="w-80 border-l border-[#E5E7EB] bg-white p-0 text-[#111827]"
       >
-        <div className="flex h-16 items-center gap-2.5 border-b border-white/[0.08] px-5 pr-12">
+        <div className="flex h-16 items-center gap-2.5 border-b border-[#E5E7EB] px-5 pr-12">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SheetDescription className="sr-only">
             Navigate sections or sign in to your workspace.
           </SheetDescription>
           <WeblyfyMark className="h-7 w-7 rounded-[8px]" />
-          <span className="truncate text-base font-extrabold tracking-[-0.03em] text-white">
+          <span className="truncate text-base font-extrabold tracking-[-0.03em] text-[#111827]">
             Weblyfy
           </span>
         </div>
 
         <nav aria-label="Mobile primary" className="flex flex-1 flex-col p-4">
-          <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
+          <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#64748B]">
             Explore Platform
           </p>
           <div className="space-y-1">
@@ -89,23 +89,23 @@ export function MobileNav() {
                   key={link.label}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="group flex items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-white/[0.05]"
+                  className="group flex items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-[#F8FAFC]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.09] bg-white/[0.03] text-rose-400 transition-colors group-hover:border-rose-500/35 group-hover:bg-rose-500/10">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#FFF1F3] text-[#E62E4D] transition-colors">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-white">
+                      <p className="text-sm font-semibold text-[#111827]">
                         {link.label}
                       </p>
-                      <p className="text-[11px] text-zinc-400">
+                      <p className="text-[11px] text-[#64748B]">
                         {link.description}
                       </p>
                     </div>
                   </div>
                   <ChevronRight
-                    className="h-4 w-4 shrink-0 text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:text-rose-400"
+                    className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#E62E4D]"
                     aria-hidden="true"
                   />
                 </a>
@@ -113,13 +113,13 @@ export function MobileNav() {
             })}
           </div>
 
-          <div className="mt-auto space-y-2.5 border-t border-white/[0.08] pt-4">
+          <div className="mt-auto space-y-2.5 border-t border-[#E5E7EB] pt-4">
             <Link
               href="/login"
               onClick={() => setOpen(false)}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/[0.15] bg-white/[0.04] px-4 text-sm font-medium text-zinc-100 transition-colors hover:border-white/25 hover:bg-white/[0.08]"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 text-sm font-medium text-[#111827] transition-colors hover:bg-[#F8FAFC]"
             >
-              <LogIn className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+              <LogIn className="h-4 w-4 text-[#64748B]" aria-hidden="true" />
               Sign In
             </Link>
             <Link

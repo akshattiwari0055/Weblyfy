@@ -238,10 +238,10 @@ export function FloorPlanEditor({
                   rotation: (selectedTable.rotation + 45) % 360,
                 })
               }
-              title="Rotate +45°"
+              title="Rotate +45Â°"
             >
               <RotateCw className="h-3.5 w-3.5" />
-              {selectedTable.rotation}°
+              {selectedTable.rotation}Â°
             </Button>
             <Button
               type="button"
@@ -289,7 +289,7 @@ export function FloorPlanEditor({
             size="sm"
             loading={isSaving}
             onClick={() => void handleSaveLayout()}
-            className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+            className="bg-[#E62E4D] text-white hover:bg-[#D12240]"
           >
             <Save className="h-3.5 w-3.5" />
             Save Layout
@@ -341,7 +341,7 @@ export function FloorPlanEditor({
                   !panMode && "cursor-move",
                   table.shape === "circle" ? "rounded-full" : "rounded-xl",
                   statusMeta.cardBorder,
-                  isSelected && "ring-2 ring-[#2563EB] ring-offset-2"
+                  isSelected && "ring-2 ring-[#E62E4D] ring-offset-2"
                 )}
               >
                 <div className="flex items-center gap-1.5">

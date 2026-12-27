@@ -44,7 +44,7 @@ export const businessProfileSchema = z.object({
   registration_number: z.string().trim().max(50).optional().nullable(),
   logo_url: z.string().trim().optional().nullable(),
   cover_image_url: z.string().trim().optional().nullable(),
-  primary_color: z.string().trim().regex(/^#[0-9A-Fa-f]{6}$/, "Use hex color e.g. #2563EB"),
+  primary_color: z.string().trim().regex(/^#[0-9A-Fa-f]{6}$/, "Use hex color e.g. #E62E4D"),
   secondary_color: z.string().trim().regex(/^#[0-9A-Fa-f]{6}$/, "Use hex color e.g. #111827"),
   instagram_url: z.string().trim().optional().nullable(),
   facebook_url: z.string().trim().optional().nullable(),

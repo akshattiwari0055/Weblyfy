@@ -431,7 +431,7 @@ export function CustomerMenuView({
               </div>
               <div className="mt-0.5 flex items-center gap-2 text-xs text-[#64748B]">
                 <span className="truncate">{table.organisation_name}</span>
-                <span>•</span>
+                <span>â€¢</span>
                 <button
                   type="button"
                   onClick={() => setHoursOpen(true)}
@@ -1077,7 +1077,7 @@ export function CustomerMenuView({
                   onClick={handleSaveToCart}
                   className="flex-1 bg-[#E62E4D] text-white hover:bg-[#D12240]"
                 >
-                  {editingCartKey ? "Update Item" : "Add to Cart"} •{" "}
+                  {editingCartKey ? "Update Item" : "Add to Cart"} â€¢{" "}
                   {formatMoney(customisingTotal, settings.currency)}
                 </Button>
               </div>
@@ -1109,7 +1109,7 @@ export function CustomerMenuView({
               )}
             </DialogTitle>
             <DialogDescription>
-              {table.outlet_name} • Table {table.table_number}
+              {table.outlet_name} â€¢ Table {table.table_number}
             </DialogDescription>
           </DialogHeader>
 
@@ -1174,7 +1174,7 @@ export function CustomerMenuView({
                               setCartOpen(false);
                               openCustomise(sourceItem, line);
                             }}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#E62E4D] hover:underline"
                           >
                             <Pencil className="h-3 w-3" />
                             Edit

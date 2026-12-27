@@ -129,7 +129,7 @@ export function MenuDashboard({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search menus..."
-            className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-xs focus:border-[#2563EB] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-xs focus:border-[#E62E4D] focus:outline-none"
           />
         </div>
 
@@ -155,14 +155,14 @@ export function MenuDashboard({
             className="h-9 rounded-lg border border-border bg-background px-3 text-xs"
           >
             <option value="newest">Sort: Newest</option>
-            <option value="name">Sort: Name A–Z</option>
+            <option value="name">Sort: Name Aâ€“Z</option>
             <option value="items">Sort: Most Items</option>
           </select>
 
           <Button
             asChild
             size="sm"
-            className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+            className="bg-[#E62E4D] text-white hover:bg-[#D12240]"
           >
             <Link href="/dashboard/menu/new">
               <Plus className="h-4 w-4" />
@@ -179,7 +179,7 @@ export function MenuDashboard({
           title="No menus created yet"
           description="Create your first digital menu, organise categories, add dishes with variants and add-ons, and assign it to outlets."
           action={
-            <Button asChild className="bg-[#2563EB] text-white">
+            <Button asChild className="bg-[#E62E4D] text-white">
               <Link href="/dashboard/menu/new">
                 <Plus className="h-4 w-4" />
                 Create First Menu
@@ -213,7 +213,7 @@ export function MenuDashboard({
                         {menu.name}
                       </h3>
                       <p className="text-xs text-muted-foreground">
-                        {typeLabel} · {outletCount} outlet
+                        {typeLabel} Â· {outletCount} outlet
                         {outletCount === 1 ? "" : "s"}
                       </p>
                     </div>

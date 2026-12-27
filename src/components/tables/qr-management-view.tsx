@@ -197,7 +197,7 @@ export function QrManagementView({
             type="button"
             size="sm"
             onClick={() => window.print()}
-            className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+            className="bg-[#E62E4D] text-white hover:bg-[#D12240]"
           >
             <Printer className="h-3.5 w-3.5" />
             Print A4 QR Sheet
@@ -218,7 +218,7 @@ export function QrManagementView({
             {tables.map((table) => {
               const qt = qrTokens.find((q) => q.table_id === table.id);
               const secName =
-                sections.find((s) => s.id === table.section_id)?.name ?? "—";
+                sections.find((s) => s.id === table.section_id)?.name ?? "â€”";
               const imgSrc = qrImages[table.id];
               const checked = selectedIds.includes(table.id);
 
@@ -249,7 +249,7 @@ export function QrManagementView({
                       </Badge>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {secName} · {table.capacity} seats
+                      {secName} Â· {table.capacity} seats
                     </p>
 
                     <div className="my-4 flex items-center justify-center rounded-xl border border-border bg-white p-4">

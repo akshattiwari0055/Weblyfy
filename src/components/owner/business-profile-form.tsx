@@ -55,7 +55,7 @@ export function BusinessProfileForm({
       registration_number: organisation.registration_number ?? "",
       logo_url: branding?.logo_url ?? organisation.logo_url ?? null,
       cover_image_url: branding?.cover_image_url ?? null,
-      primary_color: branding?.primary_color ?? "#2563EB",
+      primary_color: branding?.primary_color ?? "#E62E4D",
       secondary_color: branding?.secondary_color ?? "#111827",
       instagram_url: branding?.instagram_url ?? "",
       facebook_url: branding?.facebook_url ?? "",
@@ -326,7 +326,7 @@ export function BusinessProfileForm({
           type="submit"
           loading={isSubmitting}
           loadingText="Saving profile..."
-          className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+          className="bg-[#E62E4D] text-white hover:bg-[#D12240]"
         >
           <Save className="h-4 w-4" />
           Save Business Profile

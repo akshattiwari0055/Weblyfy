@@ -50,7 +50,7 @@ export function OrgMembersPanel({ members, canManage }: OrgMembersPanelProps) {
         >
           <div>
             <h2 className="flex items-center gap-2 text-base font-semibold">
-              <UserPlus className="h-4 w-4 text-[#2563EB]" />
+              <UserPlus className="h-4 w-4 text-[#E62E4D]" />
               Add Organisation Member
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -94,7 +94,7 @@ export function OrgMembersPanel({ members, canManage }: OrgMembersPanelProps) {
               <Button
                 type="submit"
                 loading={isAdding}
-                className="w-full bg-[#2563EB] text-white"
+                className="w-full bg-[#E62E4D] text-white"
               >
                 Add
               </Button>
@@ -106,7 +106,7 @@ export function OrgMembersPanel({ members, canManage }: OrgMembersPanelProps) {
       {/* Members Table */}
       <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xs">
         <div className="flex items-center gap-2 border-b border-border px-5 py-4">
-          <Users className="h-4 w-4 text-[#2563EB]" />
+          <Users className="h-4 w-4 text-[#E62E4D]" />
           <h2 className="text-sm font-semibold">
             Organisation Members ({members.length})
           </h2>
@@ -127,10 +127,10 @@ export function OrgMembersPanel({ members, canManage }: OrgMembersPanelProps) {
               {members.map((m) => (
                 <tr key={m.id}>
                   <td className="px-5 py-3.5 font-medium text-foreground">
-                    {m.profile?.full_name || "—"}
+                    {m.profile?.full_name || "â€”"}
                   </td>
                   <td className="px-5 py-3.5 text-muted-foreground">
-                    {m.profile?.email || "—"}
+                    {m.profile?.email || "â€”"}
                   </td>
                   <td className="px-5 py-3.5">
                     <Badge variant="default">{ROLE_LABELS[m.role]}</Badge>

@@ -83,14 +83,14 @@ export function OutletsList({ outlets, initialQuery = "" }: OutletsListProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search outlets by name, type, or city..."
-            className="h-9 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-xs focus:border-[#2563EB] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-xs focus:border-[#E62E4D] focus:outline-none"
           />
         </div>
 
         <Button
           asChild
           size="sm"
-          className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+          className="bg-[#E62E4D] text-white hover:bg-[#D12240]"
         >
           <Link href="/dashboard/outlets/new">
             <Plus className="h-4 w-4" />
@@ -105,7 +105,7 @@ export function OutletsList({ outlets, initialQuery = "" }: OutletsListProps) {
           title="No outlets found"
           description="Add a restaurant or hotel dining outlet to configure hours, preferences, and branding."
           action={
-            <Button asChild className="bg-[#2563EB] text-white">
+            <Button asChild className="bg-[#E62E4D] text-white">
               <Link href="/dashboard/outlets/new">
                 <Plus className="h-4 w-4" />
                 Add Outlet

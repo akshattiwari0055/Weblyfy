@@ -58,7 +58,7 @@ export function MenuPreview({
       <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col p-0 overflow-hidden">
         <DialogHeader className="flex flex-row items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <DialogTitle>Customer Menu Preview — {menu.name}</DialogTitle>
+            <DialogTitle>Customer Menu Preview â€” {menu.name}</DialogTitle>
             <p className="text-xs text-muted-foreground">
               Live preview of {organisationName}&apos;s menu structure.
             </p>
@@ -102,7 +102,7 @@ export function MenuPreview({
           >
             {/* Restaurant Banner */}
             <div className="border-b border-border bg-surface px-6 py-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#E62E4D]">
                 {organisationName}
               </p>
               <h2 className="mt-1 text-xl font-bold text-foreground">
@@ -122,7 +122,7 @@ export function MenuPreview({
                   className={cn(
                     "shrink-0 rounded-full border px-3 py-1 text-xs font-medium cursor-pointer",
                     selectedCatId === "all"
-                      ? "border-[#2563EB] bg-[#2563EB] text-white"
+                      ? "border-[#E62E4D] bg-[#E62E4D] text-white"
                       : "border-border bg-surface text-muted-foreground"
                   )}
                 >
@@ -136,7 +136,7 @@ export function MenuPreview({
                     className={cn(
                       "shrink-0 rounded-full border px-3 py-1 text-xs font-medium cursor-pointer",
                       selectedCatId === c.id
-                        ? "border-[#2563EB] bg-[#2563EB] text-white"
+                        ? "border-[#E62E4D] bg-[#E62E4D] text-white"
                         : "border-border bg-surface text-muted-foreground"
                     )}
                   >
@@ -218,7 +218,7 @@ export function MenuPreview({
                                       {item.use_variant_pricing &&
                                       itemVars.length > 0 ? (
                                         <span>
-                                          from ₹
+                                          from â‚¹
                                           {Math.min(
                                             ...itemVars.map((v) =>
                                               Number(v.price)
@@ -227,13 +227,13 @@ export function MenuPreview({
                                         </span>
                                       ) : item.discounted_price !== null ? (
                                         <span>
-                                          ₹{Number(item.discounted_price)}{" "}
+                                          â‚¹{Number(item.discounted_price)}{" "}
                                           <span className="line-through text-muted-foreground">
-                                            ₹{Number(item.base_price)}
+                                            â‚¹{Number(item.base_price)}
                                           </span>
                                         </span>
                                       ) : (
-                                        <span>₹{Number(item.base_price)}</span>
+                                        <span>â‚¹{Number(item.base_price)}</span>
                                       )}
                                     </div>
                                   </div>
@@ -267,13 +267,13 @@ export function MenuPreview({
                                     <p className="text-[11px] text-muted-foreground">
                                       Options:{" "}
                                       {itemVars
-                                        .map((v) => `${v.name} (₹${v.price})`)
-                                        .join(" · ")}
+                                        .map((v) => `${v.name} (â‚¹${v.price})`)
+                                        .join(" Â· ")}
                                     </p>
                                   )}
 
                                   {itemMods.length > 0 && (
-                                    <p className="text-[11px] text-[#2563EB]">
+                                    <p className="text-[11px] text-[#E62E4D]">
                                       Customisable ({itemMods.length} add-on
                                       group{itemMods.length === 1 ? "" : "s"})
                                     </p>

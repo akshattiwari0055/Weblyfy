@@ -271,7 +271,7 @@ export function TableManagementDashboard({
               setTblShape("square");
               setTableModal({ mode: "create" });
             }}
-            className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+            className="bg-[#E62E4D] text-white hover:bg-[#D12240]"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Table
@@ -309,7 +309,7 @@ export function TableManagementDashboard({
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs font-medium cursor-pointer",
               selectedSectionId === "all"
-                ? "border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB]"
+                ? "border-[#E62E4D] bg-[#E62E4D]/10 text-[#E62E4D]"
                 : "border-border bg-background text-muted-foreground"
             )}
           >
@@ -324,7 +324,7 @@ export function TableManagementDashboard({
                 className={cn(
                   "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs",
                   selectedSectionId === sec.id
-                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB]"
+                    ? "border-[#E62E4D] bg-[#E62E4D]/10 text-[#E62E4D]"
                     : "border-border bg-background text-foreground"
                 )}
               >
@@ -428,7 +428,7 @@ export function TableManagementDashboard({
                 setSecDesc("");
                 setSectionModal({ mode: "create" });
               }}
-              className="bg-[#2563EB] text-white"
+              className="bg-[#E62E4D] text-white"
             >
               <Plus className="h-4 w-4" />
               Add First Section
@@ -468,7 +468,7 @@ export function TableManagementDashboard({
                 {filteredTables.map((table) => {
                   const secName =
                     sections.find((s) => s.id === table.section_id)?.name ??
-                    "—";
+                    "â€”";
                   return (
                     <tr key={table.id} className="hover:bg-muted/30">
                       <td className="px-4 py-3.5 font-semibold text-foreground">
@@ -601,7 +601,7 @@ export function TableManagementDashboard({
               <Button
                 type="submit"
                 loading={isBusy}
-                className="bg-[#2563EB] text-white"
+                className="bg-[#E62E4D] text-white"
               >
                 Save Section
               </Button>
@@ -689,7 +689,7 @@ export function TableManagementDashboard({
               <Button
                 type="submit"
                 loading={isBusy}
-                className="bg-[#2563EB] text-white"
+                className="bg-[#E62E4D] text-white"
               >
                 Save Table
               </Button>

@@ -215,7 +215,7 @@ export function NewOutletForm({ organisationId }: NewOutletFormProps) {
           type="submit"
           loading={isSubmitting}
           loadingText="Creating outlet..."
-          className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+          className="bg-[#E62E4D] text-white hover:bg-[#D12240]"
         >
           <Plus className="h-4 w-4" />
           Create Outlet

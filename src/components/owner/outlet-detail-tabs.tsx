@@ -138,7 +138,7 @@ export function OutletDetailTabs({
     outlet.cover_image_url ?? null
   );
   const [accentColor, setAccentColor] = React.useState(
-    outlet.accent_color || "#2563EB"
+    outlet.accent_color || "#E62E4D"
   );
 
   async function saveGeneral(e: React.FormEvent) {
@@ -229,7 +229,7 @@ export function OutletDetailTabs({
             </Badge>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            {outlet.outlet_type || "Fine Dining"} · Slug: /{outlet.slug}
+            {outlet.outlet_type || "Fine Dining"} Â· Slug: /{outlet.slug}
           </p>
         </div>
       </div>
@@ -247,7 +247,7 @@ export function OutletDetailTabs({
               className={cn(
                 "inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer",
                 active
-                  ? "border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB]"
+                  ? "border-[#E62E4D] bg-[#E62E4D]/10 text-[#E62E4D]"
                   : "border-border bg-surface text-muted-foreground hover:text-foreground"
               )}
             >
@@ -270,11 +270,11 @@ export function OutletDetailTabs({
             </p>
             <div className="space-y-2 pt-2">
               <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 text-[#2563EB]" />
+                <Phone className="h-3.5 w-3.5 text-[#E62E4D]" />
                 <span>{outlet.phone || "No phone"}</span>
               </p>
               <p className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 text-[#2563EB]" />
+                <MapPin className="h-3.5 w-3.5 text-[#E62E4D]" />
                 <span>
                   {[outlet.address, outlet.city, outlet.state, outlet.postal_code]
                     .filter(Boolean)
@@ -298,7 +298,7 @@ export function OutletDetailTabs({
               <div className="rounded-lg border border-border bg-muted/40 p-3">
                 <p className="text-muted-foreground">Currency &amp; Tax</p>
                 <p className="mt-1 font-mono text-lg font-semibold">
-                  {currency} · {taxPct}%
+                  {currency} Â· {taxPct}%
                 </p>
               </div>
             </div>
@@ -388,7 +388,7 @@ export function OutletDetailTabs({
             <Button
               type="submit"
               loading={isSaving}
-              className="bg-[#2563EB] text-white"
+              className="bg-[#E62E4D] text-white"
             >
               <Save className="h-4 w-4" />
               Save General Settings
@@ -511,7 +511,7 @@ export function OutletDetailTabs({
                           )
                         )
                       }
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#E62E4D] hover:underline cursor-pointer"
                     >
                       <Plus className="h-3 w-3" /> Add split shift slot
                     </button>
@@ -559,7 +559,7 @@ export function OutletDetailTabs({
                       }
                       className="text-destructive cursor-pointer"
                     >
-                      ×
+                      Ã—
                     </button>
                   </Badge>
                 ))}
@@ -572,7 +572,7 @@ export function OutletDetailTabs({
               type="button"
               loading={isSaving}
               onClick={() => void saveHours()}
-              className="bg-[#2563EB] text-white"
+              className="bg-[#E62E4D] text-white"
             >
               <Save className="h-4 w-4" />
               Save Operating Hours
@@ -599,10 +599,10 @@ export function OutletDetailTabs({
                 }
                 className="flex h-10 w-full rounded-lg border border-input bg-surface px-3 text-sm"
               >
-                <option value="INR">INR (₹)</option>
+                <option value="INR">INR (â‚¹)</option>
                 <option value="USD">USD ($)</option>
-                <option value="EUR">EUR (€)</option>
-                <option value="GBP">GBP (£)</option>
+                <option value="EUR">EUR (â‚¬)</option>
+                <option value="GBP">GBP (Â£)</option>
                 <option value="AED">AED</option>
               </select>
             </div>
@@ -679,7 +679,7 @@ export function OutletDetailTabs({
             <Button
               type="submit"
               loading={isSaving}
-              className="bg-[#2563EB] text-white"
+              className="bg-[#E62E4D] text-white"
             >
               <Save className="h-4 w-4" />
               Save Preferences
@@ -728,7 +728,7 @@ export function OutletDetailTabs({
             <Button
               type="submit"
               loading={isSaving}
-              className="bg-[#2563EB] text-white"
+              className="bg-[#E62E4D] text-white"
             >
               <Save className="h-4 w-4" />
               Save Branding

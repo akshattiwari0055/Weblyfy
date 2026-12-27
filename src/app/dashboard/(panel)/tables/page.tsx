@@ -23,7 +23,7 @@ export default async function TablesPage() {
           title="No outlet selected"
           description="Create an outlet first before setting up dining sections, floor plans, and table QR codes."
           action={
-            <Button asChild className="bg-[#2563EB] text-white">
+            <Button asChild className="bg-[#E62E4D] text-white">
               <Link href="/dashboard/outlets/new">Create First Outlet</Link>
             </Button>
           }

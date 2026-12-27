@@ -95,7 +95,7 @@ export function MenuImageUploader({
               </>
             ) : (
               <>
-                <Upload className="h-3.5 w-3.5 text-[#2563EB]" />
+                <Upload className="h-3.5 w-3.5 text-[#E62E4D]" />
                 <span>{value ? "Replace" : "Upload"}</span>
               </>
             )}

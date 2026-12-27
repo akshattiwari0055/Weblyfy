@@ -161,7 +161,7 @@ export function NewMenuForm({ outlets }: NewMenuFormProps) {
           type="submit"
           loading={isSubmitting}
           loadingText="Creating menu..."
-          className="bg-[#2563EB] text-white"
+          className="bg-[#E62E4D] text-white"
         >
           <Plus className="h-4 w-4" />
           Create Menu

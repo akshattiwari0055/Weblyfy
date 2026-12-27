@@ -140,7 +140,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
                 collapsed && "justify-center"
               )}
             >
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#2563EB]/10 text-[#2563EB]">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#E62E4D]/10 text-[#E62E4D]">
                 <Building2 className="h-4 w-4" />
               </div>
               {!collapsed && (
@@ -179,7 +179,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
                   </p>
                 </div>
                 {m.organisation_id === authContext.activeOrganisation?.id && (
-                  <Check className="h-4 w-4 text-[#2563EB]" />
+                  <Check className="h-4 w-4 text-[#E62E4D]" />
                 )}
               </DropdownMenuItem>
             ))}
@@ -205,7 +205,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
               className={cn(
                 "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-[#2563EB]/10 text-[#2563EB]"
+                  ? "bg-[#E62E4D]/10 text-[#E62E4D]"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 collapsed && "justify-center px-2"
               )}
@@ -285,7 +285,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
                   type="button"
                   className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-[#F8FAFC] dark:bg-muted px-3 text-xs font-medium text-foreground hover:bg-muted cursor-pointer"
                 >
-                  <Store className="h-3.5 w-3.5 text-[#2563EB]" />
+                  <Store className="h-3.5 w-3.5 text-[#E62E4D]" />
                   <span className="max-w-[140px] truncate">
                     {authContext.activeOutlet?.name ?? "No Outlets"}
                   </span>
@@ -308,7 +308,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
                     >
                       <span className="truncate">{o.name}</span>
                       {o.id === authContext.activeOutlet?.id && (
-                        <Check className="h-4 w-4 text-[#2563EB]" />
+                        <Check className="h-4 w-4 text-[#E62E4D]" />
                       )}
                     </DropdownMenuItem>
                   ))
@@ -326,7 +326,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search outlets..."
-                  className="h-9 w-52 rounded-lg border border-border bg-[#F8FAFC] dark:bg-muted pl-8 pr-3 text-xs focus:border-[#2563EB] focus:outline-none"
+                  className="h-9 w-52 rounded-lg border border-border bg-[#F8FAFC] dark:bg-muted pl-8 pr-3 text-xs focus:border-[#E62E4D] focus:outline-none"
                 />
               </div>
             </form>
@@ -360,7 +360,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
                   className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface py-1 pl-1.5 pr-2.5 cursor-pointer"
                 >
                   <Avatar className="h-7 w-7">
-                    <AvatarFallback className="bg-[#2563EB]/10 text-[#2563EB]">
+                    <AvatarFallback className="bg-[#E62E4D]/10 text-[#E62E4D]">
                       {getInitials(displayName, authContext.email)}
                     </AvatarFallback>
                   </Avatar>
@@ -375,7 +375,7 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
                   <p className="truncate text-xs text-muted-foreground">
                     {authContext.email}
                   </p>
-                  <Badge className="mt-1 bg-[#2563EB]/10 text-[#2563EB]">
+                  <Badge className="mt-1 bg-[#E62E4D]/10 text-[#E62E4D]">
                     {roleLabel}
                   </Badge>
                 </DropdownMenuLabel>

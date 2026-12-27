@@ -281,7 +281,7 @@ export function MenuItemEditor({
                   className={cn(
                     "rounded-full border px-3 py-1 text-xs font-medium cursor-pointer transition-colors",
                     active
-                      ? "border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB]"
+                      ? "border-[#E62E4D] bg-[#E62E4D]/10 text-[#E62E4D]"
                       : "border-border bg-background text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -295,7 +295,7 @@ export function MenuItemEditor({
         {/* Pricing */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <Label>Base price (₹)</Label>
+            <Label>Base price (â‚¹)</Label>
             <Input
               type="number"
               step="0.01"
@@ -305,7 +305,7 @@ export function MenuItemEditor({
             />
           </div>
           <div className="space-y-1.5">
-            <Label>Discounted price (₹)</Label>
+            <Label>Discounted price (â‚¹)</Label>
             <Input
               type="number"
               step="0.01"
@@ -404,7 +404,7 @@ export function MenuItemEditor({
           <Button
             type="submit"
             loading={isSaving}
-            className="bg-[#2563EB] text-white"
+            className="bg-[#E62E4D] text-white"
           >
             <Save className="h-4 w-4" />
             Save Core Item Details
@@ -418,7 +418,7 @@ export function MenuItemEditor({
           <div>
             <h2 className="text-base font-semibold">Variants (Sizes / Options)</h2>
             <p className="text-xs text-muted-foreground">
-              Example: Small ₹199, Medium ₹299, Large ₹399.
+              Example: Small â‚¹199, Medium â‚¹299, Large â‚¹399.
             </p>
           </div>
           <Button
@@ -460,7 +460,7 @@ export function MenuItemEditor({
                   type="number"
                   step="0.01"
                   min="0"
-                  placeholder="Price (₹)"
+                  placeholder="Price (â‚¹)"
                   value={v.price}
                   onChange={(e) =>
                     setVariants((prev) =>
@@ -516,7 +516,7 @@ export function MenuItemEditor({
             type="button"
             loading={isSaving}
             onClick={() => void handleSaveVariants()}
-            className="bg-[#2563EB] text-white"
+            className="bg-[#E62E4D] text-white"
           >
             <Save className="h-4 w-4" />
             Save Variants
@@ -663,7 +663,7 @@ export function MenuItemEditor({
                       type="number"
                       step="0.01"
                       min="0"
-                      placeholder="Price (₹)"
+                      placeholder="Price (â‚¹)"
                       value={opt.price}
                       onChange={(e) =>
                         setGroups((prev) =>
@@ -727,7 +727,7 @@ export function MenuItemEditor({
                       )
                     )
                   }
-                  className="text-xs font-medium text-[#2563EB] hover:underline cursor-pointer"
+                  className="text-xs font-medium text-[#E62E4D] hover:underline cursor-pointer"
                 >
                   + Add option
                 </button>
@@ -741,7 +741,7 @@ export function MenuItemEditor({
             type="button"
             loading={isSaving}
             onClick={() => void handleSaveModifiers()}
-            className="bg-[#2563EB] text-white"
+            className="bg-[#E62E4D] text-white"
           >
             <Save className="h-4 w-4" />
             Save Add-on Groups
@@ -756,7 +756,7 @@ export function MenuItemEditor({
             Outlet-Specific Pricing &amp; Availability
           </h2>
           <p className="text-xs text-muted-foreground">
-            Override the base price (₹{basePrice}) or availability per outlet
+            Override the base price (â‚¹{basePrice}) or availability per outlet
             without duplicating this item.
           </p>
         </div>
@@ -778,7 +778,7 @@ export function MenuItemEditor({
                     type="number"
                     step="0.01"
                     min="0"
-                    placeholder={`Default (₹${basePrice})`}
+                    placeholder={`Default (â‚¹${basePrice})`}
                     value={ov.price_override}
                     onChange={(e) =>
                       setOutletOverrides((prev) =>
@@ -815,7 +815,7 @@ export function MenuItemEditor({
             type="button"
             loading={isSaving}
             onClick={() => void handleSaveOverrides()}
-            className="bg-[#2563EB] text-white"
+            className="bg-[#E62E4D] text-white"
           >
             <Save className="h-4 w-4" />
             Save Outlet Overrides

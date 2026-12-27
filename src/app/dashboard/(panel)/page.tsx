@@ -58,7 +58,7 @@ export default async function OwnerOverviewPage() {
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </Button>
-          <Button asChild size="sm" className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]">
+          <Button asChild size="sm" className="bg-[#E62E4D] text-white hover:bg-[#D12240]">
             <Link href="/dashboard/outlets/new">
               <Plus className="h-4 w-4" />
               Add Outlet
@@ -124,9 +124,9 @@ export default async function OwnerOverviewPage() {
           <h2 className="text-base font-semibold">Your Outlets</h2>
           <Link
             href="/dashboard/outlets"
-            className="text-xs font-medium text-[#2563EB] hover:underline"
+            className="text-xs font-medium text-[#E62E4D] hover:underline"
           >
-            Manage all outlets →
+            Manage all outlets â†’
           </Link>
         </div>
 
@@ -136,7 +136,7 @@ export default async function OwnerOverviewPage() {
             title="No outlets added yet"
             description="Create your first restaurant or hotel dining outlet to configure hours, preferences, and branding."
             action={
-              <Button asChild className="bg-[#2563EB] text-white">
+              <Button asChild className="bg-[#E62E4D] text-white">
                 <Link href="/dashboard/outlets/new">
                   <Plus className="h-4 w-4" />
                   Add First Outlet
@@ -150,15 +150,15 @@ export default async function OwnerOverviewPage() {
               <Link
                 key={outlet.id}
                 href={`/dashboard/outlets/${outlet.id}`}
-                className="group rounded-xl border border-border bg-surface p-5 shadow-2xs transition-all hover:border-[#2563EB]/40 hover:shadow-sm"
+                className="group rounded-xl border border-border bg-surface p-5 shadow-2xs transition-all hover:border-[#E62E4D]/40 hover:shadow-sm"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold group-hover:text-[#2563EB]">
+                    <p className="font-semibold group-hover:text-[#E62E4D]">
                       {outlet.name}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {outlet.outlet_type || "Restaurant"} · {outlet.city || "—"}
+                      {outlet.outlet_type || "Restaurant"} Â· {outlet.city || "â€”"}
                     </p>
                   </div>
                   <Badge
@@ -171,7 +171,7 @@ export default async function OwnerOverviewPage() {
                 </div>
                 <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs text-muted-foreground">
                   <span>{outlet.table_count ?? 0} tables</span>
-                  <span>Configure →</span>
+                  <span>Configure â†’</span>
                 </div>
               </Link>
             ))}
@@ -183,9 +183,9 @@ export default async function OwnerOverviewPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Link
           href="/dashboard/business"
-          className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-[#2563EB]/40"
+          className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-[#E62E4D]/40"
         >
-          <Building2 className="h-5 w-5 text-[#2563EB]" />
+          <Building2 className="h-5 w-5 text-[#E62E4D]" />
           <div>
             <p className="text-sm font-semibold">Business Profile</p>
             <p className="text-xs text-muted-foreground">
@@ -195,9 +195,9 @@ export default async function OwnerOverviewPage() {
         </Link>
         <Link
           href="/dashboard/outlets"
-          className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-[#2563EB]/40"
+          className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-[#E62E4D]/40"
         >
-          <Store className="h-5 w-5 text-[#2563EB]" />
+          <Store className="h-5 w-5 text-[#E62E4D]" />
           <div>
             <p className="text-sm font-semibold">Outlet Operations</p>
             <p className="text-xs text-muted-foreground">
@@ -207,9 +207,9 @@ export default async function OwnerOverviewPage() {
         </Link>
         <Link
           href="/dashboard/settings"
-          className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-[#2563EB]/40"
+          className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-[#E62E4D]/40"
         >
-          <Users className="h-5 w-5 text-[#2563EB]" />
+          <Users className="h-5 w-5 text-[#E62E4D]" />
           <div>
             <p className="text-sm font-semibold">Team &amp; Settings</p>
             <p className="text-xs text-muted-foreground">

@@ -392,7 +392,7 @@ export function MenuEditor({
               className={cn(
                 "flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium cursor-pointer",
                 selectedCatId === "all"
-                  ? "bg-[#2563EB]/10 text-[#2563EB]"
+                  ? "bg-[#E62E4D]/10 text-[#E62E4D]"
                   : "hover:bg-muted"
               )}
             >
@@ -412,7 +412,7 @@ export function MenuEditor({
                   className={cn(
                     "group flex items-center justify-between rounded-lg border px-2.5 py-2 text-xs transition-colors",
                     selectedCatId === cat.id
-                      ? "border-[#2563EB]/40 bg-[#2563EB]/10 text-[#2563EB]"
+                      ? "border-[#E62E4D]/40 bg-[#E62E4D]/10 text-[#E62E4D]"
                       : "border-transparent hover:bg-muted"
                   )}
                 >
@@ -473,7 +473,7 @@ export function MenuEditor({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search items in this menu..."
-                className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-xs focus:border-[#2563EB] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-xs focus:border-[#E62E4D] focus:outline-none"
               />
             </div>
 
@@ -512,7 +512,7 @@ export function MenuEditor({
                   );
                   setItemModalOpen(true);
                 }}
-                className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+                className="bg-[#E62E4D] text-white hover:bg-[#D12240]"
               >
                 <Plus className="h-4 w-4" />
                 Add Item
@@ -529,7 +529,7 @@ export function MenuEditor({
                 <Button
                   type="button"
                   onClick={openCreateCategory}
-                  className="bg-[#2563EB] text-white"
+                  className="bg-[#E62E4D] text-white"
                 >
                   <Plus className="h-4 w-4" />
                   Add First Category
@@ -548,7 +548,7 @@ export function MenuEditor({
                 const checked = selectedItemIds.includes(item.id);
                 const catNameLookup =
                   categories.find((c) => c.id === item.category_id)?.name ??
-                  "—";
+                  "â€”";
                 return (
                   <div
                     key={item.id}
@@ -589,9 +589,9 @@ export function MenuEditor({
                           )}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          {catNameLookup} ·{" "}
+                          {catNameLookup} Â·{" "}
                           <span className="font-mono font-medium text-foreground">
-                            ₹{Number(item.base_price)}
+                            â‚¹{Number(item.base_price)}
                           </span>
                         </p>
                       </div>
@@ -698,7 +698,7 @@ export function MenuEditor({
               <Button
                 type="submit"
                 loading={isBusy}
-                className="bg-[#2563EB] text-white"
+                className="bg-[#E62E4D] text-white"
               >
                 Save Category
               </Button>
@@ -742,7 +742,7 @@ export function MenuEditor({
               />
             </div>
             <div className="space-y-1.5">
-              <Label>Base price (₹) *</Label>
+              <Label>Base price (â‚¹) *</Label>
               <Input
                 type="number"
                 step="0.01"
@@ -771,7 +771,7 @@ export function MenuEditor({
               <Button
                 type="submit"
                 loading={isBusy}
-                className="bg-[#2563EB] text-white"
+                className="bg-[#E62E4D] text-white"
               >
                 Create Item
               </Button>
@@ -849,7 +849,7 @@ export function MenuEditor({
               <Button
                 type="submit"
                 loading={isBusy}
-                className="bg-[#2563EB] text-white"
+                className="bg-[#E62E4D] text-white"
               >
                 Save Settings
               </Button>

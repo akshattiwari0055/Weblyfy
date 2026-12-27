@@ -28,25 +28,16 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
   const { isConfigured } = getSupabaseEnv();
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col overflow-x-clip bg-[#0B0B10] text-[#F4F4F6] selection:bg-[#E92750]/30 selection:text-white">
-      {/* Subtle architectural grid matching the landing page */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,#000_40%,transparent_100%)]"
-      />
-      {/* Deep burgundy ambient lighting matching the landing page */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-[540px] w-[920px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.28)_0%,rgba(76,5,25,0.12)_45%,transparent_72%)] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-10%] top-20 h-[420px] w-[420px] rounded-full bg-rose-700/15 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-[-8%] h-[360px] w-[520px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.18)_0%,transparent_70%)] blur-3xl"
-      />
+    <div className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-[#0B0B10] text-[#F4F4F6] selection:bg-[#E92750]/30 selection:text-white">
+      {/* Clipped ambient background layers so nothing overflows below the footer */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Subtle architectural grid matching the landing page */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,#000_40%,transparent_100%)]" />
+        {/* Deep burgundy ambient lighting matching the landing page */}
+        <div className="absolute -top-32 left-1/2 h-[540px] w-[920px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.28)_0%,rgba(76,5,25,0.12)_45%,transparent_72%)] blur-3xl" />
+        <div className="absolute right-[-10%] top-20 h-[420px] w-[420px] rounded-full bg-rose-700/15 blur-[120px]" />
+        <div className="absolute -bottom-32 left-[-8%] h-[360px] w-[520px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.18)_0%,transparent_70%)] blur-3xl" />
+      </div>
 
       {/* Main Content Grid */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-6 sm:px-8 sm:py-10 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-12 xl:gap-16">

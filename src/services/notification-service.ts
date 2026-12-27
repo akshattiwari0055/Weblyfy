@@ -1,4 +1,95 @@
+import nodemailer from "nodemailer";
 import type { SupabaseClient } from "@supabase/supabase-js";
+
+async function sendPlatformEmail(params: {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
+}): Promise<{
+  emailSent: boolean;
+  emailStatus: "sent" | "skipped_no_provider" | "failed";
+  emailError?: string;
+}> {
+  const gmailUser = process.env.GMAIL_USER?.trim();
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "").trim();
+
+  if (gmailUser && gmailPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: "smtp.gmail.com",
+        port: 465,
+        secure: true,
+        auth: {
+          user: gmailUser,
+          pass: gmailPass,
+        },
+      });
+      await transporter.sendMail({
+        from: `Weblyfy Restaurant OS <${gmailUser}>`,
+        to: params.to,
+        subject: params.subject,
+        text: params.text,
+        html: params.html,
+      });
+      return { emailSent: true, emailStatus: "sent" };
+    } catch (e) {
+      return {
+        emailSent: false,
+        emailStatus: "failed",
+        emailError: e instanceof Error ? e.message : "Gmail SMTP send failed.",
+      };
+    }
+  }
+
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
+
+  if (!resendKey || !fromEmail) {
+    return {
+      emailSent: false,
+      emailStatus: "skipped_no_provider",
+      emailError:
+        "No email provider configured. Set GMAIL_USER + GMAIL_APP_PASSWORD (free) or RESEND_API_KEY.",
+    };
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [params.to],
+        subject: params.subject,
+        text: params.text,
+        html: params.html,
+      }),
+    });
+
+    if (!res.ok) {
+      let msg = `Resend API error (${res.status})`;
+      try {
+        const errJson = (await res.json()) as { message?: string };
+        if (errJson?.message) msg = errJson.message;
+      } catch {
+        // Ignore parse failure
+      }
+      return { emailSent: false, emailStatus: "failed", emailError: msg };
+    }
+
+    return { emailSent: true, emailStatus: "sent" };
+  } catch (e) {
+    return {
+      emailSent: false,
+      emailStatus: "failed",
+      emailError: e instanceof Error ? e.message : "Email request failed.",
+    };
+  }
+}
 
 export type NotificationEventType =
   | "application.submitted"
@@ -50,11 +141,7 @@ export async function dispatchNotification({
 
   const inAppSent = !insertError;
 
-  // Optional Resend email integration when RESEND_API_KEY is configured
-  const resendKey = process.env.RESEND_API_KEY?.trim();
-  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
-
-  if (!resendKey || !fromEmail || !recipientEmail) {
+  if (!recipientEmail) {
     return {
       inAppSent,
       emailSent: false,
@@ -62,33 +149,17 @@ export async function dispatchNotification({
     };
   }
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [recipientEmail],
-        subject: `[Weblyfy] ${title}`,
-        text: `${title}\n\n${message}`,
-      }),
-    });
+  const sent = await sendPlatformEmail({
+    to: recipientEmail,
+    subject: `[Weblyfy] ${title}`,
+    text: `${title}\n\n${message}`,
+  });
 
-    return {
-      inAppSent,
-      emailSent: res.ok,
-      emailStatus: res.ok ? "sent" : "failed",
-    };
-  } catch {
-    return {
-      inAppSent,
-      emailSent: false,
-      emailStatus: "failed",
-    };
-  }
+  return {
+    inAppSent,
+    emailSent: sent.emailSent,
+    emailStatus: sent.emailStatus,
+  };
 }
 
 export function buildStaffInvitationEmailBody(params: {
@@ -171,38 +242,18 @@ export async function sendStaffInvitationEmail(params: {
   outletNames: string[];
   inviteUrl: string;
   inviterName: string;
-}): Promise<{ emailSent: boolean; emailStatus: "sent" | "skipped_no_provider" | "failed" }> {
+}): Promise<{
+  emailSent: boolean;
+  emailStatus: "sent" | "skipped_no_provider" | "failed";
+  emailError?: string;
+}> {
   const { subject, textBody, htmlBody } = buildStaffInvitationEmailBody(params);
-  const resendKey = process.env.RESEND_API_KEY?.trim();
-  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
-
-  if (!resendKey || !fromEmail) {
-    return { emailSent: false, emailStatus: "skipped_no_provider" };
-  }
-
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [params.recipientEmail],
-        subject,
-        text: textBody,
-        html: htmlBody,
-      }),
-    });
-
-    return {
-      emailSent: res.ok,
-      emailStatus: res.ok ? "sent" : "failed",
-    };
-  } catch {
-    return { emailSent: false, emailStatus: "failed" };
-  }
+  return sendPlatformEmail({
+    to: params.recipientEmail,
+    subject,
+    text: textBody,
+    html: htmlBody,
+  });
 }
 
 export function buildInvoiceBillEmailBody(params: {
@@ -288,57 +339,10 @@ export async function sendInvoiceBillEmail(params: {
   emailError?: string;
 }> {
   const { subject, textBody, htmlBody } = buildInvoiceBillEmailBody(params);
-  const resendKey = process.env.RESEND_API_KEY?.trim();
-  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
-
-  if (!resendKey || !fromEmail) {
-    return {
-      emailSent: false,
-      emailStatus: "skipped_no_provider",
-      emailError: "RESEND_API_KEY or RESEND_FROM_EMAIL is not configured on the server.",
-    };
-  }
-
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [params.recipientEmail],
-        subject,
-        text: textBody,
-        html: htmlBody,
-      }),
-    });
-
-    if (!res.ok) {
-      let msg = `Resend API error (${res.status})`;
-      try {
-        const errJson = (await res.json()) as { message?: string };
-        if (errJson?.message) msg = errJson.message;
-      } catch {
-        // Ignore parse failure
-      }
-      return {
-        emailSent: false,
-        emailStatus: "failed",
-        emailError: msg,
-      };
-    }
-
-    return {
-      emailSent: true,
-      emailStatus: "sent",
-    };
-  } catch (e) {
-    return {
-      emailSent: false,
-      emailStatus: "failed",
-      emailError: e instanceof Error ? e.message : "Email request failed.",
-    };
-  }
+  return sendPlatformEmail({
+    to: params.recipientEmail,
+    subject,
+    text: textBody,
+    html: htmlBody,
+  });
 }

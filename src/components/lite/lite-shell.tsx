@@ -34,14 +34,6 @@ const LITE_NAV = [
   { label: "Upgrade to Pro", href: "/dashboard/upgrade", icon: Sparkles },
 ];
 
-const MOBILE_NAV = [
-  { label: "Home", href: "/dashboard/lite", icon: Home },
-  { label: "Orders", href: "/dashboard/lite/orders", icon: ShoppingBag },
-  { label: "Bookings", href: "/dashboard/lite/bookings", icon: CalendarCheck },
-  { label: "Products", href: "/dashboard/business-page/catalogue", icon: Package },
-  { label: "Business", href: "/dashboard/business-page", icon: Store },
-];
-
 export function LiteShell({
   authContext,
   children,
@@ -52,6 +44,30 @@ export function LiteShell({
   const pathname = usePathname();
   const org = authContext.activeOrganisation;
   const orgName = org?.name ?? "My Business";
+  const interactionMode = org?.interaction_mode ?? "ordering";
+  const supportsOrdering = interactionMode === "ordering" || interactionMode === "both";
+  const supportsBookings = interactionMode === "booking" || interactionMode === "both";
+
+  const visibleNav = LITE_NAV.filter((item) => {
+    if (item.href === "/dashboard/lite/orders") return supportsOrdering;
+    if (item.href === "/dashboard/lite/bookings") return supportsBookings;
+    return true;
+  });
+
+  const visibleMobileNav = [
+    { label: "Home", href: "/dashboard/lite", icon: Home },
+    ...(supportsOrdering
+      ? [{ label: "Orders", href: "/dashboard/lite/orders", icon: ShoppingBag }]
+      : []),
+    ...(supportsBookings
+      ? [{ label: "Bookings", href: "/dashboard/lite/bookings", icon: CalendarCheck }]
+      : []),
+    { label: "Products", href: "/dashboard/business-page/catalogue", icon: Package },
+    { label: "Business", href: "/dashboard/business-page", icon: Store },
+    ...(!supportsOrdering || !supportsBookings
+      ? [{ label: "Settings", href: "/dashboard/lite/settings", icon: Settings }]
+      : []),
+  ].slice(0, 5);
 
   return (
     <GuideProvider
@@ -79,7 +95,7 @@ export function LiteShell({
         </div>
 
         <nav className="flex-1 space-y-1 p-3">
-          {LITE_NAV.map((item) => {
+          {visibleNav.map((item) => {
             const active =
               item.href === "/dashboard/lite"
                 ? pathname === item.href
@@ -154,7 +170,7 @@ export function LiteShell({
 
       {/* Mobile Fixed Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] md:hidden">
-        {MOBILE_NAV.map((item) => {
+        {visibleMobileNav.map((item) => {
           const active =
             item.href === "/dashboard/lite"
               ? pathname === item.href

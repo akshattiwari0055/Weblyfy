@@ -19,6 +19,9 @@ export default async function LiteBookCheckoutPage({
   if (business.redirect_slug) {
     redirect(`/b/${business.redirect_slug}/book/checkout`);
   }
+  if (business.interaction_mode !== "booking" && business.interaction_mode !== "both") {
+    redirect(`/b/${business.slug}`);
+  }
 
   return (
     <LiteBookingCheckout

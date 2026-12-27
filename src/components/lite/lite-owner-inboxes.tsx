@@ -89,7 +89,7 @@ export function LiteOrdersInbox({
       if (document.visibilityState === "visible") {
         React.startTransition(() => router.refresh());
       }
-    }, 3000);
+    }, 15000);
     return () => window.clearInterval(id);
   }, [router]);
   const [statusFilter, setStatusFilter] = React.useState<string>("all");
@@ -173,14 +173,19 @@ export function LiteOrdersInbox({
         targetOrder?.order_token ? String(targetOrder.order_token) : null,
         { lite_status: nextStatus }
       );
-      const res = await transitionLiteOrderStatusAction(orderId, nextStatus, reason);
-      if (res.error) {
-        toast.error(res.error);
+      try {
+        const res = await transitionLiteOrderStatusAction(orderId, nextStatus, reason);
+        if (res.error) {
+          toast.error(res.error);
+          router.refresh();
+          return;
+        }
+        toast.success(`Order updated to ${nextStatus.replace(/_/g, " ")}`);
         router.refresh();
-        return;
+      } catch {
+        toast.error("Network error. Please try again.");
+        router.refresh();
       }
-      toast.success(`Order updated to ${nextStatus.replace(/_/g, " ")}`);
-      router.refresh();
     });
   }
 
@@ -192,14 +197,19 @@ export function LiteOrdersInbox({
         targetOrder?.order_token ? String(targetOrder.order_token) : null,
         { payment_status: "paid" }
       );
-      const res = await markLiteOrderPaidAction(orderId);
-      if (res.error) {
-        toast.error(res.error);
+      try {
+        const res = await markLiteOrderPaidAction(orderId);
+        if (res.error) {
+          toast.error(res.error);
+          router.refresh();
+          return;
+        }
+        toast.success("Payment marked as paid.");
         router.refresh();
-        return;
+      } catch {
+        toast.error("Network error. Please try again.");
+        router.refresh();
       }
-      toast.success("Payment marked as paid.");
-      router.refresh();
     });
   }
 

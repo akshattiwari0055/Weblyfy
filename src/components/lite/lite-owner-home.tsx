@@ -171,7 +171,7 @@ export function LiteOwnerHome({
       if (document.visibilityState === "visible") {
         React.startTransition(() => router.refresh());
       }
-    }, 4000);
+    }, 15000);
 
     return () => {
       window.clearInterval(fallbackPoll);
@@ -216,14 +216,19 @@ export function LiteOwnerHome({
         targetOrder?.order_token ? String(targetOrder.order_token) : null,
         { lite_status: target }
       );
-      const res = await transitionLiteOrderStatusAction(orderId, target, reason);
-      if (res.error) {
-        toast.error(res.error);
+      try {
+        const res = await transitionLiteOrderStatusAction(orderId, target, reason);
+        if (res.error) {
+          toast.error(res.error);
+          router.refresh();
+          return;
+        }
+        toast.success(`Order ${target.replace(/_/g, " ")}`);
         router.refresh();
-        return;
+      } catch {
+        toast.error("Network error. Please try again.");
+        router.refresh();
       }
-      toast.success(`Order ${target.replace(/_/g, " ")}`);
-      router.refresh();
     });
   }
 

@@ -88,8 +88,8 @@ export function LiteShell({
                 ? `New order ${row.order_number} received!`
                 : "New customer order received!"
             );
+            React.startTransition(() => router.refresh());
           }
-          React.startTransition(() => router.refresh());
         }
       )
       .subscribe();

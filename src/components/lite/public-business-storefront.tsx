@@ -11,6 +11,7 @@ import {
   Globe,
   MapPin,
   MessageCircle,
+  Minus,
   Phone,
   Plus,
   Search,
@@ -97,7 +98,23 @@ export function PublicBusinessStorefront({
         ];
     setCart(next);
     writeLiteCart(business.slug, next);
-    toast.success(`Added ${item.name} to cart`);
+    if (!existing) {
+      toast.success(`Added ${item.name} to cart`);
+    }
+  }
+
+  function handleQuickDecrement(item: PublicBusinessPagePayload["items"][number]) {
+    const lineKey = buildCartLineKey(item.id, null, []);
+    const existing = cart.find((c) => c.lineKey === lineKey);
+    if (!existing) return;
+    const next =
+      existing.quantity <= 1
+        ? cart.filter((c) => c.lineKey !== lineKey)
+        : cart.map((c) =>
+            c.lineKey === lineKey ? { ...c, quantity: c.quantity - 1 } : c
+          );
+    setCart(next);
+    writeLiteCart(business.slug, next);
   }
 
   const openNow = React.useMemo(
@@ -465,6 +482,9 @@ export function PublicBusinessStorefront({
                   item.is_available &&
                   !business.temporarily_unavailable &&
                   business.accepting_orders;
+                const quickLineKey = buildCartLineKey(item.id, null, []);
+                const quickQty =
+                  cart.find((c) => c.lineKey === quickLineKey)?.quantity ?? 0;
 
                 return (
                   <div
@@ -501,6 +521,31 @@ export function PublicBusinessStorefront({
                             <Button asChild size="sm" variant="outline" className="h-8 text-xs">
                               <Link href={productHref}>Select</Link>
                             </Button>
+                          ) : quickQty > 0 ? (
+                            <div
+                              style={{ backgroundColor: business.accent_color }}
+                              className="inline-flex h-8 items-center rounded-lg text-white shadow-2xs"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => handleQuickDecrement(item)}
+                                className="flex h-8 w-8 items-center justify-center rounded-l-lg hover:bg-black/10 active:scale-95"
+                                aria-label={`Decrease ${item.name} quantity`}
+                              >
+                                <Minus className="h-3.5 w-3.5" />
+                              </button>
+                              <span className="min-w-[24px] text-center text-xs font-bold tabular-nums">
+                                {quickQty}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => handleQuickAdd(item)}
+                                className="flex h-8 w-8 items-center justify-center rounded-r-lg hover:bg-black/10 active:scale-95"
+                                aria-label={`Increase ${item.name} quantity`}
+                              >
+                                <Plus className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
                           ) : (
                             <Button
                               type="button"

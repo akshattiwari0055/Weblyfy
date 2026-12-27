@@ -334,7 +334,9 @@ export function LiteOrderDetailView({
         {timeline.map((t) => (
           <div key={String(t.id)} className="flex justify-between text-xs">
             <span>
-              <strong className="capitalize">{String(t.to_status).replace(/_/g, " ")}</strong>
+              <strong className="capitalize">
+                {String(t.lite_status ?? t.to_status).replace(/_/g, " ")}
+              </strong>
               {t.notes ? ` — ${String(t.notes)}` : ""}
             </span>
             <span className="text-[#64748B]">
@@ -568,7 +570,9 @@ export function LiteBookingDetailView({
         {timeline.map((t) => (
           <div key={String(t.id)} className="flex justify-between text-xs">
             <span>
-              <strong className="capitalize">{String(t.to_status).replace(/_/g, " ")}</strong>
+              <strong className="capitalize">
+                {String(t.lite_status ?? t.to_status).replace(/_/g, " ")}
+              </strong>
               {t.notes ? ` — ${String(t.notes)}` : ""}
             </span>
             <span className="text-[#64748B]">

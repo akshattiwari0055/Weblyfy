@@ -44,19 +44,12 @@ CREATE INDEX IF NOT EXISTS idx_orders_org_source_created
 CREATE INDEX IF NOT EXISTS idx_orders_razorpay_order_id
   ON public.orders(razorpay_order_id) WHERE razorpay_order_id IS NOT NULL;
 
--- 3. Order Status History (audit trail & customer timeline)
-CREATE TABLE IF NOT EXISTS public.order_status_history (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  order_id UUID NOT NULL REFERENCES public.orders(id) ON DELETE CASCADE,
-  organisation_id UUID NOT NULL REFERENCES public.organisations(id) ON DELETE CASCADE,
-  from_status TEXT,
-  to_status TEXT NOT NULL,
-  changed_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
-  notes TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+-- 3. Extend existing Order Status History (from Part 09) for Lite storefront tracking
+ALTER TABLE public.order_status_history
+  ADD COLUMN IF NOT EXISTS organisation_id UUID REFERENCES public.organisations(id) ON DELETE CASCADE,
+  ADD COLUMN IF NOT EXISTS lite_status TEXT;
 
-CREATE INDEX IF NOT EXISTS idx_order_status_history_order
+CREATE INDEX IF NOT EXISTS idx_order_status_history_order_asc
   ON public.order_status_history(order_id, created_at ASC);
 
 -- 4. Booking Availability Rules & Exceptions
@@ -727,8 +720,12 @@ BEGIN
     END IF;
   END LOOP;
 
-  INSERT INTO public.order_status_history (order_id, organisation_id, from_status, to_status, notes)
-  VALUES (v_order_id, v_org.id, NULL, 'new', 'Order placed by customer');
+  INSERT INTO public.order_status_history (
+    order_id, outlet_id, organisation_id, from_status, to_status, lite_status, notes
+  )
+  VALUES (
+    v_order_id, v_outlet.id, v_org.id, NULL, 'received'::public.order_status, 'new', 'Order placed by customer'
+  );
 
   -- Notify active organisation owners/managers
   INSERT INTO public.notifications (user_id, title, message, type, metadata)
@@ -821,7 +818,7 @@ BEGIN
   SELECT COALESCE(
     jsonb_agg(
       jsonb_build_object(
-        'status', h.to_status,
+        'status', COALESCE(h.lite_status, h.to_status::text),
         'notes', h.notes,
         'created_at', h.created_at
       ) ORDER BY h.created_at ASC
@@ -930,8 +927,12 @@ BEGIN
       updated_at = NOW()
   WHERE id = v_order.id;
 
-  INSERT INTO public.order_status_history (order_id, organisation_id, from_status, to_status, changed_by, notes)
-  VALUES (v_order.id, v_order.organisation_id, v_curr, p_target_status, v_user_id, NULLIF(trim(COALESCE(p_notes, '')), ''));
+  INSERT INTO public.order_status_history (
+    order_id, outlet_id, organisation_id, from_status, to_status, lite_status, actor_id, notes
+  )
+  VALUES (
+    v_order.id, v_order.outlet_id, v_order.organisation_id, v_order.status, v_enum_status, p_target_status, v_user_id, NULLIF(trim(COALESCE(p_notes, '')), '')
+  );
 
   RETURN jsonb_build_object('success', true, 'status', p_target_status);
 END;

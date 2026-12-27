@@ -89,8 +89,12 @@ BEGIN
       updated_at = NOW()
   WHERE id = v_order.id;
 
-  INSERT INTO public.order_status_history (order_id, organisation_id, from_status, to_status, changed_by, notes)
-  VALUES (v_order.id, v_order.organisation_id, v_curr, p_target_status, v_user_id, v_clean_notes);
+  INSERT INTO public.order_status_history (
+    order_id, outlet_id, organisation_id, from_status, to_status, lite_status, actor_id, notes
+  )
+  VALUES (
+    v_order.id, v_order.outlet_id, v_order.organisation_id, v_order.status, v_enum_status, p_target_status, v_user_id, v_clean_notes
+  );
 
   RETURN jsonb_build_object('success', true, 'status', p_target_status);
 END;

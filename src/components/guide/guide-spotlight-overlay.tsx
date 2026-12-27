@@ -75,11 +75,18 @@ export function GuideSpotlightOverlay({
       ro.observe(el);
     }
 
+    let mo: MutationObserver | null = null;
+    if (typeof MutationObserver !== "undefined") {
+      mo = new MutationObserver(measure);
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", measure, true);
       ro?.disconnect();
+      mo?.disconnect();
     };
   }, [measure, step.target]);
 
@@ -94,52 +101,88 @@ export function GuideSpotlightOverlay({
   }, [onBack, onClose, onNext, stepIndex]);
 
   const isMobile = viewport.w < 768;
-  const pad = 8;
-  const spot = rect
-    ? {
-        x: Math.max(4, rect.left - pad),
-        y: Math.max(4, rect.top - pad),
-        w: rect.width + pad * 2,
-        h: rect.height + pad * 2,
-      }
-    : null;
+  const pad = 10;
 
-  // Compute smart desktop tooltip coordinates
+  // Determine circular vs rounded-rectangle spotlight
+  const useCircle = React.useMemo(() => {
+    if (!rect) return false;
+    if (step.shape === "circle") return true;
+    if (step.shape === "rounded") return false;
+    return rect.width <= 170 && rect.height <= 64;
+  }, [rect, step.shape]);
+
+  const spot = React.useMemo(() => {
+    if (!rect) return null;
+    if (useCircle) {
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const radius = Math.max(rect.width, rect.height) / 2 + pad + 4;
+      return {
+        isCircle: true as const,
+        cx,
+        cy,
+        r: radius,
+        x: Math.max(0, cx - radius),
+        y: Math.max(0, cy - radius),
+        w: radius * 2,
+        h: radius * 2,
+      };
+    }
+    return {
+      isCircle: false as const,
+      cx: rect.left + rect.width / 2,
+      cy: rect.top + rect.height / 2,
+      r: 0,
+      x: Math.max(4, rect.left - pad),
+      y: Math.max(4, rect.top - pad),
+      w: rect.width + pad * 2,
+      h: rect.height + pad * 2,
+    };
+  }, [rect, useCircle]);
+
+  // Compute smart desktop tooltip coordinates that never overlap the spotlight
   const tooltipW = 340;
-  const tooltipH = 220;
+  const tooltipH = 225;
   let tipLeft = Math.max(16, (viewport.w - tooltipW) / 2);
   let tipTop = Math.max(16, viewport.h - tooltipH - 24);
 
   if (!isMobile && spot) {
-    const preferRight =
-      (step.placement === "right" || spot.x < viewport.w * 0.4) &&
-      spot.x + spot.w + tooltipW + 32 < viewport.w;
-    const preferBottom = spot.y + spot.h + tooltipH + 32 < viewport.h;
+    const canRight = spot.x + spot.w + tooltipW + 32 < viewport.w;
+    const canLeft = spot.x - tooltipW - 32 > 0;
+    const canBottom = spot.y + spot.h + tooltipH + 28 < viewport.h;
+    const canTop = spot.y - tooltipH - 28 > 0;
 
-    if (preferRight) {
+    if ((step.placement === "right" || spot.x < viewport.w * 0.45) && canRight) {
       tipLeft = spot.x + spot.w + 24;
       tipTop = Math.min(Math.max(16, spot.y), viewport.h - tooltipH - 16);
-    } else if (preferBottom) {
+    } else if (step.placement === "left" && canLeft) {
+      tipLeft = spot.x - tooltipW - 24;
+      tipTop = Math.min(Math.max(16, spot.y), viewport.h - tooltipH - 16);
+    } else if (canBottom) {
       tipLeft = Math.min(Math.max(16, spot.x), viewport.w - tooltipW - 16);
       tipTop = spot.y + spot.h + 20;
-    } else {
+    } else if (canTop) {
       tipLeft = Math.min(Math.max(16, spot.x), viewport.w - tooltipW - 16);
       tipTop = Math.max(16, spot.y - tooltipH - 20);
+    } else if (canLeft) {
+      tipLeft = spot.x - tooltipW - 24;
+      tipTop = Math.min(Math.max(16, spot.y), viewport.h - tooltipH - 16);
     }
   }
 
   const progressPct = Math.round(((stepIndex + 1) / Math.max(totalSteps, 1)) * 100);
 
-  // Connector coordinates from tooltip edge to spotlight center
   const connector =
     !isMobile && spot
       ? {
           x1: tipLeft + tooltipW / 2,
           y1: tipTop + (tipTop > spot.y ? 0 : tooltipH),
-          x2: spot.x + spot.w / 2,
-          y2: spot.y + (tipTop > spot.y ? spot.h : 0),
+          x2: spot.cx,
+          y2: tipTop > spot.y ? spot.y + spot.h : spot.y,
         }
       : null;
+
+  const allowTargetInteraction = Boolean(spot) && step.interactive !== false;
 
   return (
     <div
@@ -148,26 +191,75 @@ export function GuideSpotlightOverlay({
       aria-live="polite"
       aria-label={`Product guide step ${stepIndex + 1} of ${totalSteps}: ${step.title}`}
     >
-      {/* Smooth SVG Spotlight Mask */}
+      {/* 4-region pointer blocker outside the spotlight cutout */}
+      {allowTargetInteraction && spot ? (
+        <>
+          <div
+            className="fixed left-0 right-0 top-0 pointer-events-auto"
+            style={{ height: Math.max(0, spot.y) }}
+          />
+          <div
+            className="fixed bottom-0 left-0 right-0 pointer-events-auto"
+            style={{ top: Math.max(0, spot.y + spot.h) }}
+          />
+          <div
+            className="fixed left-0 pointer-events-auto"
+            style={{
+              top: Math.max(0, spot.y),
+              height: spot.h,
+              width: Math.max(0, spot.x),
+            }}
+          />
+          <div
+            className="fixed right-0 pointer-events-auto"
+            style={{
+              top: Math.max(0, spot.y),
+              height: spot.h,
+              left: Math.max(0, spot.x + spot.w),
+            }}
+          />
+        </>
+      ) : (
+        <div className="fixed inset-0 pointer-events-auto" />
+      )}
+
+      {/* Full-Screen Blackout SVG Mask + Glowing Beam */}
       <svg
-        className="fixed inset-0 h-full w-full pointer-events-none transition-all duration-300"
+        className="fixed inset-0 h-full w-full pointer-events-none"
         width={viewport.w}
         height={viewport.h}
       >
         <defs>
-          <mask id="weblyfy-guide-mask">
+          <mask id="weblyfy-blackout-mask">
             <rect x="0" y="0" width="100%" height="100%" fill="white" />
-            {spot && (
-              <rect
-                x={spot.x}
-                y={spot.y}
-                width={spot.w}
-                height={spot.h}
-                rx="14"
-                fill="black"
-              />
-            )}
+            {spot &&
+              (spot.isCircle ? (
+                <circle
+                  cx={spot.cx}
+                  cy={spot.cy}
+                  r={spot.r}
+                  fill="black"
+                  className="transition-all duration-300 ease-out motion-reduce:transition-none"
+                />
+              ) : (
+                <rect
+                  x={spot.x}
+                  y={spot.y}
+                  width={spot.w}
+                  height={spot.h}
+                  rx="16"
+                  fill="black"
+                  className="transition-all duration-300 ease-out motion-reduce:transition-none"
+                />
+              ))}
           </mask>
+          <filter id="weblyfy-spot-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
           <marker
             id="weblyfy-guide-arrow"
             markerWidth="8"
@@ -176,38 +268,54 @@ export function GuideSpotlightOverlay({
             refY="4"
             orient="auto"
           >
-            <path d="M0,1 L7,4 L0,7 Z" fill="#E62E4D" />
+            <path d="M0,1 L7,4 L0,7 Z" fill="#FFFFFF" />
           </marker>
         </defs>
 
+        {/* True Blackout Backdrop rgba(0,0,0,0.84) */}
         <rect
           x="0"
           y="0"
           width="100%"
           height="100%"
-          fill="rgba(11, 15, 25, 0.62)"
-          mask="url(#weblyfy-guide-mask)"
+          fill="rgba(0, 0, 0, 0.84)"
+          mask="url(#weblyfy-blackout-mask)"
         />
 
-        {spot && (
-          <rect
-            x={spot.x}
-            y={spot.y}
-            width={spot.w}
-            height={spot.h}
-            rx="14"
-            fill="none"
-            stroke="#E62E4D"
-            strokeWidth="2.5"
-            className="transition-all duration-300"
-          />
-        )}
+        {/* Soft Glowing Spotlight Ring */}
+        {spot &&
+          (spot.isCircle ? (
+            <circle
+              cx={spot.cx}
+              cy={spot.cy}
+              r={spot.r}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.92)"
+              strokeWidth="2"
+              filter="url(#weblyfy-spot-glow)"
+              className="transition-all duration-300 ease-out motion-reduce:transition-none"
+            />
+          ) : (
+            <rect
+              x={spot.x}
+              y={spot.y}
+              width={spot.w}
+              height={spot.h}
+              rx="16"
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.9)"
+              strokeWidth="2"
+              filter="url(#weblyfy-spot-glow)"
+              className="transition-all duration-300 ease-out motion-reduce:transition-none"
+            />
+          ))}
 
+        {/* Curved Connector */}
         {connector && (
           <path
             d={`M ${connector.x1} ${connector.y1} Q ${(connector.x1 + connector.x2) / 2} ${connector.y1}, ${connector.x2} ${connector.y2}`}
             fill="none"
-            stroke="#E62E4D"
+            stroke="rgba(255, 255, 255, 0.85)"
             strokeWidth="2"
             strokeDasharray="5 4"
             markerEnd="url(#weblyfy-guide-arrow)"
@@ -223,10 +331,8 @@ export function GuideSpotlightOverlay({
             : { top: `${tipTop}px`, left: `${tipLeft}px`, width: `${tooltipW}px` }
         }
         className={cn(
-          "pointer-events-auto rounded-2xl border border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] p-5 shadow-2xl transition-all duration-300",
-          isMobile
-            ? "fixed inset-x-3 bottom-3"
-            : "fixed"
+          "pointer-events-auto rounded-2xl border border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] p-5 shadow-2xl transition-all duration-300 ease-out motion-reduce:transition-none",
+          isMobile ? "fixed inset-x-3 bottom-3" : "fixed"
         )}
       >
         <div className="flex items-center justify-between gap-2">

@@ -17,6 +17,7 @@ export interface GuideStep {
   actionHint?: string;
   trigger: GuideTriggerType;
   interactive?: boolean; // keeps target clickable while spotlighted
+  shape?: "circle" | "rounded" | "auto";
   placement?: "top" | "bottom" | "left" | "right" | "auto";
 }
 

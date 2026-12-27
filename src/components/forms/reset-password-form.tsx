@@ -3,10 +3,9 @@
 import * as React from "react";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -60,21 +59,24 @@ export function ResetPasswordForm({
   if (completed) {
     return (
       <div className="space-y-4 py-2 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
         <div className="space-y-1.5">
-          <h3 className="text-base font-semibold text-foreground">
+          <h3 className="text-base font-semibold text-[#F4F4F6]">
             Password updated
           </h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-zinc-400">
             Your password has been reset. You can now continue to your Weblyfy
             workspace.
           </p>
         </div>
-        <Button asChild className="w-full">
-          <Link href="/overview">Continue to dashboard</Link>
-        </Button>
+        <Link
+          href="/overview"
+          className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#E92750] text-sm font-semibold text-white transition-colors hover:bg-[#d61f47]"
+        >
+          Continue to dashboard
+        </Link>
       </div>
     );
   }
@@ -82,40 +84,58 @@ export function ResetPasswordForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <div className="space-y-1.5">
-        <Label htmlFor="password">New password</Label>
+        <Label htmlFor="password" className="text-[13px] font-medium text-zinc-200">
+          New password
+        </Label>
         <PasswordInput
           id="password"
           autoComplete="new-password"
           placeholder="Minimum 8 characters"
           hasError={Boolean(errors.password)}
           disabled={!supabaseConfigured || isSubmitting}
+          className="border-white/[0.1] bg-[#191922] text-[#F4F4F6] placeholder:text-zinc-500 hover:border-white/[0.2] focus-visible:border-[#E92750]/70 focus-visible:ring-[#E92750]/30"
           {...register("password")}
         />
-        <FormError message={errors.password?.message} />
+        <FormError message={errors.password?.message} className="text-red-400" />
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="confirmPassword">Confirm new password</Label>
+        <Label
+          htmlFor="confirmPassword"
+          className="text-[13px] font-medium text-zinc-200"
+        >
+          Confirm new password
+        </Label>
         <PasswordInput
           id="confirmPassword"
           autoComplete="new-password"
           placeholder="Re-enter your new password"
           hasError={Boolean(errors.confirmPassword)}
           disabled={!supabaseConfigured || isSubmitting}
+          className="border-white/[0.1] bg-[#191922] text-[#F4F4F6] placeholder:text-zinc-500 hover:border-white/[0.2] focus-visible:border-[#E92750]/70 focus-visible:ring-[#E92750]/30"
           {...register("confirmPassword")}
         />
-        <FormError message={errors.confirmPassword?.message} />
+        <FormError
+          message={errors.confirmPassword?.message}
+          className="text-red-400"
+        />
       </div>
 
-      <Button
+      <button
         type="submit"
-        className="w-full"
-        loading={isSubmitting}
-        loadingText="Updating password..."
-        disabled={!supabaseConfigured}
+        disabled={!supabaseConfigured || isSubmitting}
+        aria-busy={isSubmitting || undefined}
+        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#E92750] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#d61f47] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E92750]/70 disabled:pointer-events-none disabled:opacity-55 cursor-pointer"
       >
-        Update password
-      </Button>
+        {isSubmitting ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <span>Updating password...</span>
+          </>
+        ) : (
+          "Update password"
+        )}
+      </button>
     </form>
   );
 }

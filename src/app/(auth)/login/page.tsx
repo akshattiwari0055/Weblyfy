@@ -21,9 +21,9 @@ export default function LoginPage() {
       <Suspense
         fallback={
           <div className="space-y-4">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
+            <Skeleton className="h-11 w-full bg-white/[0.06]" />
+            <Skeleton className="h-11 w-full bg-white/[0.06]" />
+            <Skeleton className="h-11 w-full bg-white/[0.06]" />
           </div>
         }
       >

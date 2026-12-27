@@ -19,8 +19,8 @@ const LITE_NAV = [
   { label: "Home", href: "/dashboard/lite", icon: Home },
   { label: "Orders", href: "/dashboard/lite/orders", icon: ShoppingBag },
   { label: "Bookings", href: "/dashboard/lite/bookings", icon: CalendarCheck },
-  { label: "Products", href: "/dashboard/lite/products", icon: Package },
-  { label: "My Business", href: "/dashboard/lite/business", icon: Store },
+  { label: "Products", href: "/dashboard/business-page/catalogue", icon: Package },
+  { label: "My Business", href: "/dashboard/business-page", icon: Store },
 ];
 
 export function LiteShell({

@@ -32,9 +32,9 @@ export default async function LiteDashboardHomePage() {
   const steps = [
     {
       title: "Complete your profile",
-      description: "Verify your business name, phone, address, and opening hours.",
+      description: "Verify your business name, logo, cover photo, and availability.",
       done: profileDone,
-      href: "/dashboard/lite/business",
+      href: "/dashboard/business-page/appearance",
       icon: Store,
     },
     {
@@ -44,7 +44,7 @@ export default async function LiteDashboardHomePage() {
           ? `${stats.productCount} item(s) added to your catalogue.`
           : "Add items with prices so customers can browse or order.",
       done: productsDone,
-      href: "/dashboard/lite/products",
+      href: "/dashboard/business-page/catalogue",
       icon: Package,
     },
     {
@@ -54,14 +54,14 @@ export default async function LiteDashboardHomePage() {
           ? "Storefront QR is active and ready to print."
           : "Create a printable QR code for your counter or shop window.",
       done: qrDone,
-      href: "/dashboard/lite/products",
+      href: "/dashboard/business-page/qr",
       icon: QrCode,
     },
     {
       title: "View public business card",
       description: "Preview how customers see your business page and hours.",
       done: profileDone && stats.hoursConfigured,
-      href: "/dashboard/lite/business",
+      href: `/b/${org.slug}`,
       icon: ExternalLink,
     },
   ];

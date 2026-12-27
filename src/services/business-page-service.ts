@@ -1,0 +1,77 @@
+import type { PublicBusinessPagePayload } from "@/constants/business-page";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+
+export async function getPublicBusinessPageBySlug(
+  slug: string
+): Promise<PublicBusinessPagePayload | null> {
+  if (!slug || !slug.trim()) return null;
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+
+  const { data, error } = await supabase.rpc("get_public_business_page", {
+    p_slug: slug.trim().toLowerCase(),
+  });
+
+  if (error || !data) return null;
+  return data as PublicBusinessPagePayload;
+}
+
+export async function getOwnerBusinessPageData(organisationId: string) {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    return {
+      organisation: null,
+      settings: null,
+      branding: null,
+      qrToken: null,
+      categories: [],
+      items: [],
+    };
+  }
+
+  const [orgRes, settingsRes, brandRes, qrRes, catRes, itemRes] =
+    await Promise.all([
+      supabase
+        .from("organisations")
+        .select("*")
+        .eq("id", organisationId)
+        .maybeSingle(),
+      supabase
+        .from("business_page_settings")
+        .select("*")
+        .eq("organisation_id", organisationId)
+        .maybeSingle(),
+      supabase
+        .from("organisation_branding")
+        .select("*")
+        .eq("organisation_id", organisationId)
+        .maybeSingle(),
+      supabase
+        .from("business_qr_tokens")
+        .select("*")
+        .eq("organisation_id", organisationId)
+        .eq("is_active", true)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      supabase
+        .from("menu_categories")
+        .select("*")
+        .eq("organisation_id", organisationId)
+        .order("display_order", { ascending: true }),
+      supabase
+        .from("menu_items")
+        .select("*")
+        .eq("organisation_id", organisationId)
+        .order("display_order", { ascending: true }),
+    ]);
+
+  return {
+    organisation: orgRes.data ?? null,
+    settings: settingsRes.data ?? null,
+    branding: brandRes.data ?? null,
+    qrToken: qrRes.data ?? null,
+    categories: catRes.data ?? [],
+    items: itemRes.data ?? [],
+  };
+}

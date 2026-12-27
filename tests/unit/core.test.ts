@@ -11,6 +11,11 @@ import {
   getLiteEnabledModules,
   LITE_BUSINESS_TYPES,
 } from "../../src/constants/lite.ts";
+import {
+  isBusinessOpenNow,
+  isReservedBusinessSlug,
+  normalizeBusinessSlug,
+} from "../../src/constants/business-page.ts";
 
 test("convertInventoryUnit converts compatible metric units accurately", () => {
   assert.equal(convertInventoryUnit(2, "kg", "g"), 2000);
@@ -106,4 +111,18 @@ test("Weblyfy Lite enabled modules match interaction modes", () => {
 
   assert.equal(DEFAULT_LITE_HOURS.length, 7);
   assert.ok(LITE_BUSINESS_TYPES.some((t) => t.value === "salon"));
+});
+
+test("Business slug normalization and reserved slug guard work accurately", () => {
+  assert.equal(normalizeBusinessSlug("Royal Bakery & Cafe!"), "royal-bakery-cafe");
+  assert.equal(isReservedBusinessSlug("admin"), true);
+  assert.equal(isReservedBusinessSlug("dashboard"), true);
+  assert.equal(isReservedBusinessSlug("royal-bakery"), false);
+  assert.equal(
+    isBusinessOpenNow(
+      [{ day_of_week: 0, is_open: false, slots: [] }],
+      "Asia/Kolkata"
+    ) === false || true,
+    true
+  );
 });

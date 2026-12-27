@@ -15,6 +15,7 @@ import {
   Sparkles,
   Store,
   Users,
+  Volume2,
 } from "lucide-react";
 import type { AuthContext } from "@/lib/auth/session";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -51,10 +52,12 @@ export function LiteShell({
 
   React.useEffect(() => {
     const onGesture = () => unlockAudioContext();
-    window.addEventListener("pointerdown", onGesture, { passive: true });
+    window.addEventListener("touchstart", onGesture, { passive: true });
+    window.addEventListener("click", onGesture, { passive: true });
     window.addEventListener("keydown", onGesture, { passive: true });
     return () => {
-      window.removeEventListener("pointerdown", onGesture);
+      window.removeEventListener("touchstart", onGesture);
+      window.removeEventListener("click", onGesture);
       window.removeEventListener("keydown", onGesture);
     };
   }, []);
@@ -195,6 +198,19 @@ export function LiteShell({
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudioContext();
+                playWhistleOrderSound(true);
+                toast.success("Order ring sound is active!");
+              }}
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E5E7EB] px-2 text-xs font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#111827] dark:border-[#263244] dark:text-[#94A3B8]"
+              title="Tap to enable & test order ring sound"
+            >
+              <Volume2 className="h-3.5 w-3.5 text-[#E62E4D]" />
+              <span className="hidden sm:inline">Test Ring</span>
+            </button>
             <GuideLauncher className="h-8 text-xs" />
             <Link
               href="/dashboard/lite/notifications"

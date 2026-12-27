@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { requireAuthContext } from "@/lib/auth/session";
-import { getOwnerBusinessPageData } from "@/services/business-page-service";
+import { getOwnerCatalogueData } from "@/services/business-page-service";
 import { BusinessCatalogueClient } from "@/components/lite/business-page-managers";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ export default async function BusinessPageCataloguePage() {
   const ctx = await requireAuthContext();
   if (!ctx.activeOrganisation) redirect("/register/business");
 
-  const data = await getOwnerBusinessPageData(ctx.activeOrganisation.id);
+  const data = await getOwnerCatalogueData(ctx.activeOrganisation.id);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -33,7 +33,7 @@ export default async function BusinessPageCataloguePage() {
       <BusinessCatalogueClient
         categories={data.categories}
         items={data.items}
-        featuredIds={(data.settings?.featured_item_ids as string[] | null) ?? []}
+        featuredIds={data.featuredIds}
       />
     </div>
   );

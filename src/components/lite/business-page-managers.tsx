@@ -439,7 +439,7 @@ export function BusinessAppearanceClient({
 
 export function BusinessCatalogueClient({
   categories,
-  items,
+  items: initialItems,
   featuredIds,
 }: {
   categories: Array<{ id: string; name: string }>;
@@ -455,6 +455,13 @@ export function BusinessCatalogueClient({
   featuredIds: string[];
 }) {
   const router = useRouter();
+  const [items, applyItemPatch] = React.useOptimistic(
+    initialItems,
+    (state, patch: { id: string; is_available: boolean }) =>
+      state.map((i) =>
+        i.id === patch.id ? { ...i, is_available: patch.is_available } : i
+      )
+  );
   const [catName, setCatName] = React.useState("");
   const [addingCat, setAddingCat] = React.useState(false);
 
@@ -577,11 +584,19 @@ export function BusinessCatalogueClient({
               <Button
                 size="sm"
                 variant="outline"
-                onClick={async () => {
-                  const res = await toggleLiteItemAvailabilityAction(item.id, !item.is_available);
-                  if (res.error) return toast.error(res.error);
-                  toast.success(item.is_available ? "Marked Sold Out" : "Marked Available");
-                  router.refresh();
+                onClick={() => {
+                  const nextAvail = !item.is_available;
+                  React.startTransition(async () => {
+                    applyItemPatch({ id: item.id, is_available: nextAvail });
+                    const res = await toggleLiteItemAvailabilityAction(item.id, nextAvail);
+                    if (res.error) {
+                      toast.error(res.error);
+                      router.refresh();
+                      return;
+                    }
+                    toast.success(nextAvail ? "Marked Available" : "Marked Sold Out");
+                    router.refresh();
+                  });
                 }}
               >
                 {item.is_available ? "Available" : "Sold Out"}

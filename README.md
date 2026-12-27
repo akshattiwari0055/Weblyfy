@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WEBLYFY — Restaurant Operating System (Part 01: Foundation)
 
-## Getting Started
+> **One platform. Every table. Every order.**
 
-First, run the development server:
+Weblyfy is a multi-tenant Restaurant Operating System built for independent restaurants, hotels, hospitality groups, their staff, and customers. Part 01 establishes the production foundation: branding & design tokens, Light/Dark theme system, Supabase PostgreSQL schema with non-recursive Row Level Security (RLS), authentication flows, server-verified role & organisation authorisation, and the authenticated dashboard shell.
+
+---
+
+## 1. Tech Stack
+
+- **Framework**: Next.js 16 (App Router, `src/` directory, `proxy.ts` session guard)
+- **Language**: TypeScript (strict mode)
+- **Styling & UI**: Tailwind CSS v4, Radix UI primitives (shadcn/ui pattern), Lucide React
+- **Backend & Auth**: Supabase PostgreSQL, Supabase Auth, `@supabase/ssr`
+- **Validation & Forms**: Zod, React Hook Form (`@hookform/resolvers`)
+- **Theme & Feedback**: `next-themes`, Sonner
+
+---
+
+## 2. Multi-Tenant & Role Architecture
+
+Weblyfy supports 8 platform and hospitality roles:
+
+1. `platform_super_admin` (verified independently via `public.platform_admins`)
+2. `hotel_owner`
+3. `restaurant_owner`
+4. `restaurant_manager`
+5. `kitchen_staff`
+6. `waiter`
+7. `cashier`
+8. `customer`
+
+Users can belong to multiple authorised organisations via `public.memberships`. Hotels can own multiple `public.restaurant_outlets`.
+
+### Security Decisions
+
+- **Row Level Security (RLS)** is enabled on every exposed table (`profiles`, `organisations`, `memberships`, `restaurant_outlets`, `platform_admins`).
+- **Non-recursive RLS**: Policies call `SECURITY DEFINER` helpers (`is_platform_admin()`, `is_org_member(uuid)`, `has_org_role(uuid, organisation_role[])`, `shares_org_with(uuid)`) that evaluate `auth.uid()` directly inside the function body, preventing infinite policy recursion and cross-user probing.
+- **No Self-Promotion**: `platform_admins` has no client-side `INSERT`, `UPDATE`, or `DELETE` policies. Platform admins must be provisioned via `service_role` or SQL migrations.
+- **Approval Guard**: A `BEFORE UPDATE` trigger prevents non-platform-admins from altering `organisations.status` (`pending` → `approved`).
+- **Server-Side Session Verification**: `src/proxy.ts` and `src/lib/auth/session.ts` always verify identity via `supabase.auth.getUser()`, never trusting client-supplied role values or unverified session claims.
+- **Atomic Onboarding**: New organisations are created via the `create_organisation_with_owner` RPC, which atomically creates the `pending` organisation and assigns the creator's initial owner membership.
+
+---
+
+## 3. Supabase Setup
+
+### Step 1: Create a Supabase Project
+1. Sign in to [Supabase](https://supabase.com) and create a new project.
+2. Open **Project Settings → API** and copy your **Project URL** and **anon public** key.
+
+### Step 2: Configure Environment Variables
+Copy `.env.example` to `.env.local`:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Populate `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=false
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> Never commit `.env.local` or `SUPABASE_SERVICE_ROLE_KEY` to version control.
 
-## Learn More
+### Step 3: Run Database Migrations
+Apply the SQL migrations in order using the Supabase CLI or the Supabase SQL Editor:
 
-To learn more about Next.js, take a look at the following resources:
+1. [`supabase/migrations/20261227000001_foundation_schema.sql`](supabase/migrations/20261227000001_foundation_schema.sql)
+2. [`supabase/migrations/20261227000002_rls_policies.sql`](supabase/migrations/20261227000002_rls_policies.sql)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+With Supabase CLI:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+supabase link --project-ref <your-project-ref>
+supabase db push
+```
 
-## Deploy on Vercel
+### Step 4: Configure Auth Redirect URLs
+In **Supabase Dashboard → Authentication → URL Configuration**:
+- **Site URL**: `http://localhost:3000` (or your production domain)
+- **Redirect URLs**:
+  - `http://localhost:3000/auth/callback`
+  - `https://your-production-domain.com/auth/callback`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To enable Google sign-in, configure Google OAuth under **Authentication → Providers → Google** and set `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 4. Running Locally & Verification
+
+```bash
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Run ESLint
+npm run lint
+
+# Run TypeScript strict typecheck
+npx tsc --noEmit
+
+# Build for production
+npm run build
+```

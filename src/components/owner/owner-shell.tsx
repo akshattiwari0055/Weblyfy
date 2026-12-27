@@ -7,6 +7,7 @@ import {
   Bell,
   Building2,
   Check,
+  ChefHat,
   ChevronsUpDown,
   LayoutDashboard,
   LayoutGrid,
@@ -47,6 +48,7 @@ const OWNER_NAV = [
   { label: "Outlets", href: "/dashboard/outlets", icon: Store },
   { label: "Tables & Floor", href: "/dashboard/tables", icon: LayoutGrid },
   { label: "Menus", href: "/dashboard/menu", icon: UtensilsCrossed },
+  { label: "Kitchen Display", href: "/kitchen", icon: ChefHat },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 

@@ -50,10 +50,9 @@ export const DASHBOARD_NAV_ITEMS: NavItem[] = [
   {
     id: "kitchen",
     label: "Kitchen Display",
-    href: "/overview?section=kitchen",
+    href: "/kitchen",
     icon: "chef-hat",
     requiredPermission: "operations:kitchen",
-    comingSoon: true,
   },
   {
     id: "pos",

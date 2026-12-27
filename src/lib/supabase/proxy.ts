@@ -15,6 +15,7 @@ const PROTECTED_PREFIXES = [
   "/pending-approval",
   "/dashboard",
   "/admin",
+  "/kitchen",
 ];
 
 export async function updateSessionAndGuard(request: NextRequest) {

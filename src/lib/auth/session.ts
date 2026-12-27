@@ -140,6 +140,9 @@ export function resolveLandingRoute(ctx: AuthContext): string {
   }
 
   if (orgStatus === "approved") {
+    if (ctx.activeRole === "kitchen_staff") {
+      return "/kitchen";
+    }
     return "/dashboard";
   }
 

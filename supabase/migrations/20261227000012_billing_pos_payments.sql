@@ -528,6 +528,8 @@ DECLARE
   v_outlet RECORD;
   v_org RECORD;
   v_discount RECORD;
+  v_discount_id UUID := NULL;
+  v_discount_name TEXT := NULL;
   v_next_seq INTEGER;
   v_inv_number TEXT;
   v_inv_id UUID;
@@ -618,6 +620,8 @@ BEGIN
       v_discount_amt := LEAST(v_discount_amt, v_discount.maximum_discount);
     END IF;
 
+    v_discount_id := v_discount.id;
+    v_discount_name := v_discount.name;
     UPDATE public.discount_rules SET usage_count = usage_count + 1 WHERE id = v_discount.id;
   END IF;
 
@@ -671,7 +675,7 @@ BEGIN
       'tax_percentage', v_tax_rate,
       'service_charge_percentage', v_settings.service_charge_percentage
     ),
-    CASE WHEN v_discount.id IS NOT NULL THEN jsonb_build_object('id', v_discount.id, 'name', v_discount.name, 'amount', v_discount_amt) ELSE NULL END,
+    CASE WHEN v_discount_id IS NOT NULL THEN jsonb_build_object('id', v_discount_id, 'name', v_discount_name, 'amount', v_discount_amt) ELSE NULL END,
     v_actor
   )
   RETURNING id, public_token INTO v_inv_id, v_pub_token;

@@ -5,7 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Award,
+  BarChart3,
   Bell,
+  Boxes,
+  BrainCircuit,
   Building2,
   Check,
   ChefHat,
@@ -58,11 +61,15 @@ const OWNER_NAV = [
   { label: "Kitchen Display", href: "/kitchen", icon: ChefHat },
   { label: "POS Terminal", href: "/pos", icon: Store },
   { label: "Billing & GST", href: "/dashboard/billing", icon: Receipt },
+  { label: "Inventory", href: "/dashboard/inventory", icon: Boxes },
+  { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+  { label: "AI Insights", href: "/dashboard/ai-insights", icon: BrainCircuit },
   { label: "Customers", href: "/dashboard/customers", icon: Users },
   { label: "Loyalty", href: "/dashboard/loyalty", icon: Award },
   { label: "Feedback", href: "/dashboard/feedback", icon: MessageSquare },
   { label: "Marketing", href: "/dashboard/marketing", icon: Megaphone },
   { label: "Staff & Shifts", href: "/dashboard/staff", icon: Users },
+  { label: "Notifications", href: "/dashboard/notifications", icon: Bell },
   { label: "Subscription", href: "/dashboard/subscription", icon: CreditCard },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];

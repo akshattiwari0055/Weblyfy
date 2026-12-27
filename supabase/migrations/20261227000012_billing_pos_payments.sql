@@ -320,6 +320,7 @@ DECLARE
   v_item JSONB;
   v_menu_item RECORD;
   v_variant RECORD;
+  v_variant_name TEXT;
   v_unit_price NUMERIC(12,2);
   v_mod_total NUMERIC(12,2);
   v_line_total NUMERIC(12,2);
@@ -439,9 +440,10 @@ BEGIN
       FROM public.menu_item_variants
       WHERE id = v_variant_id AND item_id = v_menu_item.id;
       IF NOT FOUND THEN RAISE EXCEPTION 'Variant not found'; END IF;
+      v_variant_name := v_variant.name;
       v_unit_price := v_variant.price;
     ELSE
-      v_variant.name := NULL;
+      v_variant_name := NULL;
       v_unit_price := COALESCE(v_menu_item.price_override, v_menu_item.discounted_price, v_menu_item.base_price);
     END IF;
 
@@ -463,7 +465,7 @@ BEGIN
       unit_price_snapshot, modifiers_unit_total, quantity, line_total, special_instructions
     )
     VALUES (
-      v_order_id, v_menu_item.id, v_variant_id, v_menu_item.name, v_variant.name,
+      v_order_id, v_menu_item.id, v_variant_id, v_menu_item.name, v_variant_name,
       v_unit_price, v_mod_total, v_qty, v_line_total,
       NULLIF(trim(COALESCE(v_item->>'special_instructions', '')), '')
     )

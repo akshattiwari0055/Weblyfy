@@ -533,6 +533,7 @@ DECLARE
   v_item JSONB;
   v_menu_item RECORD;
   v_variant RECORD;
+  v_variant_name TEXT;
   v_unit_price NUMERIC(10,2);
   v_mod_total NUMERIC(10,2);
   v_line_total NUMERIC(10,2);
@@ -723,12 +724,13 @@ BEGIN
       IF NOT FOUND OR NOT v_variant.is_available THEN
         RAISE EXCEPTION 'Selected variant for "%" is unavailable', v_menu_item.name;
       END IF;
+      v_variant_name := v_variant.name;
       v_unit_price := v_variant.price;
     ELSE
       IF v_menu_item.use_variant_pricing THEN
         RAISE EXCEPTION 'Please select a variant for "%"', v_menu_item.name;
       END IF;
-      v_variant.name := NULL;
+      v_variant_name := NULL;
       v_unit_price := COALESCE(v_menu_item.price_override, v_menu_item.discounted_price, v_menu_item.base_price);
     END IF;
 
@@ -802,7 +804,7 @@ BEGIN
       v_menu_item.id,
       v_variant_id,
       v_menu_item.name,
-      v_variant.name,
+      v_variant_name,
       v_unit_price,
       v_mod_total,
       v_qty,

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getLiteEnabledModules, type InteractionMode } from "@/constants/lite";
 import { OWNER_ROLES } from "@/constants/roles";
 import { requireAuthContext } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -207,6 +208,7 @@ export async function markAllLiteNotificationsReadAction() {
 
 export async function saveLiteBusinessInfoAction(params: {
   name: string;
+  interaction_mode?: InteractionMode;
   description?: string;
   phone?: string;
   email?: string;
@@ -233,19 +235,26 @@ export async function saveLiteBusinessInfoAction(params: {
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Database not configured." };
 
+  const orgUpdate: Record<string, unknown> = {
+    name: params.name.trim(),
+    description: params.description?.trim() || null,
+    phone: params.phone?.trim() || null,
+    email: params.email?.trim() || null,
+    full_address: params.address?.trim() || null,
+    city: params.city?.trim() || null,
+    postal_code: params.postal_code?.trim() || null,
+    website: params.website?.trim() || null,
+  };
+
+  if (params.interaction_mode) {
+    orgUpdate.interaction_mode = params.interaction_mode;
+    orgUpdate.enabled_modules = getLiteEnabledModules(params.interaction_mode);
+  }
+
   const [orgRes, settingsRes, brandRes] = await Promise.all([
     supabase
       .from("organisations")
-      .update({
-        name: params.name.trim(),
-        description: params.description?.trim() || null,
-        phone: params.phone?.trim() || null,
-        email: params.email?.trim() || null,
-        full_address: params.address?.trim() || null,
-        city: params.city?.trim() || null,
-        postal_code: params.postal_code?.trim() || null,
-        website: params.website?.trim() || null,
-      })
+      .update(orgUpdate)
       .eq("id", org.id),
     supabase.from("business_page_settings").upsert(
       {

@@ -15,7 +15,11 @@ import {
   User,
 } from "lucide-react";
 import { toast } from "sonner";
-import { WEEKDAY_NAMES } from "@/constants/lite";
+import {
+  INTERACTION_MODE_OPTIONS,
+  WEEKDAY_NAMES,
+  type InteractionMode,
+} from "@/constants/lite";
 import { cn } from "@/lib/utils/cn";
 import { signOutAction } from "@/services/auth-actions";
 import {
@@ -86,6 +90,9 @@ export function LiteSettingsCenter({
 
   // Business Info
   const [name, setName] = React.useState(organisation.name);
+  const [interactionMode, setInteractionMode] = React.useState<InteractionMode>(
+    (organisation.interaction_mode as InteractionMode) || "ordering"
+  );
   const [description, setDescription] = React.useState(
     organisation.description ?? ""
   );
@@ -202,6 +209,7 @@ export function LiteSettingsCenter({
     setSaving(true);
     const res = await saveLiteBusinessInfoAction({
       name,
+      interaction_mode: interactionMode,
       description,
       phone,
       email: bizEmail,
@@ -377,6 +385,20 @@ export function LiteSettingsCenter({
             <div className="space-y-1.5">
               <Label>Website</Label>
               <Input value={website} onChange={(e) => setWebsite(e.target.value)} />
+            </div>
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label>Customer Interaction Mode</Label>
+              <select
+                value={interactionMode}
+                onChange={(e) => setInteractionMode(e.target.value as InteractionMode)}
+                className="flex h-10 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm"
+              >
+                {INTERACTION_MODE_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
           <div className="space-y-1.5">

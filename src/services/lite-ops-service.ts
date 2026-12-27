@@ -270,3 +270,185 @@ export async function getLiteUserNotifications(userId: string) {
 
   return data ?? [];
 }
+
+export async function getLiteAiInsightsData(organisationId: string) {
+  const supabase = await createSupabaseServerClient();
+  const empty = {
+    todaySales: 0,
+    todayOrdersCount: 0,
+    monthSales: 0,
+    monthOrdersCount: 0,
+    avgOrderValue: 0,
+    avgRating: null as number | null,
+    totalFeedbackCount: 0,
+    topDishes: [] as Array<{ name: string; quantity: number; revenue: number }>,
+    dislikedFeedback: [] as Array<{
+      id: string;
+      orderNumber: string;
+      rating: number;
+      comment: string | null;
+      items: string[];
+      submittedAt: string;
+    }>,
+    slowDishes: [] as Array<{ name: string; price: number; quantitySold: number }>,
+    recommendations: ["Start receiving orders to unlock live AI sales & dish insights."],
+  };
+  if (!supabase) return empty;
+
+  const now = new Date();
+  const todayStart = `${now.toISOString().slice(0, 10)}T00:00:00.000Z`;
+  const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString();
+
+  const [ordersRes, feedbackRes, itemsRes] = await Promise.all([
+    supabase
+      .from("orders")
+      .select(
+        `id, total_amount, lite_status, status, created_at,
+         order_items (item_name_snapshot, quantity, line_total)`
+      )
+      .eq("organisation_id", organisationId)
+      .gte("created_at", monthAgo)
+      .order("created_at", { ascending: false })
+      .limit(500),
+    supabase
+      .from("customer_feedback")
+      .select(
+        `id, overall_rating, comment, submitted_at,
+         orders (order_number, order_items (item_name_snapshot))`
+      )
+      .eq("organisation_id", organisationId)
+      .not("submitted_at", "is", null)
+      .order("submitted_at", { ascending: false })
+      .limit(50),
+    supabase
+      .from("menu_items")
+      .select("name, base_price, is_available")
+      .eq("organisation_id", organisationId)
+      .eq("is_available", true)
+      .limit(100),
+  ]);
+
+  const validOrders = (ordersRes.data ?? []).filter(
+    (o) =>
+      o.lite_status !== "rejected" &&
+      o.lite_status !== "cancelled" &&
+      o.status !== "cancelled"
+  );
+
+  let todaySales = 0;
+  let todayOrdersCount = 0;
+  let monthSales = 0;
+  const dishMap = new Map<string, { name: string; quantity: number; revenue: number }>();
+
+  for (const o of validOrders) {
+    const amt = Number(o.total_amount ?? 0);
+    monthSales += amt;
+    if (String(o.created_at ?? "") >= todayStart) {
+      todaySales += amt;
+      todayOrdersCount += 1;
+    }
+    const items = (o.order_items as Array<{
+      item_name_snapshot?: string;
+      quantity?: number;
+      line_total?: number;
+    }>) ?? [];
+    for (const it of items) {
+      const name = String(it.item_name_snapshot ?? "Item");
+      const qty = Number(it.quantity ?? 1);
+      const rev = Number(it.line_total ?? 0);
+      const curr = dishMap.get(name) ?? { name, quantity: 0, revenue: 0 };
+      curr.quantity += qty;
+      curr.revenue += rev;
+      dishMap.set(name, curr);
+    }
+  }
+
+  const monthOrdersCount = validOrders.length;
+  const avgOrderValue = monthOrdersCount > 0 ? monthSales / monthOrdersCount : 0;
+
+  const topDishes = Array.from(dishMap.values())
+    .sort((a, b) => b.quantity - a.quantity || b.revenue - a.revenue)
+    .slice(0, 8);
+
+  const feedbackRows = feedbackRes.data ?? [];
+  const totalFeedbackCount = feedbackRows.length;
+  const avgRating =
+    totalFeedbackCount > 0
+      ? feedbackRows.reduce((acc, f) => acc + Number(f.overall_rating ?? 0), 0) /
+        totalFeedbackCount
+      : null;
+
+  const dislikedFeedback = feedbackRows
+    .filter((f) => Number(f.overall_rating ?? 5) <= 3)
+    .slice(0, 8)
+    .map((f) => {
+      const ord = f.orders as {
+        order_number?: string;
+        order_items?: Array<{ item_name_snapshot?: string }>;
+      } | null;
+      return {
+        id: String(f.id),
+        orderNumber: String(ord?.order_number ?? "Order"),
+        rating: Number(f.overall_rating ?? 0),
+        comment: f.comment ? String(f.comment) : null,
+        items: (ord?.order_items ?? [])
+          .map((i) => String(i.item_name_snapshot ?? ""))
+          .filter(Boolean),
+        submittedAt: String(f.submitted_at ?? ""),
+      };
+    });
+
+  const slowDishes = (itemsRes.data ?? [])
+    .map((m) => ({
+      name: String(m.name),
+      price: Number(m.base_price ?? 0),
+      quantitySold: dishMap.get(String(m.name))?.quantity ?? 0,
+    }))
+    .sort((a, b) => a.quantitySold - b.quantitySold)
+    .slice(0, 5);
+
+  const recommendations: string[] = [];
+  if (topDishes[0]) {
+    recommendations.push(
+      `Your #1 best-seller is "${topDishes[0].name}" (${topDishes[0].quantity} sold). Feature it at the top of your storefront to boost conversions.`
+    );
+  }
+  if (dislikedFeedback.length > 0) {
+    recommendations.push(
+      `${dislikedFeedback.length} recent order(s) received 1–3★ ratings. Review the comments below and check quality/packaging for those items.`
+    );
+  } else if (totalFeedbackCount > 0) {
+    recommendations.push(
+      `Great job! Average customer rating is ${avgRating?.toFixed(1)}★ with zero negative reviews.`
+    );
+  }
+  if (slowDishes.some((d) => d.quantitySold === 0)) {
+    const zeroNames = slowDishes
+      .filter((d) => d.quantitySold === 0)
+      .slice(0, 2)
+      .map((d) => d.name)
+      .join(", ");
+    recommendations.push(
+      `Items with 0 orders in 30 days (${zeroNames}) — consider running a combo offer or refreshing their photos/prices.`
+    );
+  }
+  if (recommendations.length === 0) {
+    recommendations.push(
+      "Keep sharing your QR code on counters and packaging to grow daily orders and unlock deeper dish trends."
+    );
+  }
+
+  return {
+    todaySales,
+    todayOrdersCount,
+    monthSales,
+    monthOrdersCount,
+    avgOrderValue,
+    avgRating,
+    totalFeedbackCount,
+    topDishes,
+    dislikedFeedback,
+    slowDishes,
+    recommendations,
+  };
+}

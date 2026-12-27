@@ -14,6 +14,7 @@ import {
   ShoppingBag,
   Sparkles,
   Store,
+  TrendingUp,
   Users,
   Volume2,
 } from "lucide-react";
@@ -28,6 +29,7 @@ import { GuideLauncher, GuideProvider } from "@/components/guide/guide-provider"
 const LITE_NAV = [
   { label: "Home", href: "/dashboard/lite", icon: Home, tour: "dashboard-overview" },
   { label: "Orders", href: "/dashboard/lite/orders", icon: ShoppingBag, tour: "dashboard-orders" },
+  { label: "AI Insights", href: "/dashboard/lite/insights", icon: TrendingUp },
   { label: "Bookings", href: "/dashboard/lite/bookings", icon: CalendarCheck, tour: "bookings" },
   { label: "History", href: "/dashboard/lite/history", icon: History },
   { label: "Customers", href: "/dashboard/lite/customers", icon: Users },
@@ -115,6 +117,7 @@ export function LiteShell({
       ? [{ label: "Bookings", href: "/dashboard/lite/bookings", icon: CalendarCheck }]
       : []),
     { label: "Products", href: "/dashboard/business-page/catalogue", icon: Package },
+    { label: "Insights", href: "/dashboard/lite/insights", icon: TrendingUp },
     { label: "Business", href: "/dashboard/business-page", icon: Store },
     ...(!supportsOrdering || !supportsBookings
       ? [{ label: "Settings", href: "/dashboard/lite/settings", icon: Settings }]

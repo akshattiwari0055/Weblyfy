@@ -58,7 +58,7 @@ export function MenuPreview({
       <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col p-0 overflow-hidden">
         <DialogHeader className="flex flex-row items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <DialogTitle>Customer Menu Preview â€” {menu.name}</DialogTitle>
+            <DialogTitle>Customer Menu Preview — {menu.name}</DialogTitle>
             <p className="text-xs text-muted-foreground">
               Live preview of {organisationName}&apos;s menu structure.
             </p>
@@ -218,7 +218,7 @@ export function MenuPreview({
                                       {item.use_variant_pricing &&
                                       itemVars.length > 0 ? (
                                         <span>
-                                          from â‚¹
+                                          from ₹
                                           {Math.min(
                                             ...itemVars.map((v) =>
                                               Number(v.price)
@@ -227,13 +227,13 @@ export function MenuPreview({
                                         </span>
                                       ) : item.discounted_price !== null ? (
                                         <span>
-                                          â‚¹{Number(item.discounted_price)}{" "}
+                                          ₹{Number(item.discounted_price)}{" "}
                                           <span className="line-through text-muted-foreground">
-                                            â‚¹{Number(item.base_price)}
+                                            ₹{Number(item.base_price)}
                                           </span>
                                         </span>
                                       ) : (
-                                        <span>â‚¹{Number(item.base_price)}</span>
+                                        <span>₹{Number(item.base_price)}</span>
                                       )}
                                     </div>
                                   </div>
@@ -267,8 +267,8 @@ export function MenuPreview({
                                     <p className="text-[11px] text-muted-foreground">
                                       Options:{" "}
                                       {itemVars
-                                        .map((v) => `${v.name} (â‚¹${v.price})`)
-                                        .join(" Â· ")}
+                                        .map((v) => `${v.name} (₹${v.price})`)
+                                        .join(" · ")}
                                     </p>
                                   )}
 

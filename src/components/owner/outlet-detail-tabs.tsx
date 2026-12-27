@@ -229,7 +229,7 @@ export function OutletDetailTabs({
             </Badge>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            {outlet.outlet_type || "Fine Dining"} Â· Slug: /{outlet.slug}
+            {outlet.outlet_type || "Fine Dining"} · Slug: /{outlet.slug}
           </p>
         </div>
       </div>
@@ -298,7 +298,7 @@ export function OutletDetailTabs({
               <div className="rounded-lg border border-border bg-muted/40 p-3">
                 <p className="text-muted-foreground">Currency &amp; Tax</p>
                 <p className="mt-1 font-mono text-lg font-semibold">
-                  {currency} Â· {taxPct}%
+                  {currency} · {taxPct}%
                 </p>
               </div>
             </div>
@@ -559,7 +559,7 @@ export function OutletDetailTabs({
                       }
                       className="text-destructive cursor-pointer"
                     >
-                      Ã—
+                      ×
                     </button>
                   </Badge>
                 ))}
@@ -599,10 +599,10 @@ export function OutletDetailTabs({
                 }
                 className="flex h-10 w-full rounded-lg border border-input bg-surface px-3 text-sm"
               >
-                <option value="INR">INR (â‚¹)</option>
+                <option value="INR">INR (₹)</option>
                 <option value="USD">USD ($)</option>
-                <option value="EUR">EUR (â‚¬)</option>
-                <option value="GBP">GBP (Â£)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
                 <option value="AED">AED</option>
               </select>
             </div>

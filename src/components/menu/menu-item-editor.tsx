@@ -295,7 +295,7 @@ export function MenuItemEditor({
         {/* Pricing */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <Label>Base price (â‚¹)</Label>
+            <Label>Base price (₹)</Label>
             <Input
               type="number"
               step="0.01"
@@ -305,7 +305,7 @@ export function MenuItemEditor({
             />
           </div>
           <div className="space-y-1.5">
-            <Label>Discounted price (â‚¹)</Label>
+            <Label>Discounted price (₹)</Label>
             <Input
               type="number"
               step="0.01"
@@ -418,7 +418,7 @@ export function MenuItemEditor({
           <div>
             <h2 className="text-base font-semibold">Variants (Sizes / Options)</h2>
             <p className="text-xs text-muted-foreground">
-              Example: Small â‚¹199, Medium â‚¹299, Large â‚¹399.
+              Example: Small ₹199, Medium ₹299, Large ₹399.
             </p>
           </div>
           <Button
@@ -460,7 +460,7 @@ export function MenuItemEditor({
                   type="number"
                   step="0.01"
                   min="0"
-                  placeholder="Price (â‚¹)"
+                  placeholder="Price (₹)"
                   value={v.price}
                   onChange={(e) =>
                     setVariants((prev) =>
@@ -663,7 +663,7 @@ export function MenuItemEditor({
                       type="number"
                       step="0.01"
                       min="0"
-                      placeholder="Price (â‚¹)"
+                      placeholder="Price (₹)"
                       value={opt.price}
                       onChange={(e) =>
                         setGroups((prev) =>
@@ -756,7 +756,7 @@ export function MenuItemEditor({
             Outlet-Specific Pricing &amp; Availability
           </h2>
           <p className="text-xs text-muted-foreground">
-            Override the base price (â‚¹{basePrice}) or availability per outlet
+            Override the base price (₹{basePrice}) or availability per outlet
             without duplicating this item.
           </p>
         </div>
@@ -778,7 +778,7 @@ export function MenuItemEditor({
                     type="number"
                     step="0.01"
                     min="0"
-                    placeholder={`Default (â‚¹${basePrice})`}
+                    placeholder={`Default (₹${basePrice})`}
                     value={ov.price_override}
                     onChange={(e) =>
                       setOutletOverrides((prev) =>

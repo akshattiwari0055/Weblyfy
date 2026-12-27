@@ -238,10 +238,10 @@ export function FloorPlanEditor({
                   rotation: (selectedTable.rotation + 45) % 360,
                 })
               }
-              title="Rotate +45Â°"
+              title="Rotate +45°"
             >
               <RotateCw className="h-3.5 w-3.5" />
-              {selectedTable.rotation}Â°
+              {selectedTable.rotation}°
             </Button>
             <Button
               type="button"

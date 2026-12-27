@@ -155,7 +155,7 @@ export function MenuDashboard({
             className="h-9 rounded-lg border border-border bg-background px-3 text-xs"
           >
             <option value="newest">Sort: Newest</option>
-            <option value="name">Sort: Name Aâ€“Z</option>
+            <option value="name">Sort: Name A–Z</option>
             <option value="items">Sort: Most Items</option>
           </select>
 
@@ -213,7 +213,7 @@ export function MenuDashboard({
                         {menu.name}
                       </h3>
                       <p className="text-xs text-muted-foreground">
-                        {typeLabel} Â· {outletCount} outlet
+                        {typeLabel} · {outletCount} outlet
                         {outletCount === 1 ? "" : "s"}
                       </p>
                     </div>

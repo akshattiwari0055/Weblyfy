@@ -126,7 +126,7 @@ export default async function OwnerOverviewPage() {
             href="/dashboard/outlets"
             className="text-xs font-medium text-[#E62E4D] hover:underline"
           >
-            Manage all outlets â†’
+            Manage all outlets →
           </Link>
         </div>
 
@@ -158,7 +158,7 @@ export default async function OwnerOverviewPage() {
                       {outlet.name}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {outlet.outlet_type || "Restaurant"} Â· {outlet.city || "â€”"}
+                      {outlet.outlet_type || "Restaurant"} · {outlet.city || "—"}
                     </p>
                   </div>
                   <Badge
@@ -171,7 +171,7 @@ export default async function OwnerOverviewPage() {
                 </div>
                 <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs text-muted-foreground">
                   <span>{outlet.table_count ?? 0} tables</span>
-                  <span>Configure â†’</span>
+                  <span>Configure →</span>
                 </div>
               </Link>
             ))}

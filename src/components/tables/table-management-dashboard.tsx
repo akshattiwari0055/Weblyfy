@@ -468,7 +468,7 @@ export function TableManagementDashboard({
                 {filteredTables.map((table) => {
                   const secName =
                     sections.find((s) => s.id === table.section_id)?.name ??
-                    "â€”";
+                    "—";
                   return (
                     <tr key={table.id} className="hover:bg-muted/30">
                       <td className="px-4 py-3.5 font-semibold text-foreground">

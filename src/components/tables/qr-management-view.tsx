@@ -218,7 +218,7 @@ export function QrManagementView({
             {tables.map((table) => {
               const qt = qrTokens.find((q) => q.table_id === table.id);
               const secName =
-                sections.find((s) => s.id === table.section_id)?.name ?? "â€”";
+                sections.find((s) => s.id === table.section_id)?.name ?? "—";
               const imgSrc = qrImages[table.id];
               const checked = selectedIds.includes(table.id);
 
@@ -249,7 +249,7 @@ export function QrManagementView({
                       </Badge>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {secName} Â· {table.capacity} seats
+                      {secName} · {table.capacity} seats
                     </p>
 
                     <div className="my-4 flex items-center justify-center rounded-xl border border-border bg-white p-4">

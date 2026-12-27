@@ -548,7 +548,7 @@ export function MenuEditor({
                 const checked = selectedItemIds.includes(item.id);
                 const catNameLookup =
                   categories.find((c) => c.id === item.category_id)?.name ??
-                  "â€”";
+                  "—";
                 return (
                   <div
                     key={item.id}
@@ -589,9 +589,9 @@ export function MenuEditor({
                           )}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          {catNameLookup} Â·{" "}
+                          {catNameLookup} ·{" "}
                           <span className="font-mono font-medium text-foreground">
-                            â‚¹{Number(item.base_price)}
+                            ₹{Number(item.base_price)}
                           </span>
                         </p>
                       </div>
@@ -742,7 +742,7 @@ export function MenuEditor({
               />
             </div>
             <div className="space-y-1.5">
-              <Label>Base price (â‚¹) *</Label>
+              <Label>Base price (₹) *</Label>
               <Input
                 type="number"
                 step="0.01"

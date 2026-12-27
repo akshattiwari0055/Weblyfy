@@ -127,10 +127,10 @@ export function OrgMembersPanel({ members, canManage }: OrgMembersPanelProps) {
               {members.map((m) => (
                 <tr key={m.id}>
                   <td className="px-5 py-3.5 font-medium text-foreground">
-                    {m.profile?.full_name || "â€”"}
+                    {m.profile?.full_name || "—"}
                   </td>
                   <td className="px-5 py-3.5 text-muted-foreground">
-                    {m.profile?.email || "â€”"}
+                    {m.profile?.email || "—"}
                   </td>
                   <td className="px-5 py-3.5">
                     <Badge variant="default">{ROLE_LABELS[m.role]}</Badge>

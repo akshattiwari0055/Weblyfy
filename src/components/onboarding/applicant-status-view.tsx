@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -62,7 +61,6 @@ export function ApplicantStatusView({
             <Link href="/">
               <WeblyfyLogo size="sm" />
             </Link>
-            <ThemeToggle />
           </div>
         </header>
         <main className="mx-auto max-w-3xl px-4 py-12">
@@ -175,7 +173,6 @@ export function ApplicantStatusView({
             <span className="hidden text-xs text-muted-foreground sm:inline">
               {userEmail}
             </span>
-            <ThemeToggle />
           </div>
         </div>
       </header>

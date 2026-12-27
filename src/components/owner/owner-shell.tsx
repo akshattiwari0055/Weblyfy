@@ -22,7 +22,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -349,8 +348,6 @@ export function OwnerShell({ authContext, children }: OwnerShellProps) {
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>
-
-            <ThemeToggle />
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

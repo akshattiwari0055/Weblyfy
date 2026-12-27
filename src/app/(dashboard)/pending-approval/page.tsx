@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AlertCircle, Clock, ShieldAlert } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  ShieldAlert,
+} from "lucide-react";
+import { RefreshStatusButton } from "@/components/dashboard/refresh-status-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +19,7 @@ import {
 } from "@/components/ui/card";
 import { ROLE_LABELS } from "@/constants/roles";
 import { requireAuthContext } from "@/lib/auth/session";
+import { cn } from "@/lib/utils/cn";
 
 export const metadata: Metadata = {
   title: "Organisation Approval Status",
@@ -41,6 +48,29 @@ export default async function PendingApprovalPage() {
 
   const isPending = org.status === "pending";
   const isRejected = org.status === "rejected";
+
+  const steps = [
+    {
+      label: "Organisation registered",
+      done: true,
+      current: false,
+    },
+    {
+      label: isPending
+        ? "Under platform review"
+        : isRejected
+        ? "Review completed (not approved)"
+        : "Account suspended",
+      done: false,
+      current: isPending,
+      error: !isPending,
+    },
+    {
+      label: "Workspace unlocked",
+      done: false,
+      current: false,
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-2xl py-6">
@@ -79,7 +109,46 @@ export default async function PendingApprovalPage() {
               : "Access to operational modules for this organisation is currently restricted. Contact Weblyfy support or your platform administrator for details."}
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-6">
+          {/* Status Timeline */}
+          <ol className="space-y-3 rounded-xl border border-border bg-background/60 p-4">
+            {steps.map((step, idx) => (
+              <li key={step.label} className="flex items-center gap-3 text-xs">
+                <div
+                  className={cn(
+                    "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-semibold",
+                    step.done &&
+                      "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+                    step.current &&
+                      "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+                    step.error &&
+                      "border-destructive/30 bg-destructive/10 text-destructive",
+                    !step.done &&
+                      !step.current &&
+                      !step.error &&
+                      "border-border bg-muted text-muted-foreground"
+                  )}
+                >
+                  {step.done ? (
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    idx + 1
+                  )}
+                </div>
+                <span
+                  className={cn(
+                    "font-medium",
+                    step.done || step.current || step.error
+                      ? "text-foreground"
+                      : "text-muted-foreground"
+                  )}
+                >
+                  {step.label}
+                </span>
+              </li>
+            ))}
+          </ol>
+
           <div className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-muted/40 p-4 text-xs sm:grid-cols-3">
             <div>
               <p className="text-muted-foreground">Organisation</p>
@@ -102,6 +171,7 @@ export default async function PendingApprovalPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <RefreshStatusButton />
             <Button asChild variant="outline">
               <Link href="/onboarding">Register another organisation</Link>
             </Button>

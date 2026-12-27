@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -439,7 +438,6 @@ export function RestaurantWizard({
               <Save className="h-3.5 w-3.5" />
               Save Draft
             </Button>
-            <ThemeToggle />
           </div>
         </div>
       </header>

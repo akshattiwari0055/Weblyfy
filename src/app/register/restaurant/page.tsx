@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
 import { FaqAccordion, type FaqItem } from "@/components/marketing/faq-accordion";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { SITE_CONFIG } from "@/config/site";
 
@@ -115,7 +114,6 @@ export default function PublicRestaurantRegisterPage() {
           </Link>
 
           <div className="flex items-center gap-2.5">
-            <ThemeToggle />
             <Button asChild variant="ghost" size="sm">
               <Link href="/login?next=/onboarding/restaurant">Sign in</Link>
             </Button>

@@ -2,7 +2,6 @@ import * as React from "react";
 import Link from "next/link";
 import { AlertTriangle, Building2, CheckCircle2, Layers, ShieldCheck } from "lucide-react";
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { SITE_CONFIG } from "@/config/site";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 
@@ -33,9 +32,9 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
           <p className="text-xs font-semibold uppercase tracking-widest text-accent">
             {SITE_CONFIG.tagline}
           </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground xl:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground xl:text-4xl">
             Command every dining room, kitchen, and outlet from one OS.
-          </h1>
+          </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             Built for independent restaurants, multi-outlet hotels, and
             hospitality groups. Role-isolated security, real-time floor
@@ -56,7 +55,7 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
               </span>
             </div>
 
-            <div className="mt-4 grid grid-cols-3 gap-3">
+            <div className="mt-4 grid grid-cols-3 gap-3 tabular-nums">
               <div className="rounded-lg border border-border bg-surface p-3">
                 <p className="text-[11px] font-medium text-muted-foreground">
                   Outlets
@@ -102,15 +101,13 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
 
       {/* Right Authentication Panel */}
       <main className="flex min-h-screen flex-col justify-between px-4 py-6 sm:px-8 lg:col-span-7 lg:px-12 xl:col-span-6">
-        <header className="flex items-center justify-between">
-          <div className="lg:hidden">
-            <Link href="/" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg">
-              <WeblyfyLogo size="sm" />
-            </Link>
-          </div>
-          <div className="ml-auto flex items-center gap-3">
-            <ThemeToggle />
-          </div>
+        <header className="flex items-center justify-between lg:hidden">
+          <Link
+            href="/"
+            className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <WeblyfyLogo size="sm" />
+          </Link>
         </header>
 
         <div className="mx-auto my-auto w-full max-w-[420px] py-8">
@@ -137,9 +134,9 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
           )}
 
           <div className="mb-6">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
               {title}
-            </h2>
+            </h1>
             <p className="mt-1.5 text-sm text-muted-foreground">{description}</p>
           </div>
 

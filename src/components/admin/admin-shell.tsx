@@ -24,7 +24,6 @@ import {
   X,
 } from "lucide-react";
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -333,8 +332,6 @@ export function AdminShell({
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>
-
-            <ThemeToggle />
 
             {/* Admin Profile Menu */}
             <DropdownMenu>

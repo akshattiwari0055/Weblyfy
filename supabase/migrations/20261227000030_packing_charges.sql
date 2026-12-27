@@ -228,6 +228,9 @@ BEGIN
     'hours', v_hours,
     'categories', v_categories,
     'items', v_items
+  );
+END;
+$$;
 
 DROP FUNCTION IF EXISTS public.place_lite_storefront_order(TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, JSONB, JSONB);
 

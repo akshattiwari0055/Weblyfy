@@ -9,6 +9,7 @@ import {
   Check,
   ChevronsUpDown,
   LayoutDashboard,
+  LayoutGrid,
   LogOut,
   Menu,
   PanelLeftClose,
@@ -45,6 +46,7 @@ const OWNER_NAV = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "My Business", href: "/dashboard/business", icon: Building2 },
   { label: "Outlets", href: "/dashboard/outlets", icon: Store },
+  { label: "Tables & Floor", href: "/dashboard/tables", icon: LayoutGrid },
   { label: "Menus", href: "/dashboard/menu", icon: UtensilsCrossed },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];

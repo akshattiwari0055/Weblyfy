@@ -16,6 +16,7 @@ import {
   Search,
   Settings,
   Store,
+  UtensilsCrossed,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -44,6 +45,7 @@ const OWNER_NAV = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "My Business", href: "/dashboard/business", icon: Building2 },
   { label: "Outlets", href: "/dashboard/outlets", icon: Store },
+  { label: "Menus", href: "/dashboard/menu", icon: UtensilsCrossed },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 

@@ -173,7 +173,7 @@ export function BusinessAppearanceClient({
   settings,
   branding,
 }: {
-  organisation: { name: string; slug: string; description: string | null; logo_url: string | null };
+  organisation: { id?: string; name: string; slug: string; description: string | null; logo_url: string | null };
   settings: {
     is_published: boolean;
     temporarily_unavailable: boolean;
@@ -223,13 +223,14 @@ export function BusinessAppearanceClient({
     const supabase = createSupabaseBrowserClient();
     if (!supabase) return;
     const ext = file.name.split(".").pop() || "png";
-    const path = `${folder}/${crypto.randomUUID()}.${ext}`;
-    const { error } = await supabase.storage.from("business-assets").upload(path, file, { upsert: true });
+    const prefix = organisation.id ? `${organisation.id}/` : "";
+    const path = `${prefix}${folder}/${crypto.randomUUID()}.${ext}`;
+    const { error } = await supabase.storage.from("brand-assets").upload(path, file, { upsert: true });
     if (error) {
-      toast.error("Upload failed (check business-assets storage bucket).");
+      toast.error(`Upload failed: ${error.message}`);
       return;
     }
-    const { data } = supabase.storage.from("business-assets").getPublicUrl(path);
+    const { data } = supabase.storage.from("brand-assets").getPublicUrl(path);
     if (data?.publicUrl) {
       onDone(data.publicUrl);
       toast.success("Image uploaded!");

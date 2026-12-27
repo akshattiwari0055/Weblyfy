@@ -313,7 +313,7 @@ BEGIN
             ) ORDER BY mv.display_order, mv.created_at
           )
           FROM public.menu_item_variants mv
-          WHERE mv.menu_item_id = mi.id AND mv.is_available = true
+          WHERE mv.item_id = mi.id AND mv.is_available = true
         ), '[]'::jsonb),
         'modifier_groups', COALESCE((
           SELECT jsonb_agg(
@@ -332,14 +332,13 @@ BEGIN
                     'is_available', mo.is_available
                   ) ORDER BY mo.display_order, mo.created_at
                 )
-                FROM public.menu_modifier_options mo
-                WHERE mo.modifier_group_id = mg.id AND mo.is_available = true
+                FROM public.modifier_options mo
+                WHERE mo.group_id = mg.id AND mo.is_available = true
               ), '[]'::jsonb)
             ) ORDER BY mg.display_order, mg.created_at
           )
-          FROM public.menu_item_modifier_groups img
-          INNER JOIN public.menu_modifier_groups mg ON mg.id = img.modifier_group_id
-          WHERE img.menu_item_id = mi.id
+          FROM public.modifier_groups mg
+          WHERE mg.item_id = mi.id
         ), '[]'::jsonb)
       ) ORDER BY mi.display_order, mi.created_at
     ),

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
 import { Button } from "@/components/ui/button";
+import { playBubbleClickSound } from "@/lib/utils/ui-sound";
 
 export function GuideWelcomeScreen({
   businessName,
@@ -157,7 +158,10 @@ export function GuideExperienceSelector({
 
             <Button
               type="button"
-              onClick={() => onSelect("lite")}
+              onClick={() => {
+                playBubbleClickSound();
+                onSelect("lite");
+              }}
               className="mt-6 w-full bg-[#E62E4D] text-white hover:bg-[#d12543]"
             >
               <Store className="mr-2 h-4 w-4" /> Choose Lite
@@ -204,7 +208,10 @@ export function GuideExperienceSelector({
             <Button
               type="button"
               variant="outline"
-              onClick={() => onSelect("pro")}
+              onClick={() => {
+                playBubbleClickSound();
+                onSelect("pro");
+              }}
               className="mt-6 w-full"
             >
               Explore Pro

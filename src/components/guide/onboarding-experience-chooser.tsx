@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, ChefHat, Smartphone, Sparkles, Store } from "lucide-react";
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
 import { Button } from "@/components/ui/button";
+import { playBubbleClickSound } from "@/lib/utils/ui-sound";
 
 export function OnboardingExperienceChooser({
   email,
@@ -72,6 +73,7 @@ export function OnboardingExperienceChooser({
           <Button
             asChild
             size="lg"
+            onClick={() => playBubbleClickSound()}
             className="mt-6 w-full bg-[#E62E4D] text-white hover:bg-[#d12543]"
           >
             <Link href="/register/business">
@@ -119,7 +121,13 @@ export function OnboardingExperienceChooser({
           </div>
 
           <div className="mt-6 space-y-2">
-            <Button asChild size="lg" variant="outline" className="w-full">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              onClick={() => playBubbleClickSound()}
+              className="w-full"
+            >
               <Link href="/onboarding/restaurant">Continue with Pro</Link>
             </Button>
             <div className="text-center">

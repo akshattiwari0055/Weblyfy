@@ -35,6 +35,7 @@ import {
 } from "@/constants/lite";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
+import { playBubbleClickSound } from "@/lib/utils/ui-sound";
 import { createLiteBusinessAction } from "@/services/lite-actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -238,7 +239,10 @@ export function LiteBusinessWizard({
                 <button
                   key={item.value}
                   type="button"
-                  onClick={() => selectType(item.value)}
+                  onClick={() => {
+                    playBubbleClickSound();
+                    selectType(item.value);
+                  }}
                   className={cn(
                     "flex items-start gap-3 rounded-xl border p-3.5 text-left transition",
                     active
@@ -297,7 +301,10 @@ export function LiteBusinessWizard({
                 <button
                   key={opt.value}
                   type="button"
-                  onClick={() => setInteractionMode(opt.value)}
+                  onClick={() => {
+                    playBubbleClickSound();
+                    setInteractionMode(opt.value);
+                  }}
                   className={cn(
                     "flex items-start gap-3 rounded-xl border p-4 text-left transition",
                     active

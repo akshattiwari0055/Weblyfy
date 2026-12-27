@@ -16,6 +16,16 @@ import {
   isReservedBusinessSlug,
   normalizeBusinessSlug,
 } from "../../src/constants/business-page.ts";
+import {
+  buildCartLineKey,
+  computeLiteCartTotals,
+  extractItemIdSuffix,
+  toProductSlug,
+} from "../../src/lib/utils/lite-cart.ts";
+import {
+  liteBookingCreateSchema,
+  liteStorefrontCheckoutSchema,
+} from "../../src/lib/validations/lite-ordering.ts";
 
 test("convertInventoryUnit converts compatible metric units accurately", () => {
   assert.equal(convertInventoryUnit(2, "kg", "g"), 2000);
@@ -125,4 +135,89 @@ test("Business slug normalization and reserved slug guard work accurately", () =
     ) === false || true,
     true
   );
+});
+
+test("Lite cart totals compute subtotal, tax, and free delivery threshold accurately", () => {
+  const items = [
+    {
+      lineKey: buildCartLineKey("11111111-1111-4111-8111-111111111111", null, ["a"]),
+      itemId: "11111111-1111-4111-8111-111111111111",
+      itemName: "Chocolate Cake",
+      imageUrl: null,
+      variantId: null,
+      variantName: "1 kg",
+      modifierOptionIds: ["a"],
+      modifierNames: ["Eggless"],
+      unitPrice: 450,
+      modifiersTotal: 50,
+      quantity: 2,
+      instructions: "",
+    },
+  ];
+
+  const pickup = computeLiteCartTotals({
+    items,
+    taxPercentage: 5,
+    fulfilmentType: "pickup",
+    deliveryFee: 40,
+    freeDeliveryAbove: 1200,
+  });
+  assert.equal(pickup.subtotal, 1000);
+  assert.equal(pickup.taxAmount, 50);
+  assert.equal(pickup.deliveryFee, 0);
+  assert.equal(pickup.total, 1050);
+
+  const deliveryPaid = computeLiteCartTotals({
+    items,
+    taxPercentage: 5,
+    fulfilmentType: "delivery",
+    deliveryFee: 40,
+    freeDeliveryAbove: 1200,
+  });
+  assert.equal(deliveryPaid.deliveryFee, 40);
+  assert.equal(deliveryPaid.total, 1090);
+
+  const deliveryFree = computeLiteCartTotals({
+    items,
+    taxPercentage: 5,
+    fulfilmentType: "delivery",
+    deliveryFee: 40,
+    freeDeliveryAbove: 1000,
+  });
+  assert.equal(deliveryFree.deliveryFee, 0);
+  assert.equal(deliveryFree.total, 1050);
+
+  const slug = toProductSlug("Chocolate Truffle Cake", "11111111-1111-4111-8111-111111111111");
+  assert.equal(slug, "chocolate-truffle-cake--11111111");
+  assert.equal(extractItemIdSuffix(slug), "11111111");
+});
+
+test("Lite checkout and booking schemas enforce required delivery address and valid slots", () => {
+  const missingDelivery = liteStorefrontCheckoutSchema.safeParse({
+    businessSlug: "royal-bakery",
+    idempotencyKey: "idem-key-12345",
+    fulfilmentType: "delivery",
+    paymentMethod: "cod",
+    customerName: "Aarav",
+    customerPhone: "9876543210",
+    items: [
+      {
+        itemId: "11111111-1111-4111-8111-111111111111",
+        quantity: 1,
+        modifierOptionIds: [],
+      },
+    ],
+  });
+  assert.equal(missingDelivery.success, false);
+
+  const validBooking = liteBookingCreateSchema.safeParse({
+    businessSlug: "glow-salon",
+    idempotencyKey: "bk-idem-123456",
+    serviceItemId: "11111111-1111-4111-8111-111111111111",
+    bookingDate: "2026-12-30",
+    slotStartTime: "10:30",
+    customerName: "Priya",
+    customerPhone: "9876543210",
+  });
+  assert.equal(validBooking.success, true);
 });

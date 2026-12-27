@@ -1,20 +1,24 @@
-import { ShoppingBag } from "lucide-react";
+import { LiteOrdersInbox } from "@/components/lite/lite-owner-inboxes";
+import { getOwnerBusinessPageData } from "@/services/business-page-service";
+import { getOwnerLiteOrders } from "@/services/lite-ordering-service";
 import { requireLiteDashboardContext } from "@/services/lite-service";
+import { isRazorpayConfigured } from "@/services/razorpay-service";
 
 export const dynamic = "force-dynamic";
 
 export default async function LiteOrdersPage() {
   const ctx = await requireLiteDashboardContext();
+  const orgId = ctx.activeOrganisation!.id;
+  const [orders, pageData] = await Promise.all([
+    getOwnerLiteOrders(orgId),
+    getOwnerBusinessPageData(orgId),
+  ]);
 
   return (
-    <div className="mx-auto max-w-4xl rounded-2xl border border-[#E5E7EB] bg-white p-10 text-center space-y-3">
-      <ShoppingBag className="mx-auto h-10 w-10 text-[#E62E4D]" />
-      <h1 className="text-lg font-bold text-[#111827]">
-        Orders — {ctx.activeOrganisation?.name}
-      </h1>
-      <p className="mx-auto max-w-md text-sm text-[#64748B]">
-        Simple Lite order inbox and instant status updates are scheduled for Weblyfy Lite Part 02.
-      </p>
-    </div>
+    <LiteOrdersInbox
+      orders={orders}
+      settings={pageData.settings}
+      onlineGatewayConfigured={isRazorpayConfigured()}
+    />
   );
 }

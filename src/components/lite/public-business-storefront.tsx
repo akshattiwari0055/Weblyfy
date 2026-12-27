@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   AlertCircle,
   BadgeCheck,
@@ -11,6 +12,7 @@ import {
   MapPin,
   MessageCircle,
   Phone,
+  Plus,
   Search,
   Share2,
   ShoppingBag,
@@ -25,6 +27,14 @@ import {
 import { LITE_BUSINESS_TYPES, WEEKDAY_NAMES } from "@/constants/lite";
 import { formatMoney } from "@/constants/ordering";
 import { cn } from "@/lib/utils/cn";
+import {
+  buildCartLineKey,
+  computeLiteCartTotals,
+  readLiteCart,
+  toProductSlug,
+  writeLiteCart,
+  type LiteCartItem,
+} from "@/lib/utils/lite-cart";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,6 +46,59 @@ export function PublicBusinessStorefront({
 }) {
   const [search, setSearch] = React.useState("");
   const [selectedCat, setSelectedCat] = React.useState<string>("all");
+  const [cart, setCart] = React.useState<LiteCartItem[]>([]);
+
+  React.useEffect(() => {
+    const onUpdate = () => setCart(readLiteCart(business.slug));
+    const id = window.setTimeout(onUpdate, 0);
+    window.addEventListener("weblyfy-lite-cart-updated", onUpdate);
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener("weblyfy-lite-cart-updated", onUpdate);
+    };
+  }, [business.slug]);
+
+  const cartSummary = React.useMemo(
+    () =>
+      computeLiteCartTotals({
+        items: cart,
+        taxPercentage: business.fulfilment?.tax_percentage ?? 0,
+      }),
+    [cart, business.fulfilment?.tax_percentage]
+  );
+
+  function handleQuickAdd(item: PublicBusinessPagePayload["items"][number]) {
+    if (!item.is_available || business.temporarily_unavailable || !business.accepting_orders) {
+      return;
+    }
+    const lineKey = buildCartLineKey(item.id, null, []);
+    const existing = cart.find((c) => c.lineKey === lineKey);
+    const price = Number(item.discounted_price ?? item.base_price);
+    const next = existing
+      ? cart.map((c) =>
+          c.lineKey === lineKey ? { ...c, quantity: Math.min(50, c.quantity + 1) } : c
+        )
+      : [
+          ...cart,
+          {
+            lineKey,
+            itemId: item.id,
+            itemName: item.name,
+            imageUrl: item.image_url,
+            variantId: null,
+            variantName: null,
+            modifierOptionIds: [],
+            modifierNames: [],
+            unitPrice: price,
+            modifiersTotal: 0,
+            quantity: 1,
+            instructions: "",
+          },
+        ];
+    setCart(next);
+    writeLiteCart(business.slug, next);
+    toast.success(`Added ${item.name} to cart`);
+  }
 
   const openNow = React.useMemo(
     () => isBusinessOpenNow(business.hours, business.timezone),
@@ -256,37 +319,45 @@ export function PublicBusinessStorefront({
             <div className="flex flex-wrap gap-2 border-t border-[#E5E7EB] pt-4">
               {showOrdering && (
                 <Button
+                  asChild={!business.temporarily_unavailable && business.accepting_orders}
                   size="sm"
                   disabled={business.temporarily_unavailable || !business.accepting_orders}
                   style={{ backgroundColor: business.accent_color }}
                   className="text-white"
-                  onClick={() =>
-                    toast.info(
-                      business.accepting_orders
-                        ? "Direct Lite ordering opens in Weblyfy Lite Part 03. Browse our catalogue below!"
-                        : "Not accepting orders right now."
-                    )
-                  }
                 >
-                  <ShoppingBag className="mr-1.5 h-3.5 w-3.5" />
-                  {business.accepting_orders ? "Order Products" : "Not Accepting Orders"}
+                  {!business.temporarily_unavailable && business.accepting_orders ? (
+                    <Link href={`/b/${business.slug}/cart`}>
+                      <ShoppingBag className="mr-1.5 h-3.5 w-3.5" />
+                      {cartSummary.itemCount > 0
+                        ? `View Cart (${cartSummary.itemCount})`
+                        : "Order Products"}
+                    </Link>
+                  ) : (
+                    <span>
+                      <ShoppingBag className="mr-1.5 inline h-3.5 w-3.5" />
+                      Not Accepting Orders
+                    </span>
+                  )}
                 </Button>
               )}
               {showBooking && (
                 <Button
+                  asChild={!business.temporarily_unavailable && business.accepting_bookings}
                   size="sm"
                   variant="outline"
                   disabled={business.temporarily_unavailable || !business.accepting_bookings}
-                  onClick={() =>
-                    toast.info(
-                      business.accepting_bookings
-                        ? "Appointment booking opens in Weblyfy Lite Part 03. Contact us via WhatsApp or Call!"
-                        : "Booking unavailable right now."
-                    )
-                  }
                 >
-                  <CalendarCheck className="mr-1.5 h-3.5 w-3.5" />
-                  {business.accepting_bookings ? "Book Appointment" : "Booking Unavailable"}
+                  {!business.temporarily_unavailable && business.accepting_bookings ? (
+                    <Link href={`/b/${business.slug}/book`}>
+                      <CalendarCheck className="mr-1.5 h-3.5 w-3.5" />
+                      Book Appointment
+                    </Link>
+                  ) : (
+                    <span>
+                      <CalendarCheck className="mr-1.5 inline h-3.5 w-3.5" />
+                      Booking Unavailable
+                    </span>
+                  )}
                 </Button>
               )}
             </div>
@@ -383,44 +454,88 @@ export function PublicBusinessStorefront({
             </div>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
-              {visibleItems.map((item) => (
-                <div
-                  key={item.id}
-                  className={cn(
-                    "flex justify-between gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-4",
-                    !item.is_available && "opacity-60"
-                  )}
-                >
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <p className="text-sm font-semibold text-[#111827] truncate">
-                        {item.name}
-                      </p>
-                      {!item.is_available && (
-                        <Badge variant="outline" className="text-[10px] text-rose-600">
-                          Sold Out
-                        </Badge>
-                      )}
-                    </div>
-                    {item.short_description && (
-                      <p className="text-xs text-[#64748B] line-clamp-2">
-                        {item.short_description}
-                      </p>
+              {visibleItems.map((item) => {
+                const hasOptions =
+                  (item.variants?.length ?? 0) > 0 ||
+                  (item.modifier_groups?.length ?? 0) > 0;
+                const productHref = `/b/${business.slug}/product/${toProductSlug(
+                  item.name,
+                  item.id
+                )}`;
+                const canOrderItem =
+                  showOrdering &&
+                  item.is_available &&
+                  !business.temporarily_unavailable &&
+                  business.accepting_orders;
+
+                return (
+                  <div
+                    key={item.id}
+                    className={cn(
+                      "flex justify-between gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-4 transition hover:border-[#CBD5E1]",
+                      !item.is_available && "opacity-60"
                     )}
-                    <p className="pt-1 text-sm font-bold text-[#111827]">
-                      {formatMoney(Number(item.discounted_price ?? item.base_price))}
-                    </p>
+                  >
+                    <div className="flex flex-1 flex-col justify-between space-y-2 min-w-0">
+                      <Link href={productHref} className="space-y-1 block">
+                        <div className="flex items-center gap-2">
+                          <p className="text-sm font-semibold text-[#111827] truncate hover:underline">
+                            {item.name}
+                          </p>
+                          {!item.is_available && (
+                            <Badge variant="outline" className="text-[10px] text-rose-600">
+                              Sold Out
+                            </Badge>
+                          )}
+                        </div>
+                        {item.short_description && (
+                          <p className="text-xs text-[#64748B] line-clamp-2">
+                            {item.short_description}
+                          </p>
+                        )}
+                      </Link>
+                      <div className="flex items-center justify-between gap-2 pt-1">
+                        <p className="text-sm font-bold text-[#111827]">
+                          {formatMoney(Number(item.discounted_price ?? item.base_price))}
+                        </p>
+                        {canOrderItem &&
+                          (hasOptions ? (
+                            <Button asChild size="sm" variant="outline" className="h-8 text-xs">
+                              <Link href={productHref}>Select</Link>
+                            </Button>
+                          ) : (
+                            <Button
+                              type="button"
+                              size="sm"
+                              onClick={() => handleQuickAdd(item)}
+                              style={{ backgroundColor: business.accent_color }}
+                              className="h-8 text-xs text-white"
+                            >
+                              <Plus className="mr-1 h-3.5 w-3.5" /> Add
+                            </Button>
+                          ))}
+                        {!showOrdering && showBooking && item.is_available && (
+                          <Button asChild size="sm" variant="outline" className="h-8 text-xs">
+                            <Link href={`/b/${business.slug}/book?service=${item.id}`}>
+                              Book
+                            </Link>
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                    {item.image_url && (
+                      <Link href={productHref} className="shrink-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.image_url}
+                          alt={item.name}
+                          className="h-20 w-20 rounded-xl object-cover border border-[#E5E7EB]"
+                        />
+                      </Link>
+                    )}
                   </div>
-                  {item.image_url && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={item.image_url}
-                      alt={item.name}
-                      className="h-20 w-20 rounded-xl object-cover shrink-0 border border-[#E5E7EB]"
-                    />
-                  )}
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
@@ -489,6 +604,29 @@ export function PublicBusinessStorefront({
           Powered by <strong className="text-[#111827]">WEBLYFY</strong>
         </p>
       </main>
+
+      {showOrdering && cartSummary.itemCount > 0 && (
+        <div className="fixed inset-x-0 bottom-4 z-40 mx-auto max-w-md px-4">
+          <Link
+            href={`/b/${business.slug}/cart`}
+            style={{ backgroundColor: business.accent_color }}
+            className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-white shadow-xl transition hover:opacity-95"
+          >
+            <div className="flex items-center gap-2.5">
+              <ShoppingBag className="h-5 w-5" />
+              <div>
+                <p className="text-xs font-medium opacity-90">
+                  {cartSummary.itemCount} {cartSummary.itemCount === 1 ? "item" : "items"} in cart
+                </p>
+                <p className="text-sm font-bold">{formatMoney(cartSummary.subtotal)}</p>
+              </div>
+            </div>
+            <span className="text-xs font-bold uppercase tracking-wide">
+              View Cart →
+            </span>
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

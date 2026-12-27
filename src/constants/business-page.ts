@@ -125,6 +125,31 @@ export interface PublicBusinessPagePayload {
   timezone: string;
   instagram_url: string | null;
   facebook_url: string | null;
+  fulfilment?: {
+    pickup_enabled: boolean;
+    delivery_enabled: boolean;
+    dine_in_enabled: boolean;
+    pickup_instructions: string | null;
+    estimated_prep_minutes: number;
+    delivery_fee: number;
+    free_delivery_above: number | null;
+    service_area_cities: string[];
+    service_area_postal_codes: string[];
+    tax_percentage: number;
+    pay_at_shop_enabled: boolean;
+    cod_enabled: boolean;
+    online_payment_enabled: boolean;
+  };
+  booking_config?: {
+    auto_confirm: boolean;
+    cancellation_hours: number;
+    working_days: number[];
+    open_time: string;
+    close_time: string;
+    slot_duration_minutes: number;
+    advance_booking_days: number;
+    min_notice_minutes: number;
+  };
   hours: Array<{
     day_of_week: number;
     is_open: boolean;
@@ -141,12 +166,33 @@ export interface PublicBusinessPagePayload {
     category_id: string;
     name: string;
     short_description: string | null;
+    detailed_description?: string | null;
     image_url: string | null;
     base_price: number;
     discounted_price: number | null;
+    preparation_time_mins?: number | null;
     is_available: boolean;
     availability_status: string;
     tags: string[];
     is_featured: boolean;
+    variants?: Array<{
+      id: string;
+      name: string;
+      price: number;
+      is_available: boolean;
+    }>;
+    modifier_groups?: Array<{
+      id: string;
+      name: string;
+      is_required: boolean;
+      min_selections: number;
+      max_selections: number;
+      options: Array<{
+        id: string;
+        name: string;
+        price: number;
+        is_available: boolean;
+      }>;
+    }>;
   }>;
 }

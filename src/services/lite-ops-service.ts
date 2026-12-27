@@ -3,7 +3,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 export async function getLiteDashboardOpsData(
   organisationId: string,
   userId: string,
-  outletId?: string | null
+  outletId?: string | null,
+  includeBookings = false
 ) {
   const supabase = await createSupabaseServerClient();
   const todayIso = new Date().toISOString().slice(0, 10);
@@ -47,14 +48,16 @@ export async function getLiteDashboardOpsData(
         )
         .eq("organisation_id", organisationId)
         .order("created_at", { ascending: false })
-        .limit(50),
-      supabase
-        .from("lite_bookings")
-        .select("*")
-        .eq("organisation_id", organisationId)
-        .order("booking_date", { ascending: true })
-        .order("slot_start_time", { ascending: true })
-        .limit(60),
+        .limit(30),
+      includeBookings
+        ? supabase
+            .from("lite_bookings")
+            .select("*")
+            .eq("organisation_id", organisationId)
+            .order("booking_date", { ascending: true })
+            .order("slot_start_time", { ascending: true })
+            .limit(40)
+        : Promise.resolve({ data: [] }),
       supabase
         .from("notifications")
         .select("id", { count: "exact", head: true })

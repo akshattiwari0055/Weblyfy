@@ -76,3 +76,16 @@ export async function getOwnerBusinessPageData(organisationId: string) {
     items: itemRes.data ?? [],
   };
 }
+
+export const getBusinessPageSettingsOnly = cache(async function getBusinessPageSettingsOnly(
+  organisationId: string
+) {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+  const { data } = await supabase
+    .from("business_page_settings")
+    .select("*")
+    .eq("organisation_id", organisationId)
+    .maybeSingle();
+  return data ?? null;
+});

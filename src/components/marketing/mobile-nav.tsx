@@ -72,8 +72,8 @@ export function MobileNav() {
             Navigate sections or sign in to your workspace.
           </SheetDescription>
           <WeblyfyMark className="h-7 w-7 rounded-[8px]" />
-          <span className="truncate text-sm font-bold tracking-[-0.02em] text-white">
-            Malabar Hospitality Group
+          <span className="truncate text-base font-extrabold tracking-[-0.03em] text-white">
+            Weblyfy
           </span>
         </div>
 

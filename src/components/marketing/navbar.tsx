@@ -98,14 +98,14 @@ export function MarketingNavbar() {
             : "border-white/[0.06] bg-[#0B0B10]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-lg"
         )}
       >
-        {/* Brand: Malabar Hospitality Group */}
+        {/* Brand: Weblyfy */}
         <Link
           href="/"
           className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60"
         >
           <WeblyfyMark className="h-8 w-8 rounded-[9px]" />
-          <span className="text-[15px] font-bold tracking-[-0.025em] text-[#F4F4F6] whitespace-nowrap">
-            Malabar Hospitality Group
+          <span className="text-[17px] font-extrabold tracking-[-0.035em] text-[#F4F4F6] whitespace-nowrap">
+            Weblyfy
           </span>
         </Link>
 

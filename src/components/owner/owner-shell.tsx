@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Award,
   Bell,
   Building2,
   Check,
@@ -12,7 +13,9 @@ import {
   LayoutDashboard,
   LayoutGrid,
   LogOut,
+  Megaphone,
   Menu,
+  MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
   Receipt,
@@ -54,6 +57,10 @@ const OWNER_NAV = [
   { label: "Kitchen Display", href: "/kitchen", icon: ChefHat },
   { label: "POS Terminal", href: "/pos", icon: Store },
   { label: "Billing & GST", href: "/dashboard/billing", icon: Receipt },
+  { label: "Customers", href: "/dashboard/customers", icon: Users },
+  { label: "Loyalty", href: "/dashboard/loyalty", icon: Award },
+  { label: "Feedback", href: "/dashboard/feedback", icon: MessageSquare },
+  { label: "Marketing", href: "/dashboard/marketing", icon: Megaphone },
   { label: "Staff & Shifts", href: "/dashboard/staff", icon: Users },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];

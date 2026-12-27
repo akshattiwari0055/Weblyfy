@@ -72,9 +72,46 @@ export async function generateOrganisationInsights(
     anomalies.push("Refund ratio exceeds 10% of gross sales in the last 30 days.");
   }
 
+  let aiSummary: string | null = null;
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  if (geminiKey && hasSufficientData) {
+    try {
+      const prompt = [
+        "You are a senior restaurant operations analyst for Weblyfy Restaurant OS.",
+        "Provide 3 concise, actionable bullet points (no markdown headers, under 90 words total) based ONLY on these aggregated 30-day metrics:",
+        `- Gross Sales: INR ${analytics.summary.grossSales.toFixed(2)}`,
+        `- Total Orders: ${analytics.summary.totalOrders}, AOV: INR ${analytics.summary.averageOrderValue.toFixed(2)}`,
+        `- Repeat Rate: ${analytics.summary.repeatRate.toFixed(1)}%`,
+        `- Low Stock Items: ${lowStockRecommendations.length}`,
+        `- Top Dish: ${sortedMenu[0]?.name ?? "N/A"} (${sortedMenu[0]?.qty ?? 0} sold)`,
+        `- Wastage Loss: INR ${highWastage.toFixed(2)}`,
+      ].join("\n");
+
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+          }),
+        }
+      );
+      if (res.ok) {
+        const json = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        aiSummary = json.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? null;
+      }
+    } catch {
+      aiSummary = null;
+    }
+  }
+
   return {
     aiConfigured,
-    providerLabel: aiConfigured ? "LLM + Statistical Hybrid" : "Rules-Based Statistical Engine (AI API Key Not Configured)",
+    providerLabel: aiConfigured ? "Gemini 2.5 Flash + Statistical Engine" : "Rules-Based Statistical Engine (AI API Key Not Configured)",
+    aiSummary,
     sourcePeriod: "Last 30 days",
     hasSufficientData,
     confidence: hasSufficientData ? (analytics.summary.totalOrders >= 30 ? "High" : "Medium") : "Insufficient Data",

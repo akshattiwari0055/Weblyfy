@@ -61,8 +61,13 @@ export default async function AiInsightsPage() {
       <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 space-y-3">
         <div className="flex items-center gap-2 text-sm font-semibold text-[#111827]">
           <Sparkles className="h-4 w-4 text-[#E62E4D]" />
-          Anomaly Detection
+          {insights.aiSummary ? "Gemini Executive Summary & Anomaly Detection" : "Anomaly Detection"}
         </div>
+        {insights.aiSummary && (
+          <div className="rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 text-xs leading-relaxed text-[#111827] whitespace-pre-line">
+            {insights.aiSummary}
+          </div>
+        )}
         {insights.anomalies.length === 0 ? (
           <p className="text-xs text-[#64748B]">No abnormal wastage or refund anomalies detected in the last 30 days.</p>
         ) : (

@@ -3,6 +3,10 @@ import { QrInvalidView } from "@/components/ordering/qr-invalid-view";
 import { Badge } from "@/components/ui/badge";
 import { formatMoney } from "@/constants/ordering";
 import { getPublicBillByToken } from "@/services/billing-service";
+import { isRazorpayConfigured } from "@/services/razorpay-service";
+import { PublicBillActions } from "@/components/billing/public-bill-actions";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Customer Bill",
@@ -128,6 +132,13 @@ export default async function PublicCustomerBillPage({
             <span>{formatMoney(Number(bill.amount_due), bill.currency)}</span>
           </div>
         </div>
+
+        <PublicBillActions
+          secureToken={secureToken}
+          amountDue={Number(bill.amount_due)}
+          currency={bill.currency}
+          razorpayConfigured={isRazorpayConfigured()}
+        />
       </div>
     </div>
   );

@@ -730,3 +730,53 @@ export async function sendInvoiceBillEmailAction(input: {
     gmailComposeUrl,
   };
 }
+
+export async function initiatePublicBillRazorpayAction(secureToken: string): Promise<{
+  configured: boolean;
+  razorpayOrderId?: string;
+  razorpayKeyId?: string;
+  amount?: number;
+  error?: string;
+}> {
+  if (!isRazorpayConfigured()) {
+    return {
+      configured: false,
+      error: "Razorpay gateway is not configured for online payments yet.",
+    };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { configured: true, error: "Database not configured." };
+
+  const { data } = await supabase.rpc("get_public_bill_by_token", {
+    p_public_token: secureToken.trim(),
+  });
+  if (!data) {
+    return { configured: true, error: "Bill not found." };
+  }
+
+  const bill = data as { invoice_number: string; amount_due: number; currency: string };
+  const amountDue = Number(bill.amount_due || 0);
+  if (amountDue <= 0) {
+    return { configured: true, error: "This bill is already paid in full." };
+  }
+
+  try {
+    const rzpOrder = await createRazorpayOrder({
+      amountPaise: Math.round(amountDue * 100),
+      currency: bill.currency || "INR",
+      receipt: bill.invoice_number,
+    });
+    return {
+      configured: true,
+      razorpayOrderId: rzpOrder.id,
+      razorpayKeyId: getRazorpayPublicKeyId() ?? undefined,
+      amount: amountDue,
+    };
+  } catch (e) {
+    return {
+      configured: true,
+      error: e instanceof Error ? e.message : "Failed to initiate payment.",
+    };
+  }
+}

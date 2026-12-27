@@ -16,6 +16,7 @@ const PROTECTED_PREFIXES = [
   "/dashboard",
   "/admin",
   "/kitchen",
+  "/staff",
 ];
 
 export async function updateSessionAndGuard(request: NextRequest) {

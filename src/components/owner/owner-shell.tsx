@@ -47,6 +47,7 @@ const OWNER_NAV = [
   { label: "My Business", href: "/dashboard/business", icon: Building2 },
   { label: "Outlets", href: "/dashboard/outlets", icon: Store },
   { label: "Tables & Floor", href: "/dashboard/tables", icon: LayoutGrid },
+  { label: "Live Floor", href: "/dashboard/floor", icon: LayoutGrid },
   { label: "Menus", href: "/dashboard/menu", icon: UtensilsCrossed },
   { label: "Kitchen Display", href: "/kitchen", icon: ChefHat },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },

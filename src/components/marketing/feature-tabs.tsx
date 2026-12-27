@@ -128,9 +128,30 @@ const FEATURE_TABS: FeatureTab[] = [
 
 export function FeatureTabs() {
   const [activeId, setActiveId] = React.useState<string>(FEATURE_TABS[0].id);
+  const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const activeTab =
     FEATURE_TABS.find((t) => t.id === activeId) ?? FEATURE_TABS[0];
   const Icon = activeTab.icon;
+
+  function handleKeyDown(e: React.KeyboardEvent, idx: number) {
+    let nextIdx = idx;
+    if (e.key === "ArrowRight") {
+      nextIdx = (idx + 1) % FEATURE_TABS.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIdx = (idx - 1 + FEATURE_TABS.length) % FEATURE_TABS.length;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = FEATURE_TABS.length - 1;
+    } else {
+      return;
+    }
+
+    e.preventDefault();
+    const nextTab = FEATURE_TABS[nextIdx];
+    setActiveId(nextTab.id);
+    tabRefs.current[nextIdx]?.focus();
+  }
 
   return (
     <div className="space-y-10">
@@ -140,17 +161,24 @@ export function FeatureTabs() {
         aria-label="Weblyfy OS Key Features"
         className="flex flex-wrap items-center justify-center gap-2.5"
       >
-        {FEATURE_TABS.map((tab) => {
+        {FEATURE_TABS.map((tab, idx) => {
           const isSelected = tab.id === activeId;
           return (
             <button
               key={tab.id}
+              id={`feature-tab-${tab.id}`}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
               type="button"
               role="tab"
               aria-selected={isSelected}
+              aria-controls={`feature-panel-${tab.id}`}
+              tabIndex={isSelected ? 0 : -1}
               onClick={() => setActiveId(tab.id)}
+              onKeyDown={(e) => handleKeyDown(e, idx)}
               className={cn(
-                "rounded-full border px-5 py-2 text-sm font-medium transition-all cursor-pointer",
+                "rounded-full border px-5 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer",
                 isSelected
                   ? "border-accent bg-accent text-accent-foreground shadow-xs"
                   : "border-border bg-surface text-foreground hover:border-accent/40 hover:bg-accent-subtle/50"
@@ -163,7 +191,13 @@ export function FeatureTabs() {
       </div>
 
       {/* Tab Content Panel */}
-      <div className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-10 lg:grid-cols-12">
+      <div
+        id={`feature-panel-${activeTab.id}`}
+        role="tabpanel"
+        aria-labelledby={`feature-tab-${activeTab.id}`}
+        tabIndex={0}
+        className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-border bg-surface p-6 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-10 lg:grid-cols-12"
+      >
         {/* Left Clean Preview Card */}
         <div className="rounded-xl bg-surface-tint p-5 border border-border/80 lg:col-span-6">
           <div className="rounded-xl border border-border bg-surface p-5 shadow-xs">

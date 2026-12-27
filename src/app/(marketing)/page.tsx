@@ -19,8 +19,8 @@ import {
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
 import { FaqAccordion, type FaqItem } from "@/components/marketing/faq-accordion";
 import { FeatureTabs } from "@/components/marketing/feature-tabs";
+import { MarketingNavbar } from "@/components/marketing/navbar";
 import { Reveal } from "@/components/marketing/reveal";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { SITE_CONFIG } from "@/config/site";
 
@@ -198,7 +198,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Is the interface responsive on tablets and phones?",
     answer:
-      "Yes. The entire workspace—including authentication, onboarding, and the collapsible dashboard shell—is engineered for desktop monitors, tablets, and mobile screens in both Light and Dark modes.",
+      "Yes. The entire workspace—including authentication, onboarding, and the collapsible dashboard shell—is engineered for desktop monitors, tablets, and mobile screens.",
   },
 ];
 
@@ -206,59 +206,7 @@ export default function MarketingPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-xs">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link
-            href="/"
-            className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <WeblyfyLogo size="md" />
-          </Link>
-
-          <nav
-            aria-label="Primary"
-            className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex"
-          >
-            <a
-              href="#architecture"
-              className="transition-colors hover:text-foreground"
-            >
-              Architecture
-            </a>
-            <a
-              href="#modules"
-              className="transition-colors hover:text-foreground"
-            >
-              Modules
-            </a>
-            <a
-              href="#workflow"
-              className="transition-colors hover:text-foreground"
-            >
-              Workflow
-            </a>
-            <a
-              href="#venues"
-              className="transition-colors hover:text-foreground"
-            >
-              Venues
-            </a>
-            <a href="#faq" className="transition-colors hover:text-foreground">
-              FAQ
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <ThemeToggle />
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/login">Sign in</Link>
-            </Button>
-            <Button asChild size="sm" className="rounded-full px-4">
-              <Link href="/register">Create workspace</Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+      <MarketingNavbar />
 
       <main className="flex-1 overflow-x-hidden">
         {/* Hero */}
@@ -270,7 +218,7 @@ export default function MarketingPage() {
                 <span>{SITE_CONFIG.productName}</span>
               </div>
 
-              <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:leading-[1.1]">
+              <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:leading-[1.08]">
                 Hospitality software built for{" "}
                 <span className="text-accent">multi-outlet scale.</span>
               </h1>
@@ -334,7 +282,7 @@ export default function MarketingPage() {
                     </span>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-3 gap-3">
+                  <div className="mt-4 grid grid-cols-3 gap-3 tabular-nums">
                     <div className="rounded-lg border border-border bg-muted/40 p-3">
                       <p className="text-[11px] text-muted-foreground">Outlets</p>
                       <p className="mt-1 font-mono text-lg font-semibold text-foreground">
@@ -755,7 +703,7 @@ export default function MarketingPage() {
               <li>PostgreSQL Row Level Security</li>
               <li>8 Hospitality &amp; Admin Roles</li>
               <li>Server-Verified Sessions</li>
-              <li>Light &amp; Dark Modes</li>
+              <li>Desktop, Tablet &amp; Mobile</li>
             </ul>
           </div>
         </div>

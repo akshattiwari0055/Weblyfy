@@ -69,19 +69,25 @@ export function OnboardingForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <div className="space-y-2">
-        <Label>Organisation type</Label>
+        <Label id="org-type-label">Organisation type</Label>
         <Controller
           control={control}
           name="organisationType"
           render={({ field }) => (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div
+              role="radiogroup"
+              aria-labelledby="org-type-label"
+              className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            >
               <button
                 type="button"
+                role="radio"
+                aria-checked={field.value === "independent_restaurant"}
                 onClick={() => field.onChange("independent_restaurant")}
                 className={cn(
-                  "flex items-start gap-3 rounded-xl border p-4 text-left transition-colors cursor-pointer",
+                  "flex items-start gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
                   field.value === "independent_restaurant"
-                    ? "border-accent bg-accent/5"
+                    ? "border-accent bg-accent/5 ring-1 ring-accent/20"
                     : "border-border bg-surface hover:bg-muted/50"
                 )}
               >
@@ -100,11 +106,13 @@ export function OnboardingForm() {
 
               <button
                 type="button"
+                role="radio"
+                aria-checked={field.value === "hotel"}
                 onClick={() => field.onChange("hotel")}
                 className={cn(
-                  "flex items-start gap-3 rounded-xl border p-4 text-left transition-colors cursor-pointer",
+                  "flex items-start gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
                   field.value === "hotel"
-                    ? "border-accent bg-accent/5"
+                    ? "border-accent bg-accent/5 ring-1 ring-accent/20"
                     : "border-border bg-surface hover:bg-muted/50"
                 )}
               >
@@ -154,6 +162,10 @@ export function OnboardingForm() {
             })}
           />
         </div>
+        <p className="text-[11px] text-muted-foreground">
+          Lowercase letters, numbers, and hyphens only. Auto-generated from your
+          organisation name.
+        </p>
         <FormError message={errors.slug?.message} />
       </div>
 

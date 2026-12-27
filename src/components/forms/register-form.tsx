@@ -235,6 +235,17 @@ export function RegisterForm({
                   />
                   Number
                 </span>
+                <span className="col-span-2 flex items-center gap-1">
+                  <CheckCircle2
+                    className={cn(
+                      "h-3 w-3",
+                      strength.checks.special
+                        ? "text-emerald-500"
+                        : "text-muted-foreground/40"
+                    )}
+                  />
+                  Special character (recommended)
+                </span>
               </div>
             </div>
           )}

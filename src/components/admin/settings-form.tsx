@@ -6,17 +6,19 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle, Save } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormError } from "@/components/ui/form-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import {
   platformSettingsSchema,
   type PlatformSettingsInput,
 } from "@/lib/validations/admin";
-import type { PlatformSettings } from "@/types/database";
 import { updatePlatformSettingsAction } from "@/services/admin-actions";
+import type { PlatformSettings } from "@/types/database";
 
 interface SettingsFormProps {
   initialSettings: PlatformSettings | null;
@@ -28,8 +30,9 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
   const {
     register,
     control,
+    reset,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<PlatformSettingsInput>({
     resolver: zodResolver(platformSettingsSchema),
     defaultValues: {
@@ -56,6 +59,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       return;
     }
 
+    reset(values);
     toast.success("Platform settings saved.");
     router.refresh();
   }
@@ -63,13 +67,16 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
       {!initialSettings && (
-        <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+        <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-800 dark:text-amber-200">
+          <AlertTriangle
+            className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400"
+            aria-hidden="true"
+          />
           <div>
             <p className="font-semibold">
               Platform Settings Table Not Seeded Yet
             </p>
-            <p className="mt-0.5 text-amber-200/80">
+            <p className="mt-0.5 opacity-90">
               Run migration{" "}
               <code className="font-mono">
                 20261227000003_admin_foundation.sql
@@ -81,39 +88,33 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       )}
 
       {/* Platform Information & Branding */}
-      <section className="rounded-xl border border-[#263244] bg-[#111827] p-6 space-y-4">
+      <section className="space-y-4 rounded-xl border border-border bg-surface p-6 shadow-2xs">
         <div>
-          <h2 className="text-base font-semibold text-[#F8FAFC]">
+          <h2 className="text-base font-semibold text-foreground">
             Platform Information &amp; Branding
           </h2>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-muted-foreground">
             Core identity and support metadata displayed across Weblyfy.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="platform_name" className="text-[#F8FAFC]">
-              Platform name
-            </Label>
+            <Label htmlFor="platform_name">Platform name</Label>
             <Input
               id="platform_name"
               hasError={Boolean(errors.platform_name)}
-              className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
               {...register("platform_name")}
             />
             <FormError message={errors.platform_name?.message} />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="support_email" className="text-[#F8FAFC]">
-              Support email
-            </Label>
+            <Label htmlFor="support_email">Support email</Label>
             <Input
               id="support_email"
               type="email"
               hasError={Boolean(errors.support_email)}
-              className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
               {...register("support_email")}
             />
             <FormError message={errors.support_email?.message} />
@@ -121,13 +122,10 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="tagline" className="text-[#F8FAFC]">
-            Platform tagline
-          </Label>
+          <Label htmlFor="tagline">Platform tagline</Label>
           <Input
             id="tagline"
             hasError={Boolean(errors.tagline)}
-            className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
             {...register("tagline")}
           />
           <FormError message={errors.tagline?.message} />
@@ -135,42 +133,33 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       </section>
 
       {/* Regional Defaults */}
-      <section className="rounded-xl border border-[#263244] bg-[#111827] p-6 space-y-4">
+      <section className="space-y-4 rounded-xl border border-border bg-surface p-6 shadow-2xs">
         <div>
-          <h2 className="text-base font-semibold text-[#F8FAFC]">
+          <h2 className="text-base font-semibold text-foreground">
             Regional Defaults
           </h2>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-muted-foreground">
             Default currency and timezone applied to newly provisioned outlets.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="default_currency" className="text-[#F8FAFC]">
-              Default currency
-            </Label>
-            <select
-              id="default_currency"
-              className="flex h-10 w-full rounded-lg border border-[#263244] bg-[#0B0F19] px-3 text-sm text-[#F8FAFC] focus:border-[#60A5FA] focus:outline-none"
-              {...register("default_currency")}
-            >
+            <Label htmlFor="default_currency">Default currency</Label>
+            <Select id="default_currency" {...register("default_currency")}>
               <option value="INR">INR (₹) — Indian Rupee</option>
               <option value="USD">USD ($) — US Dollar</option>
               <option value="EUR">EUR (€) — Euro</option>
               <option value="GBP">GBP (£) — British Pound</option>
               <option value="AED">AED — UAE Dirham</option>
-            </select>
+            </Select>
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="default_timezone" className="text-[#F8FAFC]">
-              Default timezone
-            </Label>
+            <Label htmlFor="default_timezone">Default timezone</Label>
             <Input
               id="default_timezone"
               hasError={Boolean(errors.default_timezone)}
-              className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
               {...register("default_timezone")}
             />
             <FormError message={errors.default_timezone?.message} />
@@ -179,18 +168,18 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       </section>
 
       {/* Registration & Maintenance Controls */}
-      <section className="rounded-xl border border-[#263244] bg-[#111827] p-6 space-y-4">
+      <section className="space-y-4 rounded-xl border border-border bg-surface p-6 shadow-2xs">
         <div>
-          <h2 className="text-base font-semibold text-[#F8FAFC]">
+          <h2 className="text-base font-semibold text-foreground">
             Onboarding &amp; Maintenance Controls
           </h2>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-muted-foreground">
             Control public signups, approval requirements, and maintenance mode.
           </p>
         </div>
 
         <div className="space-y-3">
-          <div className="flex items-start gap-3 rounded-lg border border-[#263244] bg-[#0B0F19] p-3.5">
+          <div className="flex items-start gap-3 rounded-lg border border-border bg-background/60 p-3.5">
             <Controller
               control={control}
               name="allow_public_registration"
@@ -206,18 +195,18 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             <div>
               <Label
                 htmlFor="allow_public_registration"
-                className="text-sm font-medium text-[#F8FAFC] cursor-pointer"
+                className="text-sm font-medium text-foreground cursor-pointer"
               >
                 Allow public restaurant registrations
               </Label>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-muted-foreground">
                 Enable hospitality owners to register new organisations from
                 /register.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3 rounded-lg border border-[#263244] bg-[#0B0F19] p-3.5">
+          <div className="flex items-start gap-3 rounded-lg border border-border bg-background/60 p-3.5">
             <Controller
               control={control}
               name="require_application_approval"
@@ -233,18 +222,18 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             <div>
               <Label
                 htmlFor="require_application_approval"
-                className="text-sm font-medium text-[#F8FAFC] cursor-pointer"
+                className="text-sm font-medium text-foreground cursor-pointer"
               >
                 Require Super Admin approval before onboarding
               </Label>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-muted-foreground">
                 New organisations start in pending state until approved in
                 /admin/applications.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3 rounded-lg border border-red-500/30 bg-red-500/5 p-3.5">
+          <div className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-3.5">
             <Controller
               control={control}
               name="maintenance_mode"
@@ -260,11 +249,11 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             <div>
               <Label
                 htmlFor="maintenance_mode"
-                className="text-sm font-medium text-red-300 cursor-pointer"
+                className="text-sm font-medium text-destructive cursor-pointer"
               >
                 Enable platform maintenance mode
               </Label>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-muted-foreground">
                 Flags maintenance mode across platform configuration for planned
                 upgrades.
               </p>
@@ -273,16 +262,33 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
         </div>
       </section>
 
-      <div className="flex justify-end">
-        <Button
-          type="submit"
-          loading={isSubmitting}
-          loadingText="Saving settings..."
-          className="bg-[#60A5FA] text-[#0B0F19] hover:bg-[#60A5FA]/90"
-        >
-          <Save className="h-4 w-4" />
-          Save Platform Settings
-        </Button>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          {isDirty && (
+            <Badge variant="warning">You have unsaved changes</Badge>
+          )}
+        </div>
+        <div className="flex items-center gap-2.5">
+          {isDirty && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isSubmitting}
+              onClick={() => reset()}
+            >
+              Discard changes
+            </Button>
+          )}
+          <Button
+            type="submit"
+            disabled={!isDirty}
+            loading={isSubmitting}
+            loadingText="Saving settings..."
+          >
+            <Save className="h-4 w-4" aria-hidden="true" />
+            Save Platform Settings
+          </Button>
+        </div>
       </div>
     </form>
   );

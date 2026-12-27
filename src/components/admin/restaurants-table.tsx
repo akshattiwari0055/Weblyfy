@@ -8,23 +8,35 @@ import {
   ChevronRight,
   Eye,
   Power,
+  RotateCcw,
   Search,
   Store,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
-import type { AdminOrganisationRow } from "@/services/admin-service";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { updateOrganisationStatusAction } from "@/services/admin-actions";
+import type { AdminOrganisationRow } from "@/services/admin-service";
 
 interface RestaurantsTableProps {
   organisations: AdminOrganisationRow[];
@@ -38,7 +50,14 @@ export function RestaurantsTable({
   initialQuery = "",
 }: RestaurantsTableProps) {
   const router = useRouter();
-  const [search, setSearch] = React.useState(initialQuery);
+  const [searchDraft, setSearchDraft] = React.useState<{
+    source: string;
+    value: string;
+  } | null>(null);
+  const search =
+    searchDraft && searchDraft.source === initialQuery
+      ? searchDraft.value
+      : initialQuery;
   const [statusFilter, setStatusFilter] = React.useState<string>("all");
   const [subFilter, setSubFilter] = React.useState<string>("all");
   const [page, setPage] = React.useState(1);
@@ -50,6 +69,9 @@ export function RestaurantsTable({
     nextStatus: "approved" | "suspended";
   } | null>(null);
   const [isUpdating, setIsUpdating] = React.useState(false);
+
+  const hasActiveFilters =
+    Boolean(search.trim()) || statusFilter !== "all" || subFilter !== "all";
 
   const filtered = React.useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -73,6 +95,16 @@ export function RestaurantsTable({
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE
   );
+
+  function resetFilters() {
+    setSearchDraft({ source: initialQuery, value: "" });
+    setStatusFilter("all");
+    setSubFilter("all");
+    setPage(1);
+    if (initialQuery) {
+      router.push("/admin/restaurants");
+    }
+  }
 
   async function handleConfirmStatus() {
     if (!confirmTarget) return;
@@ -100,54 +132,67 @@ export function RestaurantsTable({
   return (
     <div className="space-y-4">
       {/* Filters */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#263244] bg-[#111827] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-sm">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
-          <input
+          <Input
             type="search"
             value={search}
             onChange={(e) => {
-              setSearch(e.target.value);
+              setSearchDraft({ source: initialQuery, value: e.target.value });
               setPage(1);
             }}
             placeholder="Search by restaurant or owner..."
-            className="h-9 w-full rounded-lg border border-[#263244] bg-[#0B0F19] pl-9 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#60A5FA] focus:outline-none"
+            className="h-9 pl-9 text-xs"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <select
+          <Select
             aria-label="Filter by approval status"
             value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-[#263244] bg-[#0B0F19] px-3 text-xs text-[#F8FAFC] focus:border-[#60A5FA] focus:outline-none"
+            className="h-9 text-xs"
           >
             <option value="all">All Approval Statuses</option>
             <option value="approved">Approved</option>
             <option value="pending">Pending</option>
             <option value="rejected">Rejected</option>
             <option value="suspended">Suspended</option>
-          </select>
+          </Select>
 
-          <select
+          <Select
             aria-label="Filter by subscription status"
             value={subFilter}
             onChange={(e) => {
               setSubFilter(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-[#263244] bg-[#0B0F19] px-3 text-xs text-[#F8FAFC] focus:border-[#60A5FA] focus:outline-none"
+            className="h-9 text-xs"
           >
             <option value="all">All Subscriptions</option>
             <option value="Active">Active</option>
             <option value="Pending Setup">Pending Setup</option>
-          </select>
+          </Select>
+
+          {hasActiveFilters && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={resetFilters}
+              className="h-9 px-2.5 text-xs"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Reset
+            </Button>
+          )}
         </div>
       </div>
 
@@ -157,118 +202,119 @@ export function RestaurantsTable({
           icon={Building2}
           title="No matching restaurants found"
           description="Try clearing your search or status filters."
-          className="border-[#263244] bg-[#111827] text-[#F8FAFC]"
+          action={
+            hasActiveFilters ? (
+              <Button type="button" variant="outline" size="sm" onClick={resetFilters}>
+                Reset filters
+              </Button>
+            ) : undefined
+          }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#263244] bg-[#111827]">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#263244] bg-[#182131] text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
-                <tr>
-                  <th className="px-4 py-3">Restaurant</th>
-                  <th className="px-4 py-3">Type</th>
-                  <th className="px-4 py-3">Owner</th>
-                  <th className="px-4 py-3">Outlets</th>
-                  <th className="px-4 py-3">Registered</th>
-                  <th className="px-4 py-3">Subscription</th>
-                  <th className="px-4 py-3">Approval</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#263244]">
-                {paginated.map((org) => (
-                  <tr
-                    key={org.id}
-                    className="transition-colors hover:bg-[#182131]/50"
-                  >
-                    <td className="px-4 py-3.5 font-medium text-[#F8FAFC]">
-                      <div>{org.name}</div>
-                      <div className="font-mono text-[11px] text-[#94A3B8]">
-                        /{org.slug}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3.5 text-[#94A3B8]">
-                      {org.organisation_type === "hotel"
-                        ? "Hotel Group"
-                        : "Restaurant"}
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <div className="text-[#F8FAFC]">{org.ownerName}</div>
-                      <div className="text-[11px] text-[#94A3B8]">
-                        {org.ownerEmail}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3.5 font-mono text-[#F8FAFC]">
-                      {org.outletCount}
-                    </td>
-                    <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
-                      {new Date(org.created_at).toLocaleDateString("en-IN")}
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <Badge
-                        variant={
-                          org.subscriptionStatus === "Active"
-                            ? "success"
-                            : "secondary"
-                        }
+        <TableContainer>
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead>Restaurant</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Owner</TableHead>
+                <TableHead>Outlets</TableHead>
+                <TableHead>Registered</TableHead>
+                <TableHead>Subscription</TableHead>
+                <TableHead>Approval</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {paginated.map((org) => (
+                <TableRow key={org.id}>
+                  <TableCell className="font-medium">
+                    <div>{org.name}</div>
+                    <div className="font-mono text-[11px] font-normal text-muted-foreground">
+                      /{org.slug}
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
+                    {org.organisation_type === "hotel"
+                      ? "Hotel Group"
+                      : "Restaurant"}
+                  </TableCell>
+                  <TableCell>
+                    <div>{org.ownerName}</div>
+                    <div className="text-[11px] text-muted-foreground">
+                      {org.ownerEmail}
+                    </div>
+                  </TableCell>
+                  <TableCell className="font-mono tabular-nums">
+                    {org.outletCount}
+                  </TableCell>
+                  <TableCell className="font-mono text-muted-foreground tabular-nums">
+                    {new Date(org.created_at).toLocaleDateString("en-IN")}
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={
+                        org.subscriptionStatus === "Active"
+                          ? "success"
+                          : "secondary"
+                      }
+                    >
+                      {org.subscriptionStatus}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={
+                        org.status === "approved"
+                          ? "success"
+                          : org.status === "pending"
+                          ? "warning"
+                          : "destructive"
+                      }
+                    >
+                      {org.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <div className="inline-flex items-center gap-1">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setSelectedOrg(org)}
+                        className="h-8 px-2.5 text-xs"
                       >
-                        {org.subscriptionStatus}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <Badge
-                        variant={
-                          org.status === "approved"
-                            ? "success"
-                            : org.status === "pending"
-                            ? "warning"
-                            : "destructive"
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        Details
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() =>
+                          setConfirmTarget({
+                            org,
+                            nextStatus:
+                              org.status === "approved"
+                                ? "suspended"
+                                : "approved",
+                          })
                         }
+                        className="h-8 px-2.5 text-xs"
                       >
-                        {org.status}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-3.5 text-right">
-                      <div className="inline-flex items-center gap-1.5">
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setSelectedOrg(org)}
-                          className="h-8 px-2.5 text-xs text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          Details
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() =>
-                            setConfirmTarget({
-                              org,
-                              nextStatus:
-                                org.status === "approved"
-                                  ? "suspended"
-                                  : "approved",
-                            })
-                          }
-                          className="h-8 px-2.5 text-xs text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]"
-                        >
-                          <Power className="h-3.5 w-3.5" />
-                          {org.status === "approved" ? "Suspend" : "Activate"}
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                        <Power className="h-3.5 w-3.5" aria-hidden="true" />
+                        {org.status === "approved" ? "Suspend" : "Activate"}
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
 
           {/* Pagination */}
-          <div className="flex items-center justify-between border-t border-[#263244] px-4 py-3 text-xs text-[#94A3B8]">
-            <span>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground">
+            <span className="tabular-nums">
               Showing {(currentPage - 1) * PAGE_SIZE + 1}–
               {Math.min(currentPage * PAGE_SIZE, filtered.length)} of{" "}
               {filtered.length}
@@ -280,25 +326,28 @@ export function RestaurantsTable({
                 size="sm"
                 disabled={currentPage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="h-8 border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
+                className="h-8"
               >
-                <ChevronLeft className="h-3.5 w-3.5" />
+                <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Prev
               </Button>
+              <span className="px-2 font-mono text-[11px] tabular-nums">
+                {currentPage} / {totalPages}
+              </span>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 disabled={currentPage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="h-8 border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
+                className="h-8"
               >
                 Next
-                <ChevronRight className="h-3.5 w-3.5" />
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Button>
             </div>
           </div>
-        </div>
+        </TableContainer>
       )}
 
       {/* Details & Outlets Dialog */}
@@ -306,27 +355,29 @@ export function RestaurantsTable({
         open={Boolean(selectedOrg)}
         onOpenChange={(open) => !open && setSelectedOrg(null)}
       >
-        <DialogContent className="border-[#263244] bg-[#111827] text-[#F8FAFC] max-w-xl">
+        <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>{selectedOrg?.name}</DialogTitle>
-            <DialogDescription className="text-[#94A3B8]">
+            <DialogDescription>
               Organisation details and associated restaurant outlets.
             </DialogDescription>
           </DialogHeader>
 
           {selectedOrg && (
             <div className="space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#263244] bg-[#182131] p-4">
+              <div className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-muted/40 p-4 sm:grid-cols-2">
                 <div>
-                  <p className="text-[#94A3B8]">Owner</p>
-                  <p className="mt-1 font-medium text-[#F8FAFC]">
+                  <p className="text-muted-foreground">Owner</p>
+                  <p className="mt-1 font-medium text-foreground">
                     {selectedOrg.ownerName}
                   </p>
-                  <p className="text-[#94A3B8]">{selectedOrg.ownerEmail}</p>
+                  <p className="text-muted-foreground">
+                    {selectedOrg.ownerEmail}
+                  </p>
                 </div>
                 <div>
-                  <p className="text-[#94A3B8]">Status &amp; Type</p>
-                  <p className="mt-1 font-medium text-[#F8FAFC]">
+                  <p className="text-muted-foreground">Status &amp; Type</p>
+                  <p className="mt-1 font-medium text-foreground">
                     {selectedOrg.organisation_type === "hotel"
                       ? "Hotel Group"
                       : "Independent Restaurant"}
@@ -338,12 +389,12 @@ export function RestaurantsTable({
               </div>
 
               <div>
-                <h4 className="mb-2 flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
-                  <Store className="h-3.5 w-3.5 text-[#60A5FA]" />
+                <h4 className="mb-2 flex items-center gap-1.5 font-semibold text-foreground">
+                  <Store className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   Associated Outlets ({selectedOrg.outlets.length})
                 </h4>
                 {selectedOrg.outlets.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-[#263244] p-4 text-center text-[#94A3B8]">
+                  <p className="rounded-lg border border-dashed border-border p-4 text-center text-muted-foreground">
                     No outlets created under this organisation yet.
                   </p>
                 ) : (
@@ -351,13 +402,13 @@ export function RestaurantsTable({
                     {selectedOrg.outlets.map((outlet) => (
                       <div
                         key={outlet.id}
-                        className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#0B0F19] px-3 py-2"
+                        className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2"
                       >
                         <div>
-                          <p className="font-medium text-[#F8FAFC]">
+                          <p className="font-medium text-foreground">
                             {outlet.name}
                           </p>
-                          <p className="text-[11px] text-[#94A3B8]">
+                          <p className="text-[11px] text-muted-foreground">
                             {[outlet.city, outlet.state, outlet.country]
                               .filter(Boolean)
                               .join(", ") || outlet.timezone}
@@ -374,48 +425,29 @@ export function RestaurantsTable({
         </DialogContent>
       </Dialog>
 
-      {/* Confirmation Dialog */}
-      <Dialog
+      {/* Reusable Confirmation Dialog */}
+      <ConfirmDialog
         open={Boolean(confirmTarget)}
         onOpenChange={(open) => !open && setConfirmTarget(null)}
-      >
-        <DialogContent className="border-[#263244] bg-[#111827] text-[#F8FAFC]">
-          <DialogHeader>
-            <DialogTitle>
-              {confirmTarget?.nextStatus === "suspended"
-                ? "Suspend Organisation"
-                : "Activate Organisation"}
-            </DialogTitle>
-            <DialogDescription className="text-[#94A3B8]">
-              {confirmTarget?.nextStatus === "suspended"
-                ? `Suspending ${confirmTarget.org.name} will restrict their operational dashboard access and log this action in the audit trail.`
-                : `Activating ${confirmTarget?.org.name} will restore their approved workspace access.`}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setConfirmTarget(null)}
-              className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
-            >
-              Cancel
-            </Button>
-            <Button
-              type="button"
-              variant={
-                confirmTarget?.nextStatus === "suspended"
-                  ? "destructive"
-                  : "default"
-              }
-              loading={isUpdating}
-              onClick={handleConfirmStatus}
-            >
-              Confirm
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        title={
+          confirmTarget?.nextStatus === "suspended"
+            ? "Suspend Organisation"
+            : "Activate Organisation"
+        }
+        description={
+          confirmTarget?.nextStatus === "suspended"
+            ? `Suspending ${confirmTarget.org.name} will restrict their operational dashboard access and log this action in the audit trail.`
+            : `Activating ${confirmTarget?.org.name} will restore their approved workspace access.`
+        }
+        variant={
+          confirmTarget?.nextStatus === "suspended" ? "destructive" : "default"
+        }
+        confirmLabel={
+          confirmTarget?.nextStatus === "suspended" ? "Suspend" : "Activate"
+        }
+        loading={isUpdating}
+        onConfirm={handleConfirmStatus}
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { UsersTable } from "@/components/admin/users-table";
+import { PageHeader } from "@/components/ui/page-header";
 import { getAdminUsers } from "@/services/admin-service";
 
 export const metadata: Metadata = {
@@ -11,15 +12,10 @@ export default async function AdminUsersPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
-          Platform Users
-        </h1>
-        <p className="mt-1 text-sm text-[#94A3B8]">
-          Inspect registered accounts, organisation memberships, and account
-          statuses.
-        </p>
-      </div>
+      <PageHeader
+        title="Platform Users"
+        description="Inspect registered accounts, organisation memberships, and account statuses."
+      />
 
       <UsersTable users={users} />
     </div>

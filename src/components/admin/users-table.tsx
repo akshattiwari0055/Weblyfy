@@ -2,31 +2,54 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Eye, Search, ShieldAlert, UserCheck, Users } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  RotateCcw,
+  Search,
+  ShieldAlert,
+  UserCheck,
+  Users,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { ROLE_LABELS } from "@/constants/roles";
-import type { AdminUserRow } from "@/services/admin-service";
 import { updateUserAccountStatusAction } from "@/services/admin-actions";
+import type { AdminUserRow } from "@/services/admin-service";
 
 interface UsersTableProps {
   users: AdminUserRow[];
 }
 
+const PAGE_SIZE = 10;
+
 export function UsersTable({ users }: UsersTableProps) {
   const router = useRouter();
   const [search, setSearch] = React.useState("");
   const [roleFilter, setRoleFilter] = React.useState("all");
+  const [page, setPage] = React.useState(1);
   const [selectedUser, setSelectedUser] = React.useState<AdminUserRow | null>(
     null
   );
@@ -35,6 +58,8 @@ export function UsersTable({ users }: UsersTableProps) {
     nextStatus: "active" | "suspended";
   } | null>(null);
   const [isUpdating, setIsUpdating] = React.useState(false);
+
+  const hasActiveFilters = Boolean(search.trim()) || roleFilter !== "all";
 
   const filtered = React.useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -50,6 +75,19 @@ export function UsersTable({ users }: UsersTableProps) {
       return matchesSearch && matchesRole;
     });
   }, [users, search, roleFilter]);
+
+  const totalPages = Math.max(Math.ceil(filtered.length / PAGE_SIZE), 1);
+  const currentPage = Math.min(page, totalPages);
+  const paginated = filtered.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  );
+
+  function resetFilters() {
+    setSearch("");
+    setRoleFilter("all");
+    setPage(1);
+  }
 
   async function handleConfirmStatus() {
     if (!confirmTarget) return;
@@ -75,34 +113,55 @@ export function UsersTable({ users }: UsersTableProps) {
   return (
     <div className="space-y-4">
       {/* Filters */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#263244] bg-[#111827] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-sm">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
-          <input
+          <Input
             type="search"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
             placeholder="Search by user name or email..."
-            className="h-9 w-full rounded-lg border border-[#263244] bg-[#0B0F19] pl-9 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#60A5FA] focus:outline-none"
+            className="h-9 pl-9 text-xs"
           />
         </div>
 
-        <select
-          aria-label="Filter by role"
-          value={roleFilter}
-          onChange={(e) => setRoleFilter(e.target.value)}
-          className="h-9 rounded-lg border border-[#263244] bg-[#0B0F19] px-3 text-xs text-[#F8FAFC] focus:border-[#60A5FA] focus:outline-none"
-        >
-          <option value="all">All Roles</option>
-          {Object.entries(ROLE_LABELS).map(([key, label]) => (
-            <option key={key} value={key}>
-              {label}
-            </option>
-          ))}
-        </select>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Select
+            aria-label="Filter by role"
+            value={roleFilter}
+            onChange={(e) => {
+              setRoleFilter(e.target.value);
+              setPage(1);
+            }}
+            className="h-9 text-xs"
+          >
+            <option value="all">All Roles</option>
+            {Object.entries(ROLE_LABELS).map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </Select>
+
+          {hasActiveFilters && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={resetFilters}
+              className="h-9 px-2.5 text-xs"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Reset
+            </Button>
+          )}
+        </div>
       </div>
 
       {/* Table */}
@@ -111,123 +170,157 @@ export function UsersTable({ users }: UsersTableProps) {
           icon={Users}
           title="No matching users found"
           description="Try adjusting your search query or role filter."
-          className="border-[#263244] bg-[#111827] text-[#F8FAFC]"
+          action={
+            hasActiveFilters ? (
+              <Button type="button" variant="outline" size="sm" onClick={resetFilters}>
+                Reset filters
+              </Button>
+            ) : undefined
+          }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#263244] bg-[#111827]">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#263244] bg-[#182131] text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
-                <tr>
-                  <th className="px-4 py-3">User</th>
-                  <th className="px-4 py-3">Primary Role</th>
-                  <th className="px-4 py-3">Organisation(s)</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Registered</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#263244]">
-                {filtered.map((user) => {
-                  const primaryRole = user.isPlatformAdmin
-                    ? "Platform Super Admin"
-                    : user.memberships[0]
-                    ? ROLE_LABELS[user.memberships[0].role]
-                    : "Unaffiliated";
+        <TableContainer>
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead>User</TableHead>
+                <TableHead>Primary Role</TableHead>
+                <TableHead>Organisation(s)</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Registered</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {paginated.map((user) => {
+                const primaryRole = user.isPlatformAdmin
+                  ? "Platform Super Admin"
+                  : user.memberships[0]
+                  ? ROLE_LABELS[user.memberships[0].role]
+                  : "Unaffiliated";
 
-                  return (
-                    <tr
-                      key={user.id}
-                      className="transition-colors hover:bg-[#182131]/50"
-                    >
-                      <td className="px-4 py-3.5">
-                        <div className="font-medium text-[#F8FAFC]">
-                          {user.full_name}
-                        </div>
-                        <div className="text-[11px] text-[#94A3B8]">
-                          {user.email}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5">
-                        <Badge
-                          variant={
-                            user.isPlatformAdmin ? "default" : "secondary"
-                          }
+                return (
+                  <TableRow key={user.id}>
+                    <TableCell>
+                      <div className="font-medium">{user.full_name}</div>
+                      <div className="text-[11px] text-muted-foreground">
+                        {user.email}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={user.isPlatformAdmin ? "default" : "secondary"}
+                      >
+                        {primaryRole}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {user.memberships.length === 0
+                        ? "None"
+                        : user.memberships
+                            .map((m) => m.organisation_name)
+                            .join(", ")}
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={
+                          user.account_status === "active"
+                            ? "success"
+                            : "destructive"
+                        }
+                      >
+                        {user.account_status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="font-mono text-muted-foreground tabular-nums">
+                      {new Date(user.created_at).toLocaleDateString("en-IN")}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="inline-flex items-center gap-1">
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setSelectedUser(user)}
+                          className="h-8 px-2.5 text-xs"
                         >
-                          {primaryRole}
-                        </Badge>
-                      </td>
-                      <td className="px-4 py-3.5 text-[#94A3B8]">
-                        {user.memberships.length === 0
-                          ? "None"
-                          : user.memberships
-                              .map((m) => m.organisation_name)
-                              .join(", ")}
-                      </td>
-                      <td className="px-4 py-3.5">
-                        <Badge
-                          variant={
-                            user.account_status === "active"
-                              ? "success"
-                              : "destructive"
-                          }
-                        >
-                          {user.account_status}
-                        </Badge>
-                      </td>
-                      <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
-                        {new Date(user.created_at).toLocaleDateString("en-IN")}
-                      </td>
-                      <td className="px-4 py-3.5 text-right">
-                        <div className="inline-flex items-center gap-1.5">
+                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                          Profile
+                        </Button>
+                        {!user.isPlatformAdmin && (
                           <Button
                             type="button"
                             variant="ghost"
                             size="sm"
-                            onClick={() => setSelectedUser(user)}
-                            className="h-8 px-2.5 text-xs text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]"
+                            onClick={() =>
+                              setConfirmTarget({
+                                user,
+                                nextStatus:
+                                  user.account_status === "active"
+                                    ? "suspended"
+                                    : "active",
+                              })
+                            }
+                            className="h-8 px-2.5 text-xs"
                           >
-                            <Eye className="h-3.5 w-3.5" />
-                            Profile
+                            {user.account_status === "active" ? (
+                              <>
+                                <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                                Suspend
+                              </>
+                            ) : (
+                              <>
+                                <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                                Reactivate
+                              </>
+                            )}
                           </Button>
-                          {!user.isPlatformAdmin && (
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="sm"
-                              onClick={() =>
-                                setConfirmTarget({
-                                  user,
-                                  nextStatus:
-                                    user.account_status === "active"
-                                      ? "suspended"
-                                      : "active",
-                                })
-                              }
-                              className="h-8 px-2.5 text-xs text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]"
-                            >
-                              {user.account_status === "active" ? (
-                                <>
-                                  <ShieldAlert className="h-3.5 w-3.5" />
-                                  Suspend
-                                </>
-                              ) : (
-                                <>
-                                  <UserCheck className="h-3.5 w-3.5" />
-                                  Reactivate
-                                </>
-                              )}
-                            </Button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
+                        )}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+
+          {totalPages > 1 && (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground">
+              <span className="tabular-nums">
+                Showing {(currentPage - 1) * PAGE_SIZE + 1}–
+                {Math.min(currentPage * PAGE_SIZE, filtered.length)} of{" "}
+                {filtered.length}
+              </span>
+              <div className="flex items-center gap-1.5">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={currentPage <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  className="h-8"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Prev
+                </Button>
+                <span className="px-2 font-mono text-[11px] tabular-nums">
+                  {currentPage} / {totalPages}
+                </span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={currentPage >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  className="h-8"
+                >
+                  Next
+                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+          )}
+        </TableContainer>
       )}
 
       {/* User Profile & Memberships Modal */}
@@ -235,19 +328,17 @@ export function UsersTable({ users }: UsersTableProps) {
         open={Boolean(selectedUser)}
         onOpenChange={(open) => !open && setSelectedUser(null)}
       >
-        <DialogContent className="border-[#263244] bg-[#111827] text-[#F8FAFC] max-w-lg">
+        <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>{selectedUser?.full_name}</DialogTitle>
-            <DialogDescription className="text-[#94A3B8]">
-              {selectedUser?.email}
-            </DialogDescription>
+            <DialogDescription>{selectedUser?.email}</DialogDescription>
           </DialogHeader>
 
           {selectedUser && (
             <div className="space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#263244] bg-[#182131] p-4">
+              <div className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-muted/40 p-4 sm:grid-cols-2">
                 <div>
-                  <p className="text-[#94A3B8]">Account Status</p>
+                  <p className="text-muted-foreground">Account Status</p>
                   <Badge
                     className="mt-1"
                     variant={
@@ -260,19 +351,19 @@ export function UsersTable({ users }: UsersTableProps) {
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-[#94A3B8]">Phone</p>
-                  <p className="mt-1 font-medium text-[#F8FAFC]">
+                  <p className="text-muted-foreground">Phone</p>
+                  <p className="mt-1 font-medium text-foreground">
                     {selectedUser.phone || "Not provided"}
                   </p>
                 </div>
               </div>
 
               <div>
-                <h4 className="mb-2 font-semibold text-[#F8FAFC]">
+                <h4 className="mb-2 font-semibold text-foreground">
                   Organisation Memberships ({selectedUser.memberships.length})
                 </h4>
                 {selectedUser.memberships.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-[#263244] p-4 text-center text-[#94A3B8]">
+                  <p className="rounded-lg border border-dashed border-border p-4 text-center text-muted-foreground">
                     No organisation memberships assigned.
                   </p>
                 ) : (
@@ -280,13 +371,13 @@ export function UsersTable({ users }: UsersTableProps) {
                     {selectedUser.memberships.map((m) => (
                       <div
                         key={m.id}
-                        className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#0B0F19] px-3 py-2"
+                        className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2"
                       >
                         <div>
-                          <p className="font-medium text-[#F8FAFC]">
+                          <p className="font-medium text-foreground">
                             {m.organisation_name}
                           </p>
-                          <p className="text-[11px] text-[#94A3B8]">
+                          <p className="text-[11px] text-muted-foreground">
                             {ROLE_LABELS[m.role]}
                           </p>
                         </div>
@@ -301,48 +392,29 @@ export function UsersTable({ users }: UsersTableProps) {
         </DialogContent>
       </Dialog>
 
-      {/* Suspend / Reactivate Confirmation */}
-      <Dialog
+      {/* Reusable Suspend / Reactivate Confirmation */}
+      <ConfirmDialog
         open={Boolean(confirmTarget)}
         onOpenChange={(open) => !open && setConfirmTarget(null)}
-      >
-        <DialogContent className="border-[#263244] bg-[#111827] text-[#F8FAFC]">
-          <DialogHeader>
-            <DialogTitle>
-              {confirmTarget?.nextStatus === "suspended"
-                ? "Suspend User Account"
-                : "Reactivate User Account"}
-            </DialogTitle>
-            <DialogDescription className="text-[#94A3B8]">
-              {confirmTarget?.nextStatus === "suspended"
-                ? `Suspending ${confirmTarget.user.email} updates their account_status to suspended and logs the action.`
-                : `Reactivating ${confirmTarget?.user.email} restores their active account status.`}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setConfirmTarget(null)}
-              className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
-            >
-              Cancel
-            </Button>
-            <Button
-              type="button"
-              variant={
-                confirmTarget?.nextStatus === "suspended"
-                  ? "destructive"
-                  : "default"
-              }
-              loading={isUpdating}
-              onClick={handleConfirmStatus}
-            >
-              Confirm
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        title={
+          confirmTarget?.nextStatus === "suspended"
+            ? "Suspend User Account"
+            : "Reactivate User Account"
+        }
+        description={
+          confirmTarget?.nextStatus === "suspended"
+            ? `Suspending ${confirmTarget.user.email} updates their account status to suspended and logs the action.`
+            : `Reactivating ${confirmTarget?.user.email} restores their active account status.`
+        }
+        variant={
+          confirmTarget?.nextStatus === "suspended" ? "destructive" : "default"
+        }
+        confirmLabel={
+          confirmTarget?.nextStatus === "suspended" ? "Suspend" : "Reactivate"
+        }
+        loading={isUpdating}
+        onConfirm={handleConfirmStatus}
+      />
     </div>
   );
 }

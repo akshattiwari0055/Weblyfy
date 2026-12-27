@@ -32,39 +32,44 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
   return (
     <div className="space-y-6">
       {/* Date Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#263244] bg-[#111827] p-4">
-        <div className="flex flex-wrap items-center gap-4 text-xs text-[#94A3B8]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground tabular-nums">
           <span>
             Live Restaurants:{" "}
-            <strong className="font-mono text-[#F8FAFC]">
+            <strong className="font-mono text-foreground">
               {liveCounts.restaurants}
             </strong>
           </span>
           <span>
             Live Outlets:{" "}
-            <strong className="font-mono text-[#F8FAFC]">
+            <strong className="font-mono text-foreground">
               {liveCounts.outlets}
             </strong>
           </span>
           <span>
             Live Users:{" "}
-            <strong className="font-mono text-[#F8FAFC]">
+            <strong className="font-mono text-foreground">
               {liveCounts.users}
             </strong>
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div
+          role="group"
+          aria-label="Analytics time window"
+          className="flex flex-wrap items-center gap-1.5"
+        >
           {RANGES.map((r) => (
             <button
               key={r.id}
               type="button"
+              aria-pressed={range === r.id}
               onClick={() => setRange(r.id)}
               className={cn(
-                "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
                 range === r.id
-                  ? "border-[#60A5FA] bg-[#60A5FA]/15 text-[#60A5FA]"
-                  : "border-[#263244] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]"
+                  ? "border-accent bg-accent/10 text-accent"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
               )}
             >
               {r.label}
@@ -80,6 +85,7 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
           subtitle={`New organisations (${RANGES.find((r) => r.id === range)?.label})`}
           badge="Demo Series"
           data={series.map((d) => ({ label: d.label, value: d.restaurants }))}
+          accentColor="var(--chart-1)"
         />
         <BarChartCard
           title="Outlet Expansion"
@@ -89,7 +95,7 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
             label: d.label,
             value: d.restaurants * 2,
           }))}
-          accentColor="#38BDF8"
+          accentColor="var(--chart-2)"
         />
         <BarChartCard
           title="User Registrations"
@@ -99,13 +105,14 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
             label: d.label,
             value: d.restaurants * 4,
           }))}
-          accentColor="#818CF8"
+          accentColor="var(--chart-4)"
         />
         <BarChartCard
           title="Platform Order Volume"
           subtitle="Processed dine-in & takeaway orders"
           badge="Demo Series"
           data={series.map((d) => ({ label: d.label, value: d.orders }))}
+          accentColor="var(--chart-2)"
         />
         <BarChartCard
           title="Revenue Trends (INR)"
@@ -113,7 +120,7 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
           badge="Demo Series"
           data={series.map((d) => ({ label: d.label, value: d.revenueInr }))}
           formatValue={(v) => `₹${v.toLocaleString("en-IN")}`}
-          accentColor="#34D399"
+          accentColor="var(--chart-3)"
         />
         <DistributionCard
           title="Subscription Breakdown"
@@ -125,19 +132,19 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
               count: DEMO_SUBSCRIPTIONS.filter(
                 (s) => s.plan === "Enterprise Hotel"
               ).length,
-              color: "#60A5FA",
+              color: "var(--chart-1)",
             },
             {
               label: "Growth",
               count: DEMO_SUBSCRIPTIONS.filter((s) => s.plan === "Growth")
                 .length,
-              color: "#34D399",
+              color: "var(--chart-3)",
             },
             {
               label: "Starter",
               count: DEMO_SUBSCRIPTIONS.filter((s) => s.plan === "Starter")
                 .length,
-              color: "#F59E0B",
+              color: "var(--chart-4)",
             },
           ]}
         />

@@ -37,7 +37,7 @@ export async function getOrganisationAnalytics({
 
   let ordersQ = supabase
     .from("orders")
-    .select("id, outlet_id, order_number, order_type, status, subtotal_amount, tax_amount, discount_amount, total_amount, customer_id, created_at")
+    .select("id, outlet_id, order_number, order_type, status, subtotal, tax_amount, discount_amount, total_amount, customer_phone, created_at")
     .eq("organisation_id", organisationId)
     .gte("created_at", sinceIso)
     .order("created_at", { ascending: false });
@@ -45,7 +45,7 @@ export async function getOrganisationAnalytics({
 
   let payQ = supabase
     .from("payments")
-    .select("id, amount, payment_method, status, created_at")
+    .select("id, amount, payment_method, payment_status, created_at")
     .eq("organisation_id", organisationId)
     .gte("created_at", sinceIso);
   if (outletId) payQ = payQ.eq("outlet_id", outletId);
@@ -88,23 +88,37 @@ export async function getOrganisationAnalytics({
         .eq("organisation_id", organisationId),
     ]);
 
-  const orders = ordersRes.data ?? [];
+  const orders = (ordersRes.data ?? []).map((o) => ({
+    ...o,
+    subtotal_amount: o.subtotal,
+    customer_id: o.customer_phone ?? null,
+  }));
   const orderIds = orders.map((o) => o.id).slice(0, 200);
   const orderItemsRes =
     orderIds.length > 0
       ? await supabase
           .from("order_items")
-          .select("id, order_id, menu_item_id, item_name, quantity, unit_price, total_price, status")
+          .select("id, order_id, menu_item_id, item_name_snapshot, quantity, unit_price_snapshot, line_total")
           .in("order_id", orderIds)
       : { data: [] };
 
-  const payments = payRes.data ?? [];
+  const orderItems = (orderItemsRes.data ?? []).map((i) => ({
+    ...i,
+    item_name: i.item_name_snapshot,
+    unit_price: i.unit_price_snapshot,
+    total_price: i.line_total,
+  }));
+
+  const payments = (payRes.data ?? []).map((p) => ({
+    ...p,
+    status: p.payment_status,
+  }));
   const summary = computeSalesMetrics(orders, payments);
 
   return {
     summary,
     orders,
-    orderItems: orderItemsRes.data ?? [],
+    orderItems,
     payments,
     outlets: outletsRes.data ?? [],
     customers: custRes.data ?? [],

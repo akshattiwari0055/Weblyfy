@@ -34,6 +34,7 @@ export async function updateSessionAndGuard(request: NextRequest) {
   );
   const isAuthRoute =
     pathname !== "/register/restaurant" &&
+    pathname !== "/register/business" &&
     AUTH_ROUTES.some((route) => pathname.startsWith(route));
 
   // If Supabase is not configured yet, allow auth/marketing pages so users see the setup notice,

@@ -51,7 +51,7 @@ export function LiteOrderTracker({
   const [feedbackSubmittedLocal, setFeedbackSubmittedLocal] = React.useState(false);
   const [rating, setRating] = React.useState(0);
   const [feedbackMsg, setFeedbackMsg] = React.useState("");
-  const [submittingFeedback, setSubmittingFeedback] = React.useState(false);
+  const [submittingFeedback] = React.useState(false);
   const promptedRef = React.useRef(false);
 
   const storedFeedbackDone = React.useSyncExternalStore(
@@ -68,21 +68,10 @@ export function LiteOrderTracker({
     return () => window.clearTimeout(t);
   }, [order.lite_status, feedbackSubmitted]);
 
-  async function handleSubmitFeedback(e: React.FormEvent) {
+  function handleSubmitFeedback(e: React.FormEvent) {
     e.preventDefault();
     if (rating < 1) {
       toast.error("Please tap a star rating (1 to 5).");
-      return;
-    }
-    setSubmittingFeedback(true);
-    const res = await submitQuickOrderFeedbackAction({
-      orderToken: order.order_token,
-      rating,
-      message: feedbackMsg,
-    });
-    setSubmittingFeedback(false);
-    if (res.error) {
-      toast.error(res.error);
       return;
     }
     try {
@@ -93,6 +82,22 @@ export function LiteOrderTracker({
     setFeedbackSubmittedLocal(true);
     setFeedbackOpen(false);
     toast.success("Thank you for your feedback!");
+
+    void submitQuickOrderFeedbackAction({
+      orderToken: order.order_token,
+      rating,
+      message: feedbackMsg,
+    }).then((res) => {
+      if (res.error) {
+        try {
+          window.localStorage.removeItem(`weblyfy_feedback_done_${order.order_token}`);
+        } catch {
+          // ignore
+        }
+        setFeedbackSubmittedLocal(false);
+        toast.error(res.error);
+      }
+    });
   }
 
   const refreshOrder = React.useCallback(async () => {

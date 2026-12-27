@@ -113,7 +113,52 @@ export async function getKitchenBoardData(outletId: string) {
     itemStationMap.set(row.menu_item_id, row.station_id);
   }
 
-  const rawOrders = (ordersRes.data as unknown as Array<{
+  let queryError: string | null = ordersRes.error?.message ?? null;
+  let rawOrdersData = ordersRes.data;
+
+  // Fallback query if an optional KDS column/join (e.g. from migration 0009) fails
+  if (ordersRes.error) {
+    console.error("KDS primary orders query failed:", ordersRes.error.message);
+    const fallbackRes = await supabase
+      .from("orders")
+      .select(
+        `
+        id,
+        order_number,
+        status,
+        special_instructions,
+        customer_name,
+        created_at,
+        table:restaurant_tables (
+          table_number,
+          section:dining_sections ( name )
+        ),
+        items:order_items (
+          id,
+          menu_item_id,
+          item_name_snapshot,
+          variant_name_snapshot,
+          quantity,
+          special_instructions,
+          modifiers:order_item_modifiers (
+            group_name_snapshot,
+            option_name_snapshot
+          )
+        )
+      `
+      )
+      .eq("outlet_id", outletId)
+      .in("status", ["received", "confirmed", "preparing", "ready"])
+      .order("created_at", { ascending: true });
+
+    if (!fallbackRes.error && fallbackRes.data) {
+      rawOrdersData = fallbackRes.data as unknown as typeof ordersRes.data;
+    } else if (fallbackRes.error) {
+      queryError = fallbackRes.error.message;
+    }
+  }
+
+  const rawOrders = (rawOrdersData as unknown as Array<{
     id: string;
     order_number: string;
     status: OrderStatus;
@@ -165,9 +210,9 @@ export async function getKitchenBoardData(outletId: string) {
     accepted_at: o.accepted_at,
     prep_started_at: o.prep_started_at,
     ready_at: o.ready_at,
-    is_delayed: o.is_delayed,
-    delay_reason: o.delay_reason,
-    target_prep_minutes: o.target_prep_minutes,
+    is_delayed: Boolean(o.is_delayed),
+    delay_reason: o.delay_reason ?? null,
+    target_prep_minutes: o.target_prep_minutes ?? 15,
     items: (o.items ?? []).map((it): KitchenOrderItemRow => {
       const kStatus = Array.isArray(it.kitchen_status)
         ? it.kitchen_status[0]
@@ -204,6 +249,7 @@ export async function getKitchenBoardData(outletId: string) {
     orders,
     stations,
     preferences: (prefsRes.data as KitchenPreferencesRecord | null) ?? null,
+    queryError,
   };
 }
 

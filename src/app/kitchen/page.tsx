@@ -71,6 +71,7 @@ export default async function KitchenPage({
       initialOrders={data.orders}
       stations={data.stations}
       preferences={data.preferences}
+      queryError={data.queryError}
     />
   );
 }

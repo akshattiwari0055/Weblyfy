@@ -61,6 +61,7 @@ interface KitchenBoardProps {
   initialOrders: KitchenOrderCard[];
   stations: KitchenStationRecord[];
   preferences: KitchenPreferencesRecord | null;
+  queryError?: string | null;
 }
 
 const COLUMNS: Array<{
@@ -110,6 +111,7 @@ export function KitchenBoard({
   initialOrders,
   stations,
   preferences,
+  queryError,
 }: KitchenBoardProps) {
   const router = useRouter();
   const [selectedStationId, setSelectedStationId] =
@@ -579,6 +581,12 @@ export function KitchenBoard({
           </div>
         )}
       </header>
+
+      {queryError && (
+        <div className="mx-4 mt-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
+          Kitchen query notice: {queryError}
+        </div>
+      )}
 
       {connectionState !== "connected" && (
         <div className="border-b border-amber-500/40 bg-amber-950/60 px-4 py-2 text-center text-xs font-medium text-amber-200">

@@ -14,12 +14,18 @@ export const liteStorefrontCheckoutSchema = z
     idempotencyKey: z.string().trim().min(8).max(120),
     fulfilmentType: z.enum(["pickup", "delivery", "dine_in"]),
     paymentMethod: z.enum(["pay_at_shop", "cod", "online"]),
-    customerName: z.string().trim().min(2, "Please enter your full name").max(120),
+    customerName: z
+      .string()
+      .trim()
+      .max(120)
+      .optional()
+      .or(z.literal("")),
     customerPhone: z
       .string()
       .trim()
-      .min(8, "Please enter a valid mobile number")
-      .max(20),
+      .max(20)
+      .optional()
+      .or(z.literal("")),
     customerEmail: z
       .string()
       .trim()

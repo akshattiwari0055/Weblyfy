@@ -413,8 +413,8 @@ CREATE OR REPLACE FUNCTION public.place_lite_storefront_order(
   p_idempotency_key TEXT,
   p_fulfilment_type TEXT,
   p_payment_method TEXT,
-  p_customer_name TEXT,
-  p_customer_phone TEXT,
+  p_customer_name TEXT DEFAULT NULL,
+  p_customer_phone TEXT DEFAULT NULL,
   p_customer_email TEXT DEFAULT NULL,
   p_special_instructions TEXT DEFAULT NULL,
   p_delivery_address JSONB DEFAULT NULL,
@@ -457,13 +457,7 @@ BEGIN
     RAISE EXCEPTION 'Invalid idempotency key';
   END IF;
 
-  IF p_customer_name IS NULL OR char_length(trim(p_customer_name)) < 2 THEN
-    RAISE EXCEPTION 'Customer name is required';
-  END IF;
-
-  IF p_customer_phone IS NULL OR char_length(regexp_replace(p_customer_phone, '[^0-9]', '', 'g')) < 8 THEN
-    RAISE EXCEPTION 'Valid mobile number is required';
-  END IF;
+  -- Name and mobile number are optional for quick storefront checkout
 
   SELECT * INTO v_org
   FROM public.organisations
@@ -623,7 +617,7 @@ BEGIN
       FOR v_mod_id IN SELECT (elem#>>'{}')::UUID FROM jsonb_array_elements(v_item->'modifierOptionIds') AS elem
       LOOP
         SELECT * INTO v_db_mod
-        FROM public.menu_modifier_options
+        FROM public.modifier_options
         WHERE id = v_mod_id AND is_available = true
         LIMIT 1;
         IF NOT FOUND THEN
@@ -664,7 +658,9 @@ BEGIN
     'storefront',
     CASE WHEN p_fulfilment_type = 'delivery' THEN 'delivery' ELSE 'takeaway' END,
     p_fulfilment_type,
-    trim(p_customer_name), trim(p_customer_phone), NULLIF(trim(COALESCE(p_customer_email, '')), ''),
+    COALESCE(NULLIF(trim(COALESCE(p_customer_name, '')), ''), 'Walk-in Customer'),
+    NULLIF(trim(COALESCE(p_customer_phone, '')), ''),
+    NULLIF(trim(COALESCE(p_customer_email, '')), ''),
     NULLIF(trim(COALESCE(p_special_instructions, '')), ''),
     p_delivery_address, 'received', 'new',
     p_payment_method, v_payment_status,
@@ -689,7 +685,7 @@ BEGIN
     v_mod_total := 0;
     IF v_item ? 'modifierOptionIds' AND jsonb_typeof(v_item->'modifierOptionIds') = 'array' THEN
       SELECT COALESCE(SUM(price), 0) INTO v_mod_total
-      FROM public.menu_modifier_options
+      FROM public.modifier_options
       WHERE id IN (SELECT (elem#>>'{}')::UUID FROM jsonb_array_elements(v_item->'modifierOptionIds') AS elem);
     END IF;
 
@@ -714,7 +710,7 @@ BEGIN
         order_item_id, modifier_option_id, option_name_snapshot, price_snapshot
       )
       SELECT v_order_item_id, mo.id, mo.name, mo.price
-      FROM public.menu_modifier_options mo
+      FROM public.modifier_options mo
       WHERE mo.id IN (SELECT (elem#>>'{}')::UUID FROM jsonb_array_elements(v_item->'modifierOptionIds') AS elem);
     END IF;
   END LOOP;
@@ -730,7 +726,7 @@ BEGIN
   INSERT INTO public.notifications (user_id, title, message, type, metadata)
   SELECT m.user_id,
     'New Order ' || v_order_number,
-    trim(p_customer_name) || ' placed a ' || p_fulfilment_type || ' order (' || to_char(v_total, 'FM999999990.00') || ' INR).',
+    COALESCE(NULLIF(trim(COALESCE(p_customer_name, '')), ''), 'Walk-in Customer') || ' placed a ' || p_fulfilment_type || ' order (' || to_char(v_total, 'FM999999990.00') || ' INR).',
     'order_received',
     jsonb_build_object('order_id', v_order_id, 'order_number', v_order_number, 'organisation_id', v_org.id)
   FROM public.memberships m
@@ -1084,8 +1080,8 @@ CREATE OR REPLACE FUNCTION public.create_lite_booking(
   p_service_item_id UUID,
   p_booking_date DATE,
   p_slot_start_time TEXT,
-  p_customer_name TEXT,
-  p_customer_phone TEXT,
+  p_customer_name TEXT DEFAULT NULL,
+  p_customer_phone TEXT DEFAULT NULL,
   p_customer_email TEXT DEFAULT NULL,
   p_notes TEXT DEFAULT NULL
 )
@@ -1116,13 +1112,7 @@ BEGIN
     RAISE EXCEPTION 'Invalid idempotency key';
   END IF;
 
-  IF p_customer_name IS NULL OR char_length(trim(p_customer_name)) < 2 THEN
-    RAISE EXCEPTION 'Customer name is required';
-  END IF;
-
-  IF p_customer_phone IS NULL OR char_length(regexp_replace(p_customer_phone, '[^0-9]', '', 'g')) < 8 THEN
-    RAISE EXCEPTION 'Valid mobile number is required';
-  END IF;
+  -- Name and mobile number are optional for quick storefront checkout
 
   SELECT * INTO v_org
   FROM public.organisations
@@ -1227,7 +1217,9 @@ BEGIN
     v_booking_number, trim(p_idempotency_key), v_org.id, v_outlet.id,
     v_service.id, v_service.name, COALESCE(v_service.discounted_price, v_service.base_price), v_slot_dur,
     p_booking_date, p_slot_start_time, COALESCE(v_slot_end, p_slot_start_time),
-    trim(p_customer_name), trim(p_customer_phone), NULLIF(trim(COALESCE(p_customer_email, '')), ''),
+    COALESCE(NULLIF(trim(COALESCE(p_customer_name, '')), ''), 'Walk-in Customer'),
+    NULLIF(trim(COALESCE(p_customer_phone, '')), ''),
+    NULLIF(trim(COALESCE(p_customer_email, '')), ''),
     NULLIF(trim(COALESCE(p_notes, '')), ''),
     v_status, 'pay_at_shop', 'unpaid'
   )

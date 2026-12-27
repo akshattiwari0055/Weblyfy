@@ -9,14 +9,25 @@ import {
   Package,
   Phone,
   RefreshCw,
+  Star,
   XCircle,
 } from "lucide-react";
+import { toast } from "sonner";
 import { formatMoney } from "@/constants/ordering";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
 import type { LiteOrderTrackingPayload } from "@/services/lite-ordering-service";
+import { submitQuickOrderFeedbackAction } from "@/services/ordering-actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 const STATUS_LABELS: Record<string, string> = {
   new: "Order Placed",
@@ -36,6 +47,53 @@ export function LiteOrderTracker({
 }) {
   const [order, setOrder] = React.useState(initialOrder);
   const [refreshing, setRefreshing] = React.useState(false);
+  const [feedbackOpen, setFeedbackOpen] = React.useState(false);
+  const [feedbackSubmittedLocal, setFeedbackSubmittedLocal] = React.useState(false);
+  const [rating, setRating] = React.useState(0);
+  const [feedbackMsg, setFeedbackMsg] = React.useState("");
+  const [submittingFeedback, setSubmittingFeedback] = React.useState(false);
+  const promptedRef = React.useRef(false);
+
+  const storedFeedbackDone = React.useSyncExternalStore(
+    () => () => {},
+    () => window.localStorage.getItem(`weblyfy_feedback_done_${order.order_token}`),
+    () => null
+  );
+  const feedbackSubmitted = feedbackSubmittedLocal || storedFeedbackDone === "1";
+
+  React.useEffect(() => {
+    if (order.lite_status !== "completed" || feedbackSubmitted || promptedRef.current) return;
+    promptedRef.current = true;
+    const t = window.setTimeout(() => setFeedbackOpen(true), 400);
+    return () => window.clearTimeout(t);
+  }, [order.lite_status, feedbackSubmitted]);
+
+  async function handleSubmitFeedback(e: React.FormEvent) {
+    e.preventDefault();
+    if (rating < 1) {
+      toast.error("Please tap a star rating (1 to 5).");
+      return;
+    }
+    setSubmittingFeedback(true);
+    const res = await submitQuickOrderFeedbackAction({
+      orderToken: order.order_token,
+      rating,
+      message: feedbackMsg,
+    });
+    setSubmittingFeedback(false);
+    if (res.error) {
+      toast.error(res.error);
+      return;
+    }
+    try {
+      window.localStorage.setItem(`weblyfy_feedback_done_${order.order_token}`, "1");
+    } catch {
+      // ignore storage errors
+    }
+    setFeedbackSubmittedLocal(true);
+    setFeedbackOpen(false);
+    toast.success("Thank you for your feedback!");
+  }
 
   const refreshOrder = React.useCallback(async () => {
     setRefreshing(true);
@@ -256,6 +314,18 @@ export function LiteOrderTracker({
           </div>
         </section>
 
+        {order.lite_status === "completed" && !feedbackSubmitted && (
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
+            onClick={() => setFeedbackOpen(true)}
+          >
+            <Star className="mr-1.5 h-4 w-4 fill-amber-400 text-amber-500" />
+            Rate Your Order
+          </Button>
+        )}
+
         {order.business.phone && (
           <Button asChild variant="outline" className="w-full">
             <a href={`tel:${order.business.phone}`}>
@@ -265,6 +335,52 @@ export function LiteOrderTracker({
           </Button>
         )}
       </main>
+
+      <Dialog open={feedbackOpen} onOpenChange={setFeedbackOpen}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>How was your order?</DialogTitle>
+            <DialogDescription>
+              Tap a star rating for #{order.order_number} at {order.business.name}.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleSubmitFeedback} className="space-y-4">
+            <div className="flex items-center justify-center gap-2 py-2">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  type="button"
+                  onClick={() => setRating(star)}
+                  className="rounded-lg p-1.5 transition hover:scale-110"
+                  aria-label={`${star} star`}
+                >
+                  <Star
+                    className={cn(
+                      "h-8 w-8",
+                      star <= rating ? "fill-amber-400 text-amber-400" : "text-slate-300"
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+            <textarea
+              rows={3}
+              value={feedbackMsg}
+              onChange={(e) => setFeedbackMsg(e.target.value)}
+              placeholder="Optional comment (e.g. Fresh items and fast service!)"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#E62E4D] focus:outline-none"
+            />
+            <DialogFooter className="gap-2">
+              <Button type="button" variant="outline" onClick={() => setFeedbackOpen(false)}>
+                Skip
+              </Button>
+              <Button type="submit" disabled={submittingFeedback || rating < 1}>
+                {submittingFeedback ? "Submitting..." : "Submit Feedback"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

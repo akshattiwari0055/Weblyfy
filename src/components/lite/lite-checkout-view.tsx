@@ -296,35 +296,37 @@ export function LiteCheckoutView({
 
             {/* Customer Info */}
             <section className="rounded-2xl border border-[#E5E7EB] bg-white p-5 space-y-4">
-              <h2 className="text-sm font-bold text-[#111827]">Contact Details</h2>
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-bold text-[#111827]">
+                  Contact Details <span className="font-normal text-[#64748B]">(Optional)</span>
+                </h2>
+              </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label>Full Name *</Label>
+                  <Label>Full Name (Optional)</Label>
                   <Input
-                    required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="Aarav Sharma"
+                    placeholder="Your name (optional)"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label>Mobile Number *</Label>
+                  <Label>Mobile Number (Optional)</Label>
                   <Input
-                    required
                     type="tel"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 98765 43210 (optional)"
                   />
                 </div>
               </div>
               <div className="space-y-1.5">
-                <Label>Email (optional)</Label>
+                <Label>Gmail / Email (Optional)</Label>
                 <Input
                   type="email"
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
-                  placeholder="you@example.com"
+                  placeholder="you@gmail.com (optional)"
                 />
               </div>
             </section>
@@ -400,7 +402,7 @@ export function LiteCheckoutView({
                   <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#E5E7EB] p-3 text-sm">
                     <span className="flex items-center gap-2 font-medium">
                       <Store className="h-4 w-4 text-[#64748B]" />
-                      Pay at Shop
+                      Pay at Shop / UPI Scanner
                     </span>
                     <input
                       type="radio"

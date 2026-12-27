@@ -28,6 +28,8 @@ DECLARE
   v_item JSONB;
   v_db_item RECORD;
   v_db_variant RECORD;
+  v_variant_id UUID;
+  v_variant_name TEXT;
   v_mod_id UUID;
   v_db_mod RECORD;
   v_qty INTEGER;
@@ -267,11 +269,14 @@ BEGIN
     v_qty := (v_item->>'quantity')::INTEGER;
     SELECT * INTO v_db_item FROM public.menu_items WHERE id = (v_item->>'itemId')::UUID;
     v_unit_price := COALESCE(v_db_item.discounted_price, v_db_item.base_price);
-    v_db_variant := NULL;
+    v_variant_id := NULL;
+    v_variant_name := NULL;
 
     IF NULLIF(v_item->>'variantId', '') IS NOT NULL THEN
       SELECT * INTO v_db_variant FROM public.menu_item_variants WHERE id = (v_item->>'variantId')::UUID;
       v_unit_price := v_db_variant.price;
+      v_variant_id := v_db_variant.id;
+      v_variant_name := v_db_variant.name;
     END IF;
 
     v_mod_total := 0;
@@ -290,8 +295,8 @@ BEGIN
       quantity, line_total, special_instructions
     )
     VALUES (
-      v_order_id, v_db_item.id, v_db_variant.id,
-      v_db_item.name, v_db_variant.name,
+      v_order_id, v_db_item.id, v_variant_id,
+      v_db_item.name, v_variant_name,
       v_unit_price, v_mod_total,
       v_qty, v_line_total, NULLIF(trim(COALESCE(v_item->>'instructions', '')), '')
     )

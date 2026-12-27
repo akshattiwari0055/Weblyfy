@@ -728,7 +728,7 @@ BEGIN
   );
 
   -- Notify active organisation owners/managers
-  INSERT INTO public.notifications (user_id, title, message, type, metadata)
+  INSERT INTO public.notifications (user_id, title, message, event_type, metadata)
   SELECT m.user_id,
     'New Order ' || v_order_number,
     COALESCE(NULLIF(trim(COALESCE(p_customer_name, '')), ''), 'Walk-in Customer') || ' placed a ' || p_fulfilment_type || ' order (' || to_char(v_total, 'FM999999990.00') || ' INR).',
@@ -1236,7 +1236,7 @@ BEGIN
     CASE WHEN v_status = 'confirmed' THEN 'Automatically confirmed' ELSE 'Awaiting business confirmation' END
   );
 
-  INSERT INTO public.notifications (user_id, title, message, type, metadata)
+  INSERT INTO public.notifications (user_id, title, message, event_type, metadata)
   SELECT m.user_id,
     'New Booking ' || v_booking_number,
     trim(p_customer_name) || ' booked ' || v_service.name || ' on ' || p_booking_date::text || ' at ' || p_slot_start_time || '.',

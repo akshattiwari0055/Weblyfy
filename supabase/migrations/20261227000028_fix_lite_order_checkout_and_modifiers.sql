@@ -320,11 +320,12 @@ BEGIN
   );
 
   -- Notify active organisation owners/managers
-  INSERT INTO public.notifications (user_id, title, message, type, metadata)
+  INSERT INTO public.notifications (user_id, title, message, event_type, action_url, metadata)
   SELECT m.user_id,
     'New Order ' || v_order_number,
     COALESCE(NULLIF(trim(COALESCE(p_customer_name, '')), ''), 'Walk-in Customer') || ' placed a ' || p_fulfilment_type || ' order (' || to_char(v_total, 'FM999999990.00') || ' INR).',
     'order_received',
+    '/dashboard/lite/orders/' || v_order_id::text,
     jsonb_build_object('order_id', v_order_id, 'order_number', v_order_number, 'organisation_id', v_org.id)
   FROM public.memberships m
   WHERE m.organisation_id = v_org.id

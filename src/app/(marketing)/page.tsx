@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  Activity,
   ArrowRight,
   Building2,
   ChefHat,
@@ -21,6 +20,7 @@ import {
 import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
 import { FaqAccordion, type FaqItem } from "@/components/marketing/faq-accordion";
 import { FeatureTabs } from "@/components/marketing/feature-tabs";
+import { HeroShowcase } from "@/components/marketing/hero-showcase";
 import { MarketingNavbar } from "@/components/marketing/navbar";
 import { Reveal } from "@/components/marketing/reveal";
 import { SITE_CONFIG } from "@/config/site";
@@ -209,7 +209,7 @@ export default function MarketingPage() {
       {/* Header */}
       <MarketingNavbar />
 
-      <main className="relative flex-1 overflow-x-hidden">
+      <main className="relative flex-1 overflow-x-hidden pt-[76px]">
         {/* Hero */}
         <section className="relative border-b border-white/[0.06]">
           {/* Subtle architectural grid */}
@@ -227,181 +227,73 @@ export default function MarketingPage() {
             className="pointer-events-none absolute right-[-10%] top-20 h-[420px] w-[420px] rounded-full bg-rose-700/15 blur-[120px]"
           />
 
-          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28">
-            <Reveal className="space-y-7 lg:col-span-6">
-              <h1 className="text-4xl font-extrabold tracking-[-0.035em] text-white sm:text-5xl xl:text-[58px] lg:leading-[1.06]">
-                <span className="bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent">
-                  Hospitality software built for{" "}
-                </span>
-                <span className="bg-gradient-to-r from-[#ff6b86] via-[#e62e4d] to-[#be123c] bg-clip-text text-transparent">
-                  multi-outlet scale.
-                </span>
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-24 lg:pt-20">
+            {/* Left Column: Left-Aligned Copy */}
+            <Reveal className="lg:col-span-6">
+              <h1 className="text-[38px] font-bold leading-[1.08] tracking-[-0.03em] text-[#F4F4F6] sm:text-5xl xl:text-[56px]">
+                Hospitality software
+                <br />
+                built for{" "}
+                <span className="text-[#F43F5E]">multi-outlet</span>
+                <br />
+                <span className="text-[#F43F5E]">scale.</span>
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-[17px]">
-                {SITE_CONFIG.tagline} Unify restaurant dining rooms, hotel
-                outlets, kitchen preparation, and role-based access control on a
-                single commercial platform.
+              <p className="mt-6 max-w-lg text-base leading-[1.65] text-zinc-400">
+                One platform. Every table. Every order. Unify restaurant dining
+                rooms, hotel outlets, kitchen preparation, and role-based access
+                control on a single commercial platform.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/register"
-                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-b from-[#f43f5e] via-[#e62e4d] to-[#9f1239] px-7 text-sm font-semibold text-white shadow-[0_12px_36px_-8px_rgba(230,46,77,0.68),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_-8px_rgba(230,46,77,0.82),inset_0_1px_0_rgba(255,255,255,0.34)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/70"
+                  className="group inline-flex h-11 items-center gap-2 rounded-lg bg-[#E62E4D] px-6 text-sm font-medium text-white transition-colors hover:bg-[#d42643] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/70"
                 >
                   <span>Start workspace</span>
                   <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </Link>
 
                 <Link
                   href="/login"
-                  className="inline-flex h-12 items-center rounded-full border border-white/[0.12] bg-white/[0.04] px-7 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md transition-all duration-200 hover:border-white/25 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60"
+                  className="inline-flex h-11 items-center rounded-lg border border-white/[0.14] bg-transparent px-6 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60"
                 >
                   Sign in
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-white/[0.07] pt-5 text-xs font-medium text-zinc-400">
-                <span className="flex items-center gap-2">
-                  <Building2 className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+              {/* Feature Highlights with Subtle Separators */}
+              <div className="mt-10 flex flex-wrap items-center gap-y-2.5 border-t border-white/[0.08] pt-6 text-xs font-medium text-zinc-400">
+                <span className="inline-flex items-center gap-2 pr-4 sm:border-r sm:border-white/[0.1]">
+                  <Building2
+                    className="h-3.5 w-3.5 text-[#F43F5E]"
+                    aria-hidden="true"
+                  />
                   Hotel &amp; Outlet Hierarchy
                 </span>
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 pr-4 sm:border-r sm:border-white/[0.1] sm:pl-4">
+                  <ShieldCheck
+                    className="h-3.5 w-3.5 text-[#F43F5E]"
+                    aria-hidden="true"
+                  />
                   PostgreSQL RLS
                 </span>
-                <span className="flex items-center gap-2">
-                  <MonitorSmartphone className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 sm:pl-4">
+                  <MonitorSmartphone
+                    className="h-3.5 w-3.5 text-[#F43F5E]"
+                    aria-hidden="true"
+                  />
                   Desktop &amp; Mobile
                 </span>
               </div>
             </Reveal>
 
-            {/* Refined Glassmorphism Operations Console */}
-            <Reveal delayMs={120} className="lg:col-span-6">
-              <div className="relative">
-                {/* Ambient glow under glass frame */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-4 rounded-[36px] bg-gradient-to-tr from-[#6e0c25]/35 via-rose-600/15 to-transparent blur-2xl"
-                />
-
-                <div className="relative rounded-[28px] border border-white/[0.1] bg-gradient-to-b from-white/[0.06] to-white/[0.015] p-3 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl sm:p-4">
-                  <div className="animate-float-slow rounded-2xl border border-white/[0.09] bg-[#101017]/90 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-6">
-                    {/* Console Top Bar */}
-                    <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/15 text-rose-400">
-                          <Building2 className="h-4 w-4" aria-hidden="true" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-white sm:text-sm">
-                            Malabar Hospitality Group
-                          </p>
-                          <p className="flex items-center gap-1.5 text-[11px] text-zinc-400">
-                            <Activity className="h-3 w-3 text-emerald-400" aria-hidden="true" />
-                            All systems operational
-                          </p>
-                        </div>
-                      </div>
-                      <span className="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-400">
-                        VERIFIED
-                      </span>
-                    </div>
-
-                    {/* KPI Glass Tiles */}
-                    <div className="mt-5 grid grid-cols-3 gap-3 tabular-nums">
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3.5 transition-colors hover:border-white/[0.15]">
-                        <p className="text-[11px] font-medium text-zinc-400">
-                          Outlets
-                        </p>
-                        <p className="mt-1.5 font-mono text-xl font-semibold text-white">
-                          04
-                        </p>
-                      </div>
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3.5 transition-colors hover:border-white/[0.15]">
-                        <p className="text-[11px] font-medium text-zinc-400">
-                          Roles
-                        </p>
-                        <p className="mt-1.5 font-mono text-xl font-semibold text-white">
-                          08
-                        </p>
-                      </div>
-                      <div className="rounded-xl border border-rose-500/20 bg-rose-500/[0.08] p-3.5">
-                        <p className="text-[11px] font-medium text-rose-200/80">
-                          Isolation
-                        </p>
-                        <p className="mt-1.5 font-mono text-xl font-semibold text-rose-400">
-                          RLS
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Live Utilization Indicator */}
-                    <div className="mt-4 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-zinc-400">Service capacity</span>
-                        <span className="font-mono font-medium text-zinc-200 tabular-nums">
-                          78% active
-                        </span>
-                      </div>
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                        <div className="h-full w-[78%] rounded-full bg-gradient-to-r from-[#9f1239] via-[#e62e4d] to-[#fb7185]" />
-                      </div>
-                    </div>
-
-                    {/* Outlet Rows */}
-                    <div className="mt-4 space-y-2">
-                      {[
-                        {
-                          name: "The Courtyard · Main Dining",
-                          meta: "Ground Floor · 14 tables active",
-                          status: "Active",
-                          live: true,
-                        },
-                        {
-                          name: "Neelam Rooftop Lounge",
-                          meta: "Floor 12 · 6 staff on shift",
-                          status: "Active",
-                          live: true,
-                        },
-                        {
-                          name: "Banyan Grill & Bar",
-                          meta: "Poolside · Pending setup",
-                          status: "Setup",
-                          live: false,
-                        },
-                      ].map((outlet) => (
-                        <div
-                          key={outlet.name}
-                          className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] px-4 py-3 text-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-500/30 hover:bg-white/[0.05]"
-                        >
-                          <div className="min-w-0">
-                            <p className="truncate font-medium text-zinc-100">
-                              {outlet.name}
-                            </p>
-                            <p className="truncate text-[11px] text-zinc-400">
-                              {outlet.meta}
-                            </p>
-                          </div>
-                          <span
-                            className={
-                              outlet.live
-                                ? "shrink-0 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400"
-                                : "shrink-0 rounded-md border border-rose-500/25 bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-medium text-rose-300"
-                            }
-                          >
-                            {outlet.status}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+            {/* Right Column: Charcoal Dashboard Showcase */}
+            <Reveal delayMs={100} className="lg:col-span-6">
+              <HeroShowcase />
             </Reveal>
           </div>
         </section>
@@ -461,7 +353,7 @@ export default function MarketingPage() {
         {/* Core Architecture Pillars */}
         <section
           id="architecture"
-          className="relative border-y border-white/[0.06] bg-[#0D0D14] py-20 sm:py-24"
+          className="relative scroll-mt-24 border-y border-white/[0.06] bg-[#0D0D14] py-20 sm:py-24"
         >
           <div
             aria-hidden="true"
@@ -529,7 +421,7 @@ export default function MarketingPage() {
         </section>
 
         {/* Interactive Module Showcase */}
-        <section id="modules" className="relative py-20 sm:py-24">
+        <section id="modules" className="relative scroll-mt-24 py-20 sm:py-24">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.16)_0%,transparent_70%)] blur-3xl"
@@ -558,7 +450,7 @@ export default function MarketingPage() {
         {/* Operational Workflow */}
         <section
           id="workflow"
-          className="relative border-y border-white/[0.06] bg-[#0D0D14] py-20 sm:py-24"
+          className="relative scroll-mt-24 border-y border-white/[0.06] bg-[#0D0D14] py-20 sm:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="max-w-2xl">
@@ -597,7 +489,7 @@ export default function MarketingPage() {
         </section>
 
         {/* Venues Grid */}
-        <section id="venues" className="py-20 sm:py-24">
+        <section id="venues" className="scroll-mt-24 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="mx-auto max-w-2xl text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
@@ -672,7 +564,7 @@ export default function MarketingPage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section id="faq" className="scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <Reveal className="text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
@@ -690,47 +582,77 @@ export default function MarketingPage() {
         </section>
 
         {/* Final CTA Banner */}
-        <section className="px-4 pb-24 pt-6 sm:px-6">
-          <div className="mx-auto max-w-5xl">
+        <section className="px-4 pb-24 pt-6 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl">
             <Reveal>
-              <div className="relative overflow-hidden rounded-[32px] border border-white/[0.1] bg-gradient-to-b from-[#1a0d14] via-[#120c12] to-[#0d0d14] px-6 py-16 text-center shadow-[0_32px_90px_-30px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.12)] sm:px-12 sm:py-20">
+              <div className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[#101017] px-6 py-16 text-center shadow-[0_24px_70px_-30px_rgba(0,0,0,0.85)] sm:px-12 sm:py-20">
+                {/* Subtle architectural grid inside card */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[520px] -translate-x-1/2 rounded-full bg-rose-600/25 blur-3xl"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_0%,#000_25%,transparent_100%)]"
+                />
+                {/* Restrained burgundy top sheen */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-28 left-1/2 h-56 w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.28)_0%,rgba(76,5,25,0.08)_50%,transparent_75%)] blur-3xl"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/60 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/50 to-transparent"
                 />
 
-                <div className="relative">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
+                <div className="relative mx-auto max-w-2xl">
+                  <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
+                    <span aria-hidden="true" className="h-px w-5 bg-rose-500/60" />
                     Launch With Weblyfy
+                    <span aria-hidden="true" className="h-px w-5 bg-rose-500/60" />
                   </p>
-                  <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
-                    Ready to unify your restaurant or hotel group?
+
+                  <h2 className="mt-5 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#F4F4F6] sm:text-[42px]">
+                    Ready to unify your
+                    <br />
+                    restaurant or{" "}
+                    <span className="text-[#F43F5E]">hotel group?</span>
                   </h2>
+
                   <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
-                    Create your Weblyfy workspace in minutes with role-based
-                    access and multi-outlet governance built in.
+                    Create your workspace in minutes with role-based access and
+                    multi-outlet governance built in from day one.
                   </p>
-                  <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+
+                  <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                     <Link
                       href="/register"
-                      className="group inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-b from-[#f43f5e] via-[#e62e4d] to-[#9f1239] px-8 text-sm font-semibold text-white shadow-[0_12px_36px_-8px_rgba(230,46,77,0.7),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_-8px_rgba(230,46,77,0.85)]"
+                      className="group inline-flex h-11 items-center gap-2 rounded-lg bg-[#E62E4D] px-7 text-sm font-medium text-white transition-colors hover:bg-[#d42643] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/70"
                     >
                       <span>Create workspace</span>
                       <ArrowRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </Link>
                     <Link
                       href="/login"
-                      className="inline-flex h-12 items-center rounded-full border border-white/[0.14] bg-white/[0.04] px-7 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.09] hover:text-white"
+                      className="inline-flex h-11 items-center rounded-lg border border-white/[0.14] bg-white/[0.02] px-6 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60"
                     >
                       Sign in
                     </Link>
+                  </div>
+
+                  {/* Subtle bottom trust strip */}
+                  <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/[0.07] pt-6 text-xs text-zinc-400">
+                    <span className="inline-flex items-center gap-1.5">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                      Multi-outlet ready
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <ShieldCheck className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                      PostgreSQL RLS security
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                      Setup in minutes
+                    </span>
                   </div>
                 </div>
               </div>

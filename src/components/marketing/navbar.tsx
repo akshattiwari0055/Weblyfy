@@ -4,62 +4,59 @@ import * as React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  CircleHelp,
-  Layers,
+  BookOpen,
+  CreditCard,
   LayoutGrid,
   LogIn,
   Store,
-  Workflow,
 } from "lucide-react";
-import { WeblyfyLogo } from "@/components/branding/weblyfy-logo";
+import { WeblyfyMark } from "@/components/branding/weblyfy-logo";
 import { MobileNav } from "@/components/marketing/mobile-nav";
 import { cn } from "@/lib/utils/cn";
 
 export const MARKETING_NAV_LINKS = [
   {
-    id: "architecture",
-    href: "#architecture",
-    label: "Architecture",
-    description: "Multi-tenant & RLS foundation",
-    icon: Layers,
-  },
-  {
     id: "modules",
     href: "#modules",
-    label: "Modules",
-    description: "KOT, POS billing & tables",
+    label: "Product",
+    description: "KOT, POS billing & live tables",
     icon: LayoutGrid,
-  },
-  {
-    id: "workflow",
-    href: "#workflow",
-    label: "Workflow",
-    description: "Onboarding to live service",
-    icon: Workflow,
   },
   {
     id: "venues",
     href: "#venues",
-    label: "Venues",
+    label: "Solutions",
     description: "Hotels, dining & cafes",
     icon: Store,
   },
   {
+    id: "workflow",
+    href: "#workflow",
+    label: "Pricing",
+    description: "Rollout & commercial setup",
+    icon: CreditCard,
+  },
+  {
     id: "faq",
     href: "#faq",
-    label: "FAQ",
-    description: "Security & platform answers",
-    icon: CircleHelp,
+    label: "Resources",
+    description: "Security & architecture FAQ",
+    icon: BookOpen,
   },
 ] as const;
 
 export function MarketingNavbar() {
   const [scrolled, setScrolled] = React.useState(false);
-  const [activeId, setActiveId] = React.useState<string>("architecture");
+  const [activeId, setActiveId] = React.useState<string>("modules");
 
   React.useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        if (!prev && y > 40) return true;
+        if (prev && y < 16) return false;
+        return prev;
+      });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -92,29 +89,27 @@ export function MarketingNavbar() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-300",
-        scrolled ? "px-3 pt-2.5 sm:px-6" : "px-0 pt-0"
-      )}
-    >
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-2.5 sm:px-6 pointer-events-none">
       <div
         className={cn(
-          "mx-auto flex items-center justify-between gap-3 transition-all duration-300",
+          "pointer-events-auto mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-2xl border px-4 transition-[background-color,border-color,box-shadow,max-width] duration-300 ease-out sm:px-5",
           scrolled
-            ? "h-14 max-w-6xl rounded-2xl border border-white/[0.11] bg-[#101017]/80 px-3 shadow-[0_18px_48px_-14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-xl sm:px-4"
-            : "h-[72px] max-w-7xl border-b border-white/[0.06] bg-[#0B0B10]/70 px-4 backdrop-blur-xl sm:px-6"
+            ? "max-w-6xl border-white/[0.12] bg-[#101017]/85 shadow-[0_18px_48px_-14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
+            : "border-white/[0.06] bg-[#0B0B10]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-lg"
         )}
       >
-        {/* Brand */}
+        {/* Brand: Malabar Hospitality Group */}
         <Link
           href="/"
-          className="group shrink-0 rounded-xl px-1 py-1 transition-transform duration-200 hover:scale-[1.015] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60"
+          className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60"
         >
-          <WeblyfyLogo size={scrolled ? "sm" : "md"} inverted />
+          <WeblyfyMark className="h-8 w-8 rounded-[9px]" />
+          <span className="text-[15px] font-bold tracking-[-0.025em] text-[#F4F4F6] whitespace-nowrap">
+            Malabar Hospitality Group
+          </span>
         </Link>
 
-        {/* Center Floating Icon Nav Pill */}
+        {/* Center Floating Glass Icon Nav Pill */}
         <nav
           aria-label="Primary"
           className="hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-md lg:flex"
@@ -149,7 +144,7 @@ export function MarketingNavbar() {
           })}
         </nav>
 
-        {/* Compact Tablet Nav (md to lg) */}
+        {/* Compact Tablet Icon Dock (md to lg) */}
         <nav
           aria-label="Primary tablet"
           className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 md:flex lg:hidden"
@@ -181,18 +176,17 @@ export function MarketingNavbar() {
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/login"
-            className="hidden h-9 items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 text-[13px] font-medium text-zinc-200 whitespace-nowrap transition-all duration-200 hover:border-white/20 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60 sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 text-[13px] font-medium text-zinc-200 whitespace-nowrap transition-all duration-200 hover:border-white/20 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60 sm:inline-flex"
           >
             <LogIn className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
-            <span>Sign in</span>
+            <span>Sign In</span>
           </Link>
 
           <Link
             href="/register"
-            className="group inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-b from-[#f43f5e] via-[#e62e4d] to-[#9f1239] px-4 text-[13px] font-semibold text-white whitespace-nowrap shadow-[0_6px_22px_-4px_rgba(230,46,77,0.58),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-4px_rgba(230,46,77,0.72),inset_0_1px_0_rgba(255,255,255,0.34)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/70 sm:px-5"
+            className="group hidden h-9 items-center gap-1.5 rounded-full bg-gradient-to-b from-[#f43f5e] via-[#e62e4d] to-[#9f1239] px-4 text-[13px] font-semibold text-white whitespace-nowrap shadow-[0_6px_22px_-4px_rgba(230,46,77,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-4px_rgba(230,46,77,0.7),inset_0_1px_0_rgba(255,255,255,0.34)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/70 sm:inline-flex sm:px-5"
           >
-            <span className="hidden sm:inline">Create workspace</span>
-            <span className="sm:hidden">Get started</span>
+            <span>Start Workspace</span>
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
               aria-hidden="true"

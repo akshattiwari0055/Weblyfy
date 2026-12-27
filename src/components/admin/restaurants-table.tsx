@@ -23,8 +23,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
-import type { AdminOrganisationRow } from "@/services/admin-service";
 import { updateOrganisationStatusAction } from "@/services/admin-actions";
+import type { AdminOrganisationRow } from "@/services/admin-service";
 
 interface RestaurantsTableProps {
   organisations: AdminOrganisationRow[];
@@ -99,11 +99,10 @@ export function RestaurantsTable({
 
   return (
     <div className="space-y-4">
-      {/* Filters */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#263244] bg-[#111827] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-sm">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <input
@@ -114,7 +113,7 @@ export function RestaurantsTable({
               setPage(1);
             }}
             placeholder="Search by restaurant or owner..."
-            className="h-9 w-full rounded-lg border border-[#263244] bg-[#0B0F19] pl-9 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#60A5FA] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
           />
         </div>
 
@@ -126,7 +125,7 @@ export function RestaurantsTable({
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-[#263244] bg-[#0B0F19] px-3 text-xs text-[#F8FAFC] focus:border-[#60A5FA] focus:outline-none"
+            className="h-9 rounded-lg border border-border bg-background px-3 text-xs text-foreground focus:border-accent focus:outline-none"
           >
             <option value="all">All Approval Statuses</option>
             <option value="approved">Approved</option>
@@ -142,7 +141,7 @@ export function RestaurantsTable({
               setSubFilter(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-[#263244] bg-[#0B0F19] px-3 text-xs text-[#F8FAFC] focus:border-[#60A5FA] focus:outline-none"
+            className="h-9 rounded-lg border border-border bg-background px-3 text-xs text-foreground focus:border-accent focus:outline-none"
           >
             <option value="all">All Subscriptions</option>
             <option value="Active">Active</option>
@@ -151,19 +150,17 @@ export function RestaurantsTable({
         </div>
       </div>
 
-      {/* Table */}
       {filtered.length === 0 ? (
         <EmptyState
           icon={Building2}
           title="No matching restaurants found"
           description="Try clearing your search or status filters."
-          className="border-[#263244] bg-[#111827] text-[#F8FAFC]"
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#263244] bg-[#111827]">
+        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#263244] bg-[#182131] text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+              <thead className="border-b border-border bg-muted/50 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Restaurant</th>
                   <th className="px-4 py-3">Type</th>
@@ -175,33 +172,30 @@ export function RestaurantsTable({
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#263244]">
+              <tbody className="divide-y divide-border">
                 {paginated.map((org) => (
-                  <tr
-                    key={org.id}
-                    className="transition-colors hover:bg-[#182131]/50"
-                  >
-                    <td className="px-4 py-3.5 font-medium text-[#F8FAFC]">
+                  <tr key={org.id} className="transition-colors hover:bg-muted/40">
+                    <td className="px-4 py-3.5 font-medium text-foreground">
                       <div>{org.name}</div>
-                      <div className="font-mono text-[11px] text-[#94A3B8]">
+                      <div className="font-mono text-[11px] text-muted-foreground">
                         /{org.slug}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-[#94A3B8]">
+                    <td className="px-4 py-3.5 text-muted-foreground">
                       {org.organisation_type === "hotel"
                         ? "Hotel Group"
                         : "Restaurant"}
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="text-[#F8FAFC]">{org.ownerName}</div>
-                      <div className="text-[11px] text-[#94A3B8]">
+                      <div className="text-foreground">{org.ownerName}</div>
+                      <div className="text-[11px] text-muted-foreground">
                         {org.ownerEmail}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-[#F8FAFC]">
+                    <td className="px-4 py-3.5 font-mono text-foreground">
                       {org.outletCount}
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
+                    <td className="px-4 py-3.5 font-mono text-muted-foreground">
                       {new Date(org.created_at).toLocaleDateString("en-IN")}
                     </td>
                     <td className="px-4 py-3.5">
@@ -235,7 +229,7 @@ export function RestaurantsTable({
                           variant="ghost"
                           size="sm"
                           onClick={() => setSelectedOrg(org)}
-                          className="h-8 px-2.5 text-xs text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]"
+                          className="h-8 px-2.5 text-xs"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           Details
@@ -253,7 +247,7 @@ export function RestaurantsTable({
                                   : "approved",
                             })
                           }
-                          className="h-8 px-2.5 text-xs text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]"
+                          className="h-8 px-2.5 text-xs"
                         >
                           <Power className="h-3.5 w-3.5" />
                           {org.status === "approved" ? "Suspend" : "Activate"}
@@ -266,8 +260,7 @@ export function RestaurantsTable({
             </table>
           </div>
 
-          {/* Pagination */}
-          <div className="flex items-center justify-between border-t border-[#263244] px-4 py-3 text-xs text-[#94A3B8]">
+          <div className="flex items-center justify-between border-t border-border px-4 py-3 text-xs text-muted-foreground">
             <span>
               Showing {(currentPage - 1) * PAGE_SIZE + 1}–
               {Math.min(currentPage * PAGE_SIZE, filtered.length)} of{" "}
@@ -280,7 +273,7 @@ export function RestaurantsTable({
                 size="sm"
                 disabled={currentPage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="h-8 border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
+                className="h-8"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 Prev
@@ -291,7 +284,7 @@ export function RestaurantsTable({
                 size="sm"
                 disabled={currentPage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="h-8 border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
+                className="h-8"
               >
                 Next
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -301,32 +294,33 @@ export function RestaurantsTable({
         </div>
       )}
 
-      {/* Details & Outlets Dialog */}
       <Dialog
         open={Boolean(selectedOrg)}
         onOpenChange={(open) => !open && setSelectedOrg(null)}
       >
-        <DialogContent className="border-[#263244] bg-[#111827] text-[#F8FAFC] max-w-xl">
+        <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>{selectedOrg?.name}</DialogTitle>
-            <DialogDescription className="text-[#94A3B8]">
+            <DialogDescription>
               Organisation details and associated restaurant outlets.
             </DialogDescription>
           </DialogHeader>
 
           {selectedOrg && (
             <div className="space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#263244] bg-[#182131] p-4">
+              <div className="grid grid-cols-2 gap-3 rounded-lg border border-border bg-muted/40 p-4">
                 <div>
-                  <p className="text-[#94A3B8]">Owner</p>
-                  <p className="mt-1 font-medium text-[#F8FAFC]">
+                  <p className="text-muted-foreground">Owner</p>
+                  <p className="mt-1 font-medium text-foreground">
                     {selectedOrg.ownerName}
                   </p>
-                  <p className="text-[#94A3B8]">{selectedOrg.ownerEmail}</p>
+                  <p className="text-muted-foreground">
+                    {selectedOrg.ownerEmail}
+                  </p>
                 </div>
                 <div>
-                  <p className="text-[#94A3B8]">Status &amp; Type</p>
-                  <p className="mt-1 font-medium text-[#F8FAFC]">
+                  <p className="text-muted-foreground">Status &amp; Type</p>
+                  <p className="mt-1 font-medium text-foreground">
                     {selectedOrg.organisation_type === "hotel"
                       ? "Hotel Group"
                       : "Independent Restaurant"}
@@ -338,12 +332,12 @@ export function RestaurantsTable({
               </div>
 
               <div>
-                <h4 className="mb-2 flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
-                  <Store className="h-3.5 w-3.5 text-[#60A5FA]" />
+                <h4 className="mb-2 flex items-center gap-1.5 font-semibold text-foreground">
+                  <Store className="h-3.5 w-3.5 text-accent" />
                   Associated Outlets ({selectedOrg.outlets.length})
                 </h4>
                 {selectedOrg.outlets.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-[#263244] p-4 text-center text-[#94A3B8]">
+                  <p className="rounded-lg border border-dashed border-border p-4 text-center text-muted-foreground">
                     No outlets created under this organisation yet.
                   </p>
                 ) : (
@@ -351,13 +345,13 @@ export function RestaurantsTable({
                     {selectedOrg.outlets.map((outlet) => (
                       <div
                         key={outlet.id}
-                        className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#0B0F19] px-3 py-2"
+                        className="flex items-center justify-between rounded-lg border border-border bg-muted/30 px-3 py-2"
                       >
                         <div>
-                          <p className="font-medium text-[#F8FAFC]">
+                          <p className="font-medium text-foreground">
                             {outlet.name}
                           </p>
-                          <p className="text-[11px] text-[#94A3B8]">
+                          <p className="text-[11px] text-muted-foreground">
                             {[outlet.city, outlet.state, outlet.country]
                               .filter(Boolean)
                               .join(", ") || outlet.timezone}
@@ -374,19 +368,18 @@ export function RestaurantsTable({
         </DialogContent>
       </Dialog>
 
-      {/* Confirmation Dialog */}
       <Dialog
         open={Boolean(confirmTarget)}
         onOpenChange={(open) => !open && setConfirmTarget(null)}
       >
-        <DialogContent className="border-[#263244] bg-[#111827] text-[#F8FAFC]">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>
               {confirmTarget?.nextStatus === "suspended"
                 ? "Suspend Organisation"
                 : "Activate Organisation"}
             </DialogTitle>
-            <DialogDescription className="text-[#94A3B8]">
+            <DialogDescription>
               {confirmTarget?.nextStatus === "suspended"
                 ? `Suspending ${confirmTarget.org.name} will restrict their operational dashboard access and log this action in the audit trail.`
                 : `Activating ${confirmTarget?.org.name} will restore their approved workspace access.`}
@@ -397,7 +390,6 @@ export function RestaurantsTable({
               type="button"
               variant="outline"
               onClick={() => setConfirmTarget(null)}
-              className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
             >
               Cancel
             </Button>

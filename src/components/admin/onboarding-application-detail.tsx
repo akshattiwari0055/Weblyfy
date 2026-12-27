@@ -96,17 +96,17 @@ export function OnboardingApplicationDetail({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#263244] pb-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
         <div>
           <Link
             href="/admin/applications"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Applications
           </Link>
           <div className="mt-2 flex items-center gap-3">
-            <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               {app.display_name || app.legal_business_name}
             </h1>
             <Badge
@@ -121,53 +121,51 @@ export function OnboardingApplicationDetail({
               {ONBOARDING_STATUS_META[app.status].label}
             </Badge>
           </div>
-          <p className="mt-1 text-xs text-[#94A3B8]">
+          <p className="mt-1 text-xs text-muted-foreground">
             Application ID: <span className="font-mono">{app.id}</span>
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left Details */}
         <div className="space-y-6 lg:col-span-7">
-          {/* Business & Owner */}
-          <div className="rounded-xl border border-[#263244] bg-[#111827] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs space-y-4">
+            <h2 className="text-sm font-semibold text-foreground">
               Business &amp; Owner Profile
             </h2>
             <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
               <div>
-                <p className="text-[#94A3B8]">Legal Business Name</p>
-                <p className="mt-0.5 font-medium text-[#F8FAFC]">
+                <p className="text-muted-foreground">Legal Business Name</p>
+                <p className="mt-0.5 font-medium text-foreground">
                   {app.legal_business_name}
                 </p>
               </div>
               <div>
-                <p className="text-[#94A3B8]">Business Type</p>
-                <p className="mt-0.5 font-medium text-[#F8FAFC]">
+                <p className="text-muted-foreground">Business Type</p>
+                <p className="mt-0.5 font-medium text-foreground">
                   {BUSINESS_TYPE_OPTIONS.find(
                     (b) => b.value === app.business_type
                   )?.label ?? app.business_type}
                 </p>
               </div>
               <div>
-                <p className="text-[#94A3B8]">Business Contact</p>
-                <p className="mt-0.5 font-medium text-[#F8FAFC]">
+                <p className="text-muted-foreground">Business Contact</p>
+                <p className="mt-0.5 font-medium text-foreground">
                   {app.business_email} · {app.business_phone}
                 </p>
               </div>
               <div>
-                <p className="text-[#94A3B8]">Owner</p>
-                <p className="mt-0.5 font-medium text-[#F8FAFC]">
+                <p className="text-muted-foreground">Owner</p>
+                <p className="mt-0.5 font-medium text-foreground">
                   {app.owner_full_name} ({app.owner_designation})
                 </p>
-                <p className="text-[#94A3B8]">
+                <p className="text-muted-foreground">
                   {app.owner_email} · {app.owner_phone}
                 </p>
               </div>
               <div className="sm:col-span-2">
-                <p className="text-[#94A3B8]">Registered Address</p>
-                <p className="mt-0.5 font-medium text-[#F8FAFC]">
+                <p className="text-muted-foreground">Registered Address</p>
+                <p className="mt-0.5 font-medium text-foreground">
                   {app.full_address}, {app.city}, {app.state}, {app.country} —{" "}
                   {app.postal_code}
                 </p>
@@ -175,23 +173,22 @@ export function OnboardingApplicationDetail({
             </div>
           </div>
 
-          {/* Outlets */}
-          <div className="rounded-xl border border-[#263244] bg-[#111827] p-5 space-y-3">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
-              <Store className="h-4 w-4 text-[#60A5FA]" />
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs space-y-3">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Store className="h-4 w-4 text-accent" />
               Registered Outlets ({outlets.length})
             </h2>
             <div className="space-y-2">
               {outlets.map((o) => (
                 <div
                   key={o.id}
-                  className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#182131]/60 px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs"
                 >
                   <div>
-                    <p className="font-medium text-[#F8FAFC]">
+                    <p className="font-medium text-foreground">
                       {o.outlet_name}
                     </p>
-                    <p className="text-[#94A3B8]">
+                    <p className="text-muted-foreground">
                       {o.outlet_type} · {o.address}, {o.city}
                     </p>
                   </div>
@@ -203,14 +200,13 @@ export function OnboardingApplicationDetail({
             </div>
           </div>
 
-          {/* Documents */}
-          <div className="rounded-xl border border-[#263244] bg-[#111827] p-5 space-y-3">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
-              <FileText className="h-4 w-4 text-[#60A5FA]" />
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs space-y-3">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <FileText className="h-4 w-4 text-accent" />
               Verification Documents ({documents.length})
             </h2>
             {documents.length === 0 ? (
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-muted-foreground">
                 No documents uploaded by the applicant.
               </p>
             ) : (
@@ -218,13 +214,13 @@ export function OnboardingApplicationDetail({
                 {documents.map((doc) => (
                   <div
                     key={doc.id}
-                    className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#182131]/60 px-3.5 py-2.5 text-xs"
+                    className="flex items-center justify-between rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs"
                   >
                     <div>
-                      <p className="font-medium text-[#F8FAFC]">
+                      <p className="font-medium text-foreground">
                         {doc.file_name}
                       </p>
-                      <p className="text-[11px] text-[#94A3B8]">
+                      <p className="text-[11px] text-muted-foreground">
                         {doc.document_type.replace("_", " ")} ·{" "}
                         {Math.round(doc.file_size_bytes / 1024)} KB
                       </p>
@@ -235,7 +231,7 @@ export function OnboardingApplicationDetail({
                       size="sm"
                       loading={openingDocId === doc.id}
                       onClick={() => void handleViewDocument(doc.id)}
-                      className="h-8 border-[#263244] bg-[#0B0F19] text-xs text-[#F8FAFC]"
+                      className="h-8 text-xs"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       Signed View
@@ -247,24 +243,21 @@ export function OnboardingApplicationDetail({
           </div>
         </div>
 
-        {/* Right Review Panel & History */}
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-xl border border-[#263244] bg-[#111827] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs space-y-4">
+            <h2 className="text-sm font-semibold text-foreground">
               Verification Decision
             </h2>
 
             {app.applicant_response && (
-              <div className="rounded-lg border border-[#60A5FA]/30 bg-[#60A5FA]/10 p-3 text-xs">
-                <p className="font-semibold text-[#60A5FA]">
-                  Applicant Response
-                </p>
-                <p className="mt-1 text-[#F8FAFC]">{app.applicant_response}</p>
+              <div className="rounded-lg border border-accent/25 bg-accent-subtle p-3 text-xs">
+                <p className="font-semibold text-accent">Applicant Response</p>
+                <p className="mt-1 text-foreground">{app.applicant_response}</p>
               </div>
             )}
 
             <div className="space-y-1.5">
-              <Label htmlFor="reviewNote" className="text-xs text-[#F8FAFC]">
+              <Label htmlFor="reviewNote" className="text-xs">
                 Review Notes / Info Request / Rejection Reason
               </Label>
               <textarea
@@ -273,7 +266,7 @@ export function OnboardingApplicationDetail({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Enter internal notes, information request details, or rejection reason..."
-                className="w-full rounded-lg border border-[#263244] bg-[#0B0F19] p-3 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#60A5FA] focus:outline-none"
+                className="w-full rounded-lg border border-input bg-background p-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
               />
             </div>
 
@@ -285,7 +278,6 @@ export function OnboardingApplicationDetail({
                   size="sm"
                   loading={isSubmitting}
                   onClick={() => void handleReview("under_review")}
-                  className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
                 >
                   <Clock className="h-3.5 w-3.5" />
                   Mark Under Review
@@ -295,7 +287,7 @@ export function OnboardingApplicationDetail({
                   variant="outline"
                   size="sm"
                   onClick={() => setConfirmAction("more_info_required")}
-                  className="border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20"
+                  className="border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
                 >
                   <AlertCircle className="h-3.5 w-3.5" />
                   Request Info
@@ -320,14 +312,14 @@ export function OnboardingApplicationDetail({
                 </Button>
               </div>
             ) : (
-              <p className="rounded-lg border border-[#263244] bg-[#0B0F19] p-3 text-xs text-[#94A3B8]">
+              <p className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
                 This application is currently{" "}
-                <strong className="text-[#F8FAFC]">{app.status}</strong>.
+                <strong className="text-foreground">{app.status}</strong>.
                 {app.organisation_id && (
                   <>
                     {" "}
                     Provisioned Organisation ID:{" "}
-                    <span className="font-mono text-[#60A5FA]">
+                    <span className="font-mono text-accent">
                       {app.organisation_id}
                     </span>
                   </>
@@ -336,25 +328,27 @@ export function OnboardingApplicationDetail({
             )}
           </div>
 
-          <div className="rounded-xl border border-[#263244] bg-[#111827] p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs space-y-3">
+            <h2 className="text-sm font-semibold text-foreground">
               Audit &amp; Review History
             </h2>
             <div className="space-y-2.5">
               {history.map((h) => (
                 <div
                   key={h.id}
-                  className="rounded-lg border border-[#263244] bg-[#182131]/60 p-3 text-xs"
+                  className="rounded-lg border border-border bg-muted/40 p-3 text-xs"
                 >
                   <div className="flex items-center justify-between">
                     <Badge variant="secondary">
                       {h.to_status.replace("_", " ")}
                     </Badge>
-                    <span className="font-mono text-[11px] text-[#94A3B8]">
+                    <span className="font-mono text-[11px] text-muted-foreground">
                       {new Date(h.created_at).toLocaleString("en-IN")}
                     </span>
                   </div>
-                  {h.note && <p className="mt-1.5 text-[#94A3B8]">{h.note}</p>}
+                  {h.note && (
+                    <p className="mt-1.5 text-muted-foreground">{h.note}</p>
+                  )}
                 </div>
               ))}
             </div>
@@ -362,12 +356,11 @@ export function OnboardingApplicationDetail({
         </div>
       </div>
 
-      {/* Confirmation Dialog */}
       <Dialog
         open={Boolean(confirmAction)}
         onOpenChange={(open) => !open && setConfirmAction(null)}
       >
-        <DialogContent className="border-[#263244] bg-[#111827] text-[#F8FAFC]">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>
               {confirmAction === "approved"
@@ -376,7 +369,7 @@ export function OnboardingApplicationDetail({
                 ? "Confirm Application Rejection"
                 : "Request Additional Information"}
             </DialogTitle>
-            <DialogDescription className="text-[#94A3B8]">
+            <DialogDescription>
               {confirmAction === "approved"
                 ? `Approving ${app.display_name || app.legal_business_name} will atomically: (1) create an approved organisation, (2) assign ${app.owner_email} as organisation owner, (3) provision all ${outlets.length} registered outlet(s), (4) record an audit log entry, and (5) notify the applicant.`
                 : confirmAction === "rejected"
@@ -389,7 +382,6 @@ export function OnboardingApplicationDetail({
               type="button"
               variant="outline"
               onClick={() => setConfirmAction(null)}
-              className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
             >
               Cancel
             </Button>

@@ -19,10 +19,10 @@ export default async function AdminRestaurantsPage({
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           Restaurant &amp; Hotel Organisations
         </h1>
-        <p className="mt-1 text-sm text-[#94A3B8]">
+        <p className="mt-1 text-sm text-muted-foreground">
           Manage registered hospitality organisations, approval states, and
           linked outlets.
         </p>

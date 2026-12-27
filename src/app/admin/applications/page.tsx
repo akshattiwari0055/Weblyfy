@@ -12,10 +12,10 @@ export default async function AdminApplicationsPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           Restaurant Applications
         </h1>
-        <p className="mt-1 text-sm text-[#94A3B8]">
+        <p className="mt-1 text-sm text-muted-foreground">
           Review submitted restaurant &amp; hotel onboarding applications,
           inspect private verification documents, and approve workspaces.
         </p>

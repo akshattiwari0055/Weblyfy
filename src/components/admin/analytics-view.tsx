@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import { BarChartCard, DistributionCard } from "@/components/admin/admin-charts";
-import { cn } from "@/lib/utils/cn";
 import {
   DEMO_ANALYTICS_SERIES,
   DEMO_SUBSCRIPTIONS,
 } from "@/constants/admin-demo";
+import { cn } from "@/lib/utils/cn";
 
 type RangeKey = keyof typeof DEMO_ANALYTICS_SERIES;
 
@@ -31,24 +31,23 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
 
   return (
     <div className="space-y-6">
-      {/* Date Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#263244] bg-[#111827] p-4">
-        <div className="flex flex-wrap items-center gap-4 text-xs text-[#94A3B8]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
           <span>
             Live Restaurants:{" "}
-            <strong className="font-mono text-[#F8FAFC]">
+            <strong className="font-mono text-foreground">
               {liveCounts.restaurants}
             </strong>
           </span>
           <span>
             Live Outlets:{" "}
-            <strong className="font-mono text-[#F8FAFC]">
+            <strong className="font-mono text-foreground">
               {liveCounts.outlets}
             </strong>
           </span>
           <span>
             Live Users:{" "}
-            <strong className="font-mono text-[#F8FAFC]">
+            <strong className="font-mono text-foreground">
               {liveCounts.users}
             </strong>
           </span>
@@ -63,8 +62,8 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
               className={cn(
                 "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                 range === r.id
-                  ? "border-[#60A5FA] bg-[#60A5FA]/15 text-[#60A5FA]"
-                  : "border-[#263244] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]"
+                  ? "border-accent bg-accent-subtle text-accent"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
               )}
             >
               {r.label}
@@ -73,7 +72,6 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
         </div>
       </div>
 
-      {/* Charts */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <BarChartCard
           title="Restaurant Growth"
@@ -89,7 +87,6 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
             label: d.label,
             value: d.restaurants * 2,
           }))}
-          accentColor="#38BDF8"
         />
         <BarChartCard
           title="User Registrations"
@@ -99,7 +96,6 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
             label: d.label,
             value: d.restaurants * 4,
           }))}
-          accentColor="#818CF8"
         />
         <BarChartCard
           title="Platform Order Volume"
@@ -113,7 +109,6 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
           badge="Demo Series"
           data={series.map((d) => ({ label: d.label, value: d.revenueInr }))}
           formatValue={(v) => `₹${v.toLocaleString("en-IN")}`}
-          accentColor="#34D399"
         />
         <DistributionCard
           title="Subscription Breakdown"
@@ -125,13 +120,13 @@ export function AnalyticsView({ liveCounts }: AnalyticsViewProps) {
               count: DEMO_SUBSCRIPTIONS.filter(
                 (s) => s.plan === "Enterprise Hotel"
               ).length,
-              color: "#60A5FA",
+              color: "#E62E4D",
             },
             {
               label: "Growth",
               count: DEMO_SUBSCRIPTIONS.filter((s) => s.plan === "Growth")
                 .length,
-              color: "#34D399",
+              color: "#16A34A",
             },
             {
               label: "Starter",

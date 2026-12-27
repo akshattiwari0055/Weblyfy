@@ -12,10 +12,10 @@ export default async function AdminAnalyticsPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           Platform Analytics
         </h1>
-        <p className="mt-1 text-sm text-[#94A3B8]">
+        <p className="mt-1 text-sm text-muted-foreground">
           Growth velocity, order volume, and revenue trends across Weblyfy.
         </p>
       </div>

@@ -14,10 +14,10 @@ export default async function AdminOutletsPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           Platform Outlets
         </h1>
-        <p className="mt-1 text-sm text-[#94A3B8]">
+        <p className="mt-1 text-sm text-muted-foreground">
           All restaurant outlets across independent venues and hotel groups.
         </p>
       </div>
@@ -27,13 +27,12 @@ export default async function AdminOutletsPage() {
           icon={Store}
           title="No outlets registered yet"
           description="Outlets created by approved organisations will appear here."
-          className="border-[#263244] bg-[#111827] text-[#F8FAFC]"
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#263244] bg-[#111827]">
+        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#263244] bg-[#182131] text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+              <thead className="border-b border-border bg-muted/50 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Outlet</th>
                   <th className="px-4 py-3">Organisation</th>
@@ -42,23 +41,23 @@ export default async function AdminOutletsPage() {
                   <th className="px-4 py-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#263244]">
+              <tbody className="divide-y divide-border">
                 {outlets.map((o) => (
-                  <tr key={o.id} className="hover:bg-[#182131]/50">
-                    <td className="px-4 py-3.5 font-medium text-[#F8FAFC]">
+                  <tr key={o.id} className="hover:bg-muted/40">
+                    <td className="px-4 py-3.5 font-medium text-foreground">
                       <div>{o.name}</div>
-                      <div className="font-mono text-[11px] text-[#94A3B8]">
+                      <div className="font-mono text-[11px] text-muted-foreground">
                         /{o.slug}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-[#F8FAFC]">
+                    <td className="px-4 py-3.5 text-foreground">
                       {o.organisation?.name ?? "Unknown"}
                     </td>
-                    <td className="px-4 py-3.5 text-[#94A3B8]">
+                    <td className="px-4 py-3.5 text-muted-foreground">
                       {[o.city, o.state, o.country].filter(Boolean).join(", ") ||
                         "—"}
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
+                    <td className="px-4 py-3.5 font-mono text-muted-foreground">
                       {o.timezone}
                     </td>
                     <td className="px-4 py-3.5">

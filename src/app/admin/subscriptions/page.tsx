@@ -33,23 +33,22 @@ export default function AdminSubscriptionsPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           Subscriptions &amp; Billing
         </h1>
-        <p className="mt-1 text-sm text-[#94A3B8]">
+        <p className="mt-1 text-sm text-muted-foreground">
           Monitor SaaS plan distribution and recurring revenue across
           organisations.
         </p>
       </div>
 
-      {/* Explicit Demo Notice */}
-      <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
-        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+      <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-800 dark:text-amber-200">
+        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
         <div>
           <p className="font-semibold">
             Demo Billing Preview — Payment Gateway Integration Pending
           </p>
-          <p className="mt-0.5 text-amber-200/80">
+          <p className="mt-0.5 opacity-90">
             Subscription records below are clearly labelled demo data. Live
             billing requires Stripe/Razorpay webhook tables and{" "}
             <code className="font-mono">organisation_subscriptions</code>{" "}
@@ -58,29 +57,27 @@ export default function AdminSubscriptionsPage() {
         </div>
       </div>
 
-      {/* KPI Row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {summary.map((item) => (
           <div
             key={item.label}
-            className="rounded-xl border border-[#263244] bg-[#111827] p-4"
+            className="rounded-xl border border-border bg-surface p-4 shadow-2xs"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#94A3B8]">{item.label}</span>
-              <CreditCard className="h-3.5 w-3.5 text-[#60A5FA]" />
+              <span className="text-xs text-muted-foreground">{item.label}</span>
+              <CreditCard className="h-3.5 w-3.5 text-accent" />
             </div>
-            <p className="mt-2 font-mono text-xl font-semibold text-[#F8FAFC]">
+            <p className="mt-2 font-mono text-xl font-semibold text-foreground">
               {item.value}
             </p>
           </div>
         ))}
       </div>
 
-      {/* Subscriptions Table */}
-      <div className="overflow-hidden rounded-xl border border-[#263244] bg-[#111827]">
+      <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#263244] bg-[#182131] text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <thead className="border-b border-border bg-muted/50 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th className="px-4 py-3">Organisation</th>
                 <th className="px-4 py-3">Plan</th>
@@ -90,13 +87,15 @@ export default function AdminSubscriptionsPage() {
                 <th className="px-4 py-3 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#263244]">
+            <tbody className="divide-y divide-border">
               {DEMO_SUBSCRIPTIONS.map((sub) => (
-                <tr key={sub.id} className="hover:bg-[#182131]/50">
-                  <td className="px-4 py-3.5 font-medium text-[#F8FAFC]">
+                <tr key={sub.id} className="hover:bg-muted/40">
+                  <td className="px-4 py-3.5 font-medium text-foreground">
                     {sub.organisation}
                   </td>
-                  <td className="px-4 py-3.5 text-[#94A3B8]">{sub.plan}</td>
+                  <td className="px-4 py-3.5 text-muted-foreground">
+                    {sub.plan}
+                  </td>
                   <td className="px-4 py-3.5">
                     <Badge
                       variant={
@@ -110,13 +109,13 @@ export default function AdminSubscriptionsPage() {
                       {sub.status}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
+                  <td className="px-4 py-3.5 font-mono text-muted-foreground">
                     {sub.startDate}
                   </td>
-                  <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
+                  <td className="px-4 py-3.5 font-mono text-muted-foreground">
                     {sub.renewalDate}
                   </td>
-                  <td className="px-4 py-3.5 text-right font-mono font-medium text-[#F8FAFC]">
+                  <td className="px-4 py-3.5 text-right font-mono font-medium text-foreground">
                     ₹{sub.amountInr.toLocaleString("en-IN")}
                   </td>
                 </tr>

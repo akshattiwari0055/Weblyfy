@@ -16,8 +16,8 @@ import {
 } from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ROLE_LABELS } from "@/constants/roles";
-import type { AdminUserRow } from "@/services/admin-service";
 import { updateUserAccountStatusAction } from "@/services/admin-actions";
+import type { AdminUserRow } from "@/services/admin-service";
 
 interface UsersTableProps {
   users: AdminUserRow[];
@@ -74,11 +74,10 @@ export function UsersTable({ users }: UsersTableProps) {
 
   return (
     <div className="space-y-4">
-      {/* Filters */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#263244] bg-[#111827] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-sm">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <input
@@ -86,7 +85,7 @@ export function UsersTable({ users }: UsersTableProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by user name or email..."
-            className="h-9 w-full rounded-lg border border-[#263244] bg-[#0B0F19] pl-9 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#60A5FA] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
           />
         </div>
 
@@ -94,7 +93,7 @@ export function UsersTable({ users }: UsersTableProps) {
           aria-label="Filter by role"
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
-          className="h-9 rounded-lg border border-[#263244] bg-[#0B0F19] px-3 text-xs text-[#F8FAFC] focus:border-[#60A5FA] focus:outline-none"
+          className="h-9 rounded-lg border border-border bg-background px-3 text-xs text-foreground focus:border-accent focus:outline-none"
         >
           <option value="all">All Roles</option>
           {Object.entries(ROLE_LABELS).map(([key, label]) => (
@@ -105,19 +104,17 @@ export function UsersTable({ users }: UsersTableProps) {
         </select>
       </div>
 
-      {/* Table */}
       {filtered.length === 0 ? (
         <EmptyState
           icon={Users}
           title="No matching users found"
           description="Try adjusting your search query or role filter."
-          className="border-[#263244] bg-[#111827] text-[#F8FAFC]"
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#263244] bg-[#111827]">
+        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#263244] bg-[#182131] text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+              <thead className="border-b border-border bg-muted/50 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">User</th>
                   <th className="px-4 py-3">Primary Role</th>
@@ -127,7 +124,7 @@ export function UsersTable({ users }: UsersTableProps) {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#263244]">
+              <tbody className="divide-y divide-border">
                 {filtered.map((user) => {
                   const primaryRole = user.isPlatformAdmin
                     ? "Platform Super Admin"
@@ -136,15 +133,12 @@ export function UsersTable({ users }: UsersTableProps) {
                     : "Unaffiliated";
 
                   return (
-                    <tr
-                      key={user.id}
-                      className="transition-colors hover:bg-[#182131]/50"
-                    >
+                    <tr key={user.id} className="transition-colors hover:bg-muted/40">
                       <td className="px-4 py-3.5">
-                        <div className="font-medium text-[#F8FAFC]">
+                        <div className="font-medium text-foreground">
                           {user.full_name}
                         </div>
-                        <div className="text-[11px] text-[#94A3B8]">
+                        <div className="text-[11px] text-muted-foreground">
                           {user.email}
                         </div>
                       </td>
@@ -157,7 +151,7 @@ export function UsersTable({ users }: UsersTableProps) {
                           {primaryRole}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3.5 text-[#94A3B8]">
+                      <td className="px-4 py-3.5 text-muted-foreground">
                         {user.memberships.length === 0
                           ? "None"
                           : user.memberships
@@ -175,7 +169,7 @@ export function UsersTable({ users }: UsersTableProps) {
                           {user.account_status}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
+                      <td className="px-4 py-3.5 font-mono text-muted-foreground">
                         {new Date(user.created_at).toLocaleDateString("en-IN")}
                       </td>
                       <td className="px-4 py-3.5 text-right">
@@ -185,7 +179,7 @@ export function UsersTable({ users }: UsersTableProps) {
                             variant="ghost"
                             size="sm"
                             onClick={() => setSelectedUser(user)}
-                            className="h-8 px-2.5 text-xs text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]"
+                            className="h-8 px-2.5 text-xs"
                           >
                             <Eye className="h-3.5 w-3.5" />
                             Profile
@@ -204,7 +198,7 @@ export function UsersTable({ users }: UsersTableProps) {
                                       : "active",
                                 })
                               }
-                              className="h-8 px-2.5 text-xs text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]"
+                              className="h-8 px-2.5 text-xs"
                             >
                               {user.account_status === "active" ? (
                                 <>
@@ -230,24 +224,21 @@ export function UsersTable({ users }: UsersTableProps) {
         </div>
       )}
 
-      {/* User Profile & Memberships Modal */}
       <Dialog
         open={Boolean(selectedUser)}
         onOpenChange={(open) => !open && setSelectedUser(null)}
       >
-        <DialogContent className="border-[#263244] bg-[#111827] text-[#F8FAFC] max-w-lg">
+        <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>{selectedUser?.full_name}</DialogTitle>
-            <DialogDescription className="text-[#94A3B8]">
-              {selectedUser?.email}
-            </DialogDescription>
+            <DialogDescription>{selectedUser?.email}</DialogDescription>
           </DialogHeader>
 
           {selectedUser && (
             <div className="space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#263244] bg-[#182131] p-4">
+              <div className="grid grid-cols-2 gap-3 rounded-lg border border-border bg-muted/40 p-4">
                 <div>
-                  <p className="text-[#94A3B8]">Account Status</p>
+                  <p className="text-muted-foreground">Account Status</p>
                   <Badge
                     className="mt-1"
                     variant={
@@ -260,19 +251,19 @@ export function UsersTable({ users }: UsersTableProps) {
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-[#94A3B8]">Phone</p>
-                  <p className="mt-1 font-medium text-[#F8FAFC]">
+                  <p className="text-muted-foreground">Phone</p>
+                  <p className="mt-1 font-medium text-foreground">
                     {selectedUser.phone || "Not provided"}
                   </p>
                 </div>
               </div>
 
               <div>
-                <h4 className="mb-2 font-semibold text-[#F8FAFC]">
+                <h4 className="mb-2 font-semibold text-foreground">
                   Organisation Memberships ({selectedUser.memberships.length})
                 </h4>
                 {selectedUser.memberships.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-[#263244] p-4 text-center text-[#94A3B8]">
+                  <p className="rounded-lg border border-dashed border-border p-4 text-center text-muted-foreground">
                     No organisation memberships assigned.
                   </p>
                 ) : (
@@ -280,13 +271,13 @@ export function UsersTable({ users }: UsersTableProps) {
                     {selectedUser.memberships.map((m) => (
                       <div
                         key={m.id}
-                        className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#0B0F19] px-3 py-2"
+                        className="flex items-center justify-between rounded-lg border border-border bg-muted/30 px-3 py-2"
                       >
                         <div>
-                          <p className="font-medium text-[#F8FAFC]">
+                          <p className="font-medium text-foreground">
                             {m.organisation_name}
                           </p>
-                          <p className="text-[11px] text-[#94A3B8]">
+                          <p className="text-[11px] text-muted-foreground">
                             {ROLE_LABELS[m.role]}
                           </p>
                         </div>
@@ -301,19 +292,18 @@ export function UsersTable({ users }: UsersTableProps) {
         </DialogContent>
       </Dialog>
 
-      {/* Suspend / Reactivate Confirmation */}
       <Dialog
         open={Boolean(confirmTarget)}
         onOpenChange={(open) => !open && setConfirmTarget(null)}
       >
-        <DialogContent className="border-[#263244] bg-[#111827] text-[#F8FAFC]">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>
               {confirmTarget?.nextStatus === "suspended"
                 ? "Suspend User Account"
                 : "Reactivate User Account"}
             </DialogTitle>
-            <DialogDescription className="text-[#94A3B8]">
+            <DialogDescription>
               {confirmTarget?.nextStatus === "suspended"
                 ? `Suspending ${confirmTarget.user.email} updates their account_status to suspended and logs the action.`
                 : `Reactivating ${confirmTarget?.user.email} restores their active account status.`}
@@ -324,7 +314,6 @@ export function UsersTable({ users }: UsersTableProps) {
               type="button"
               variant="outline"
               onClick={() => setConfirmTarget(null)}
-              className="border-[#263244] bg-[#0B0F19] text-[#F8FAFC]"
             >
               Cancel
             </Button>

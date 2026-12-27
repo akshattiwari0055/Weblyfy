@@ -83,18 +83,18 @@ export default async function AdminOverviewPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-8">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#263244] pb-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC] sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Platform Overview
           </h1>
-          <p className="mt-1 text-sm text-[#94A3B8]">
+          <p className="mt-1 text-sm text-muted-foreground">
             Monitor and manage your Weblyfy ecosystem.
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#263244] bg-[#111827] px-3 py-1">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
             Live DB + Demo Billing Preview
           </span>
         </div>
@@ -107,27 +107,27 @@ export default async function AdminOverviewPage() {
           return (
             <div
               key={kpi.label}
-              className="rounded-xl border border-[#263244] bg-[#111827] p-5 transition-colors hover:border-[#60A5FA]/40"
+              className="rounded-xl border border-border bg-surface p-5 shadow-2xs transition-colors hover:border-accent/40"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#94A3B8]">
+                <span className="text-xs font-medium text-muted-foreground">
                   {kpi.label}
                 </span>
                 <div className="flex items-center gap-2">
                   {kpi.isDemo && (
-                    <span className="rounded bg-[#182131] px-1.5 py-0.5 text-[10px] font-medium text-[#94A3B8]">
+                    <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                       Demo
                     </span>
                   )}
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#60A5FA]/10 text-[#60A5FA]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-subtle text-accent">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
                 </div>
               </div>
-              <p className="mt-3 font-mono text-2xl font-semibold text-[#F8FAFC]">
+              <p className="mt-3 font-mono text-2xl font-semibold text-foreground">
                 {kpi.value}
               </p>
-              <p className="mt-1 text-xs text-[#94A3B8]">{kpi.subtext}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{kpi.subtext}</p>
             </div>
           );
         })}
@@ -169,7 +169,7 @@ export default async function AdminOverviewPage() {
               label: "Active Plans",
               count: DEMO_SUBSCRIPTIONS.filter((s) => s.status === "Active")
                 .length,
-              color: "#60A5FA",
+              color: "#E62E4D",
             },
             {
               label: "Trial Plans",
@@ -181,7 +181,7 @@ export default async function AdminOverviewPage() {
               label: "Expired",
               count: DEMO_SUBSCRIPTIONS.filter((s) => s.status === "Expired")
                 .length,
-              color: "#EF4444",
+              color: "#94A3B8",
             },
           ]}
         />
@@ -190,32 +190,32 @@ export default async function AdminOverviewPage() {
       {/* Operational Lists */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Recent Registrations */}
-        <div className="rounded-xl border border-[#263244] bg-[#111827] p-5">
-          <div className="flex items-center justify-between border-b border-[#263244] pb-3.5">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">
+        <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs">
+          <div className="flex items-center justify-between border-b border-border pb-3.5">
+            <h2 className="text-sm font-semibold text-foreground">
               Recent Restaurant Registrations
             </h2>
             <Link
               href="/admin/restaurants"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#60A5FA] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
             >
               View all <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="mt-3 space-y-2.5">
             {!data || data.recentOrganisations.length === 0 ? (
-              <p className="py-6 text-center text-xs text-[#94A3B8]">
+              <p className="py-6 text-center text-xs text-muted-foreground">
                 No organisations registered yet.
               </p>
             ) : (
               data.recentOrganisations.map((org) => (
                 <div
                   key={org.id}
-                  className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#182131]/60 px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs"
                 >
                   <div>
-                    <p className="font-medium text-[#F8FAFC]">{org.name}</p>
-                    <p className="text-[11px] text-[#94A3B8]">
+                    <p className="font-medium text-foreground">{org.name}</p>
+                    <p className="text-[11px] text-muted-foreground">
                       {org.organisation_type === "hotel"
                         ? "Hotel Group"
                         : "Independent Restaurant"}{" "}
@@ -240,81 +240,82 @@ export default async function AdminOverviewPage() {
         </div>
 
         {/* Pending Applications */}
-        <div className="rounded-xl border border-[#263244] bg-[#111827] p-5">
-          <div className="flex items-center justify-between border-b border-[#263244] pb-3.5">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">
+        <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs">
+          <div className="flex items-center justify-between border-b border-border pb-3.5">
+            <h2 className="text-sm font-semibold text-foreground">
               Pending Applications
             </h2>
             <Link
               href="/admin/applications"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#60A5FA] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
             >
               Review queue <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="mt-3 space-y-2.5">
             {!data || data.pendingApplications.length === 0 ? (
-              <p className="py-6 text-center text-xs text-[#94A3B8]">
+              <p className="py-6 text-center text-xs text-muted-foreground">
                 All applications have been reviewed.
               </p>
             ) : (
               data.pendingApplications.map((app) => (
-                <div
+                <Link
                   key={app.id}
-                  className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#182131]/60 px-3.5 py-2.5 text-xs"
+                  href={`/admin/applications/${app.id}`}
+                  className="flex items-center justify-between rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs transition-colors hover:border-accent/40"
                 >
                   <div>
-                    <p className="font-medium text-[#F8FAFC]">
+                    <p className="font-medium text-foreground">
                       {app.business_name}
                     </p>
-                    <p className="text-[11px] text-[#94A3B8]">
+                    <p className="text-[11px] text-muted-foreground">
                       {app.applicant_name} · {app.email}
                     </p>
                   </div>
                   <Badge variant="warning">{app.status}</Badge>
-                </div>
+                </Link>
               ))
             )}
           </div>
         </div>
 
         {/* Recent Platform Activity */}
-        <div className="rounded-xl border border-[#263244] bg-[#111827] p-5">
-          <div className="flex items-center justify-between border-b border-[#263244] pb-3.5">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">
+        <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs">
+          <div className="flex items-center justify-between border-b border-border pb-3.5">
+            <h2 className="text-sm font-semibold text-foreground">
               Recent Platform Activity
             </h2>
             <Link
               href="/admin/activity"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#60A5FA] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
             >
               Audit log <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="mt-3 space-y-2.5">
             {!data || data.recentActivity.length === 0 ? (
-              <p className="py-6 text-center text-xs text-[#94A3B8]">
+              <p className="py-6 text-center text-xs text-muted-foreground">
                 No audit events recorded yet.
               </p>
             ) : (
               data.recentActivity.map((log) => (
                 <div
                   key={log.id}
-                  className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#182131]/60 px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs"
                 >
                   <div className="flex items-center gap-2.5">
-                    <Activity className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                    <Activity className="h-3.5 w-3.5 shrink-0 text-accent" />
                     <div>
-                      <p className="font-medium text-[#F8FAFC]">
+                      <p className="font-medium text-foreground">
                         {log.action}{" "}
                         {log.target_label ? `· ${log.target_label}` : ""}
                       </p>
-                      <p className="text-[11px] text-[#94A3B8]">
+                      <p className="text-[11px] text-muted-foreground">
                         by {log.actor_email}
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-[11px] text-[#94A3B8]">
+                  <span className="font-mono text-[11px] text-muted-foreground">
                     {new Date(log.created_at).toLocaleDateString("en-IN")}
                   </span>
                 </div>
@@ -324,36 +325,36 @@ export default async function AdminOverviewPage() {
         </div>
 
         {/* Top-Performing Restaurants */}
-        <div className="rounded-xl border border-[#263244] bg-[#111827] p-5">
-          <div className="flex items-center justify-between border-b border-[#263244] pb-3.5">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">
+        <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs">
+          <div className="flex items-center justify-between border-b border-border pb-3.5">
+            <h2 className="text-sm font-semibold text-foreground">
               Organisations by Outlet Footprint
             </h2>
             <Link
               href="/admin/outlets"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#60A5FA] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
             >
               Outlets <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="mt-3 space-y-2.5">
             {!data || data.topRestaurants.length === 0 ? (
-              <p className="py-6 text-center text-xs text-[#94A3B8]">
+              <p className="py-6 text-center text-xs text-muted-foreground">
                 No organisations available.
               </p>
             ) : (
               data.topRestaurants.map((r) => (
                 <div
                   key={r.id}
-                  className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#182131]/60 px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs"
                 >
                   <div>
-                    <p className="font-medium text-[#F8FAFC]">{r.name}</p>
-                    <p className="text-[11px] text-[#94A3B8]">
+                    <p className="font-medium text-foreground">{r.name}</p>
+                    <p className="text-[11px] text-muted-foreground">
                       {r.type === "hotel" ? "Hotel Group" : "Restaurant"}
                     </p>
                   </div>
-                  <span className="font-mono text-xs font-semibold text-[#60A5FA]">
+                  <span className="font-mono text-xs font-semibold text-accent">
                     {r.outletCount} outlet{r.outletCount === 1 ? "" : "s"}
                   </span>
                 </div>

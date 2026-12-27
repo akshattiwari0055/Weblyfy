@@ -101,17 +101,17 @@ export function AdminShell({
   }
 
   const sidebarBody = (
-    <div className="flex h-full flex-col bg-[#111827] text-[#F8FAFC]">
+    <div className="flex h-full flex-col bg-surface text-foreground">
       {/* Brand */}
       <div
         className={cn(
-          "flex h-16 items-center border-b border-[#263244] px-4",
+          "flex h-16 items-center border-b border-border px-4",
           collapsed ? "justify-center" : "justify-between"
         )}
       >
         <Link
           href="/admin"
-          className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
+          className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <WeblyfyLogo collapsed={collapsed} size="sm" />
         </Link>
@@ -120,7 +120,7 @@ export function AdminShell({
             type="button"
             onClick={() => setCollapsed(true)}
             aria-label="Collapse admin sidebar"
-            className="hidden lg:inline-flex h-7 w-7 items-center justify-center rounded-md text-[#94A3B8] transition-colors hover:bg-[#182131] hover:text-[#F8FAFC] cursor-pointer"
+            className="hidden lg:inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
           >
             <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -129,14 +129,14 @@ export function AdminShell({
 
       {/* Super Admin Badge */}
       {!collapsed && (
-        <div className="border-b border-[#263244] px-4 py-3">
-          <div className="flex items-center gap-2 rounded-lg border border-[#263244] bg-[#182131] px-3 py-2">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#60A5FA]" />
+        <div className="border-b border-border px-4 py-3">
+          <div className="flex items-center gap-2 rounded-lg border border-accent/20 bg-accent-subtle px-3 py-2">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-accent" />
             <div className="min-w-0">
-              <p className="truncate text-xs font-semibold text-[#F8FAFC]">
+              <p className="truncate text-xs font-semibold text-foreground">
                 Super Admin Console
               </p>
-              <p className="truncate text-[11px] text-[#94A3B8]">
+              <p className="truncate text-[11px] text-muted-foreground">
                 Platform Control Plane
               </p>
             </div>
@@ -162,8 +162,8 @@ export function AdminShell({
               className={cn(
                 "flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-[#60A5FA]/15 text-[#60A5FA]"
-                  : "text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]",
+                  ? "bg-accent-subtle text-accent"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 collapsed && "justify-center px-2"
               )}
             >
@@ -174,7 +174,7 @@ export function AdminShell({
               {!collapsed &&
                 item.href === "/admin/applications" &&
                 pendingApplicationsCount > 0 && (
-                  <span className="rounded-full bg-[#60A5FA]/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#60A5FA]">
+                  <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[10px] font-semibold text-accent-foreground">
                     {pendingApplicationsCount}
                   </span>
                 )}
@@ -184,12 +184,12 @@ export function AdminShell({
       </nav>
 
       {collapsed && (
-        <div className="hidden border-t border-[#263244] p-3 lg:flex lg:justify-center">
+        <div className="hidden border-t border-border p-3 lg:flex lg:justify-center">
           <button
             type="button"
             onClick={() => setCollapsed(false)}
             aria-label="Expand admin sidebar"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC] cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
           >
             <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -197,10 +197,10 @@ export function AdminShell({
       )}
 
       {!collapsed && (
-        <div className="border-t border-[#263244] p-3">
+        <div className="border-t border-border p-3">
           <Link
             href="/overview"
-            className="flex items-center justify-between rounded-lg border border-[#263244] bg-[#0B0F19] px-3 py-2 text-xs font-medium text-[#94A3B8] transition-colors hover:border-[#60A5FA]/40 hover:text-[#F8FAFC]"
+            className="flex items-center justify-between rounded-lg border border-border bg-surface-tint px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-accent/40 hover:text-foreground"
           >
             <span>Exit to Tenant App</span>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -211,11 +211,11 @@ export function AdminShell({
   );
 
   return (
-    <div className="flex min-h-screen w-full bg-[#0B0F19] text-[#F8FAFC]">
+    <div className="flex min-h-screen w-full bg-surface-tint text-foreground">
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden shrink-0 border-r border-[#263244] transition-[width] duration-200 lg:block",
+          "hidden shrink-0 border-r border-border transition-[width] duration-200 lg:block",
           collapsed ? "w-[68px]" : "w-64"
         )}
       >
@@ -226,16 +226,16 @@ export function AdminShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-[#263244]">
+          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-border bg-surface">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close admin menu"
-              className="absolute right-3 top-4 z-20 inline-flex h-8 w-8 items-center justify-center rounded-md text-[#94A3B8] hover:bg-[#182131] hover:text-[#F8FAFC]"
+              className="absolute right-3 top-4 z-20 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -247,13 +247,13 @@ export function AdminShell({
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[#263244] bg-[#111827]/95 px-4 backdrop-blur-xs sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur-xs sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open admin menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#263244] bg-[#182131] text-[#94A3B8] hover:text-[#F8FAFC] lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground lg:hidden"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -261,15 +261,15 @@ export function AdminShell({
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm">
               <Link
                 href="/admin"
-                className="text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+                className="text-muted-foreground transition-colors hover:text-foreground"
               >
                 Admin
               </Link>
               <ChevronRight
-                className="h-3.5 w-3.5 text-[#94A3B8]/60"
+                className="h-3.5 w-3.5 text-muted-foreground/60"
                 aria-hidden="true"
               />
-              <span className="font-medium text-[#F8FAFC]">
+              <span className="font-medium text-foreground">
                 {activeItem.label}
               </span>
             </nav>
@@ -280,7 +280,7 @@ export function AdminShell({
             <form onSubmit={handleGlobalSearch} className="hidden md:block">
               <div className="relative">
                 <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#94A3B8]"
+                  className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
                   aria-hidden="true"
                 />
                 <input
@@ -289,7 +289,7 @@ export function AdminShell({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search restaurants..."
                   aria-label="Search restaurants"
-                  className="h-9 w-56 rounded-lg border border-[#263244] bg-[#0B0F19] pl-8 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#60A5FA] focus:outline-none"
+                  className="h-9 w-56 rounded-lg border border-border bg-background pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                 />
               </div>
             </form>
@@ -300,38 +300,33 @@ export function AdminShell({
                 <button
                   type="button"
                   aria-label="Admin notifications"
-                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#263244] bg-[#182131] text-[#94A3B8] transition-colors hover:text-[#F8FAFC] cursor-pointer"
+                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
                 >
                   <Bell className="h-4 w-4" aria-hidden="true" />
                   {pendingApplicationsCount > 0 && (
-                    <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-[#60A5FA]" />
+                    <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent" />
                   )}
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                className="w-72 border-[#263244] bg-[#182131] text-[#F8FAFC]"
-              >
-                <DropdownMenuLabel className="text-[#94A3B8]">
-                  Platform Alerts
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-[#263244]" />
+              <DropdownMenuContent align="end" className="w-72">
+                <DropdownMenuLabel>Platform Alerts</DropdownMenuLabel>
+                <DropdownMenuSeparator />
                 <div className="p-2 text-xs">
                   {pendingApplicationsCount > 0 ? (
                     <Link
                       href="/admin/applications"
-                      className="block rounded-lg border border-[#263244] bg-[#111827] p-2.5 transition-colors hover:border-[#60A5FA]/40"
+                      className="block rounded-lg border border-border bg-surface-tint p-2.5 transition-colors hover:border-accent/40"
                     >
-                      <p className="font-semibold text-[#F8FAFC]">
+                      <p className="font-semibold text-foreground">
                         {pendingApplicationsCount} Pending Application
                         {pendingApplicationsCount === 1 ? "" : "s"}
                       </p>
-                      <p className="mt-0.5 text-[#94A3B8]">
+                      <p className="mt-0.5 text-muted-foreground">
                         Review and approve waiting restaurant applications.
                       </p>
                     </Link>
                   ) : (
-                    <p className="px-1 py-2 text-[#94A3B8]">
+                    <p className="px-1 py-2 text-muted-foreground">
                       No pending onboarding alerts.
                     </p>
                   )}
@@ -339,7 +334,7 @@ export function AdminShell({
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <ThemeToggle className="border-[#263244] bg-[#182131] text-[#94A3B8] hover:bg-[#182131]/80 hover:text-[#F8FAFC]" />
+            <ThemeToggle />
 
             {/* Admin Profile Menu */}
             <DropdownMenu>
@@ -347,41 +342,36 @@ export function AdminShell({
                 <button
                   type="button"
                   aria-label="Admin profile menu"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#263244] bg-[#182131] py-1 pl-1.5 pr-2.5 text-left transition-colors hover:border-[#60A5FA]/40 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface py-1 pl-1.5 pr-2.5 text-left transition-colors hover:border-accent/40 cursor-pointer"
                 >
-                  <Avatar className="h-7 w-7 border-[#263244]">
-                    <AvatarFallback className="bg-[#60A5FA]/15 text-[#60A5FA]">
+                  <Avatar className="h-7 w-7">
+                    <AvatarFallback className="bg-accent-subtle text-accent">
                       {getInitials(displayName, authContext.email)}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="hidden max-w-[120px] truncate text-xs font-medium text-[#F8FAFC] sm:block">
+                  <span className="hidden max-w-[120px] truncate text-xs font-medium text-foreground sm:block">
                     {displayName}
                   </span>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                className="w-60 border-[#263244] bg-[#182131] text-[#F8FAFC]"
-              >
+              <DropdownMenuContent align="end" className="w-60">
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
-                    <p className="truncate text-sm font-medium text-[#F8FAFC]">
+                    <p className="truncate text-sm font-medium text-foreground">
                       {displayName}
                     </p>
-                    <p className="truncate text-xs text-[#94A3B8]">
+                    <p className="truncate text-xs text-muted-foreground">
                       {authContext.email}
                     </p>
-                    <Badge className="mt-1 w-fit bg-[#60A5FA]/15 text-[#60A5FA]">
-                      Platform Super Admin
-                    </Badge>
+                    <Badge className="mt-1 w-fit">Platform Super Admin</Badge>
                   </div>
                 </DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-[#263244]" />
+                <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onSelect={() => {
                     void signOutAction();
                   }}
-                  className="text-red-400 focus:bg-red-500/10 focus:text-red-400"
+                  className="text-destructive focus:bg-destructive/10 focus:text-destructive"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   <span>Sign out</span>

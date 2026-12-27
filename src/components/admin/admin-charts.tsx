@@ -22,19 +22,19 @@ export function BarChartCard({
   badge,
   data,
   formatValue = (v) => v.toLocaleString("en-IN"),
-  accentColor = "#60A5FA",
+  accentColor = "var(--accent)",
 }: BarChartCardProps) {
   const max = Math.max(...data.map((d) => d.value), 1);
 
   return (
-    <div className="rounded-xl border border-[#263244] bg-[#111827] p-5">
+    <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">{title}</h3>
-          <p className="mt-0.5 text-xs text-[#94A3B8]">{subtitle}</p>
+          <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+          <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>
         </div>
         {badge && (
-          <span className="rounded-md border border-[#263244] bg-[#182131] px-2 py-0.5 text-[10px] font-medium text-[#94A3B8]">
+          <span className="rounded-md border border-border bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
             {badge}
           </span>
         )}
@@ -55,7 +55,7 @@ export function BarChartCard({
                   className="w-full max-w-[34px] rounded-t-md opacity-85 transition-all duration-200 group-hover:opacity-100"
                 />
               </div>
-              <span className="text-[11px] font-medium text-[#94A3B8]">
+              <span className="text-[11px] font-medium text-muted-foreground">
                 {item.label}
               </span>
             </div>
@@ -89,21 +89,21 @@ export function DistributionCard({
   );
 
   return (
-    <div className="rounded-xl border border-[#263244] bg-[#111827] p-5">
+    <div className="rounded-xl border border-border bg-surface p-5 shadow-2xs">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">{title}</h3>
-          <p className="mt-0.5 text-xs text-[#94A3B8]">{subtitle}</p>
+          <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+          <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>
         </div>
         {badge && (
-          <span className="rounded-md border border-[#263244] bg-[#182131] px-2 py-0.5 text-[10px] font-medium text-[#94A3B8]">
+          <span className="rounded-md border border-border bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
             {badge}
           </span>
         )}
       </div>
 
       {/* Stacked Progress Bar */}
-      <div className="mt-6 flex h-3 w-full overflow-hidden rounded-full bg-[#182131]">
+      <div className="mt-6 flex h-3 w-full overflow-hidden rounded-full bg-muted">
         {items.map((item) => (
           <div
             key={item.label}
@@ -129,9 +129,9 @@ export function DistributionCard({
                   style={{ backgroundColor: item.color }}
                   className={cn("h-2.5 w-2.5 rounded-full")}
                 />
-                <span className="text-[#F8FAFC]">{item.label}</span>
+                <span className="text-foreground">{item.label}</span>
               </div>
-              <span className="font-mono text-[#94A3B8]">
+              <span className="font-mono text-muted-foreground">
                 {item.count} ({pct}%)
               </span>
             </div>

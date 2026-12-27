@@ -35,32 +35,37 @@ export function GuideSpotlightOverlay({
   const [rect, setRect] = React.useState<RectBox | null>(null);
   const [viewport, setViewport] = React.useState({ w: 1280, h: 800 });
 
+  const findVisibleTarget = React.useCallback((targetName: string): Element | null => {
+    if (typeof document === "undefined") return null;
+    const nodes = document.querySelectorAll(`[data-tour="${targetName}"]`);
+    for (const node of Array.from(nodes)) {
+      const r = node.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) return node;
+    }
+    return null;
+  }, []);
+
   const measure = React.useCallback(() => {
     if (typeof window === "undefined") return;
     setViewport({ w: window.innerWidth, h: window.innerHeight });
 
-    const el = document.querySelector(`[data-tour="${step.target}"]`);
+    const el = findVisibleTarget(step.target);
     if (!el) {
       setRect(null);
       return;
     }
 
     const r = el.getBoundingClientRect();
-    if (r.width === 0 && r.height === 0) {
-      setRect(null);
-      return;
-    }
-
     setRect({
       top: r.top,
       left: r.left,
       width: r.width,
       height: r.height,
     });
-  }, [step.target]);
+  }, [findVisibleTarget, step.target]);
 
   React.useEffect(() => {
-    const el = document.querySelector(`[data-tour="${step.target}"]`);
+    const el = findVisibleTarget(step.target);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
     }
@@ -88,7 +93,7 @@ export function GuideSpotlightOverlay({
       ro?.disconnect();
       mo?.disconnect();
     };
-  }, [measure, step.target]);
+  }, [findVisibleTarget, measure, step.target]);
 
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

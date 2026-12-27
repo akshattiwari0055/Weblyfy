@@ -153,19 +153,30 @@ export function LiteShell({
       </div>
 
       {/* Mobile Fixed Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] md:hidden">
         {MOBILE_NAV.map((item) => {
           const active =
             item.href === "/dashboard/lite"
               ? pathname === item.href
               : pathname.startsWith(item.href);
           const Icon = item.icon;
+          const tourAttr =
+            item.href === "/dashboard/lite"
+              ? "dashboard-overview"
+              : item.href === "/dashboard/lite/orders"
+                ? "dashboard-orders"
+                : item.href === "/dashboard/lite/bookings"
+                  ? "bookings"
+                  : item.href === "/dashboard/business-page/catalogue"
+                    ? "sidebar-products"
+                    : "business-profile";
           return (
             <Link
               key={item.href}
               href={item.href}
+              data-tour={tourAttr}
               className={cn(
-                "flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium",
+                "flex min-h-[54px] touch-manipulation select-none flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium active:scale-95",
                 active
                   ? "text-[#E62E4D]"
                   : "text-[#64748B] dark:text-[#94A3B8]"

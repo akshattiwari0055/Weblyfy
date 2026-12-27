@@ -284,8 +284,11 @@ export function GuideProvider({
 
     const onDocClick = (e: MouseEvent) => {
       if (currentStep.trigger !== "click_target") return;
-      const targetEl = document.querySelector(`[data-tour="${currentStep.target}"]`);
-      if (targetEl && targetEl.contains(e.target as Node)) {
+      const targetEls = document.querySelectorAll(`[data-tour="${currentStep.target}"]`);
+      const clickedTarget = Array.from(targetEls).some((el) =>
+        el.contains(e.target as Node)
+      );
+      if (clickedTarget) {
         setJustCompleted(true);
         window.setTimeout(() => {
           setJustCompleted(false);
@@ -302,12 +305,12 @@ export function GuideProvider({
     };
   }, [advanceStep, currentStep]);
 
-  // First-visit contextual feature guidance (only when no full tour is running)
+  // First-visit contextual feature guidance (only when state is persisted in DB)
   React.useEffect(() => {
-    if (!loaded || showWelcome || showExpSelect || activeGuideId) return;
+    if (!loaded || !state || showWelcome || showExpSelect || activeGuideId) return;
     const featureGuideId = ROUTE_FIRST_VISIT_GUIDE[pathname];
     if (!featureGuideId) return;
-    const dismissed = state?.dismissed_guides ?? [];
+    const dismissed = state.dismissed_guides ?? [];
     if (dismissed.includes(featureGuideId)) return;
 
     const timer = window.setTimeout(() => {
@@ -325,7 +328,7 @@ export function GuideProvider({
     showExpSelect,
     showWelcome,
     startGuide,
-    state?.dismissed_guides,
+    state,
   ]);
 
   function handleSkipOrClose() {

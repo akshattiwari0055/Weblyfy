@@ -282,13 +282,21 @@ export async function sendInvoiceBillEmail(params: {
   amountDue: string;
   billUrl: string;
   customerName?: string | null;
-}): Promise<{ emailSent: boolean; emailStatus: "sent" | "skipped_no_provider" | "failed" }> {
+}): Promise<{
+  emailSent: boolean;
+  emailStatus: "sent" | "skipped_no_provider" | "failed";
+  emailError?: string;
+}> {
   const { subject, textBody, htmlBody } = buildInvoiceBillEmailBody(params);
   const resendKey = process.env.RESEND_API_KEY?.trim();
   const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
 
   if (!resendKey || !fromEmail) {
-    return { emailSent: false, emailStatus: "skipped_no_provider" };
+    return {
+      emailSent: false,
+      emailStatus: "skipped_no_provider",
+      emailError: "RESEND_API_KEY or RESEND_FROM_EMAIL is not configured on the server.",
+    };
   }
 
   try {
@@ -307,11 +315,30 @@ export async function sendInvoiceBillEmail(params: {
       }),
     });
 
+    if (!res.ok) {
+      let msg = `Resend API error (${res.status})`;
+      try {
+        const errJson = (await res.json()) as { message?: string };
+        if (errJson?.message) msg = errJson.message;
+      } catch {
+        // Ignore parse failure
+      }
+      return {
+        emailSent: false,
+        emailStatus: "failed",
+        emailError: msg,
+      };
+    }
+
     return {
-      emailSent: res.ok,
-      emailStatus: res.ok ? "sent" : "failed",
+      emailSent: true,
+      emailStatus: "sent",
     };
-  } catch {
-    return { emailSent: false, emailStatus: "failed" };
+  } catch (e) {
+    return {
+      emailSent: false,
+      emailStatus: "failed",
+      emailError: e instanceof Error ? e.message : "Email request failed.",
+    };
   }
 }

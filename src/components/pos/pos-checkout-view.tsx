@@ -100,12 +100,17 @@ export function PosCheckoutView({
       toast.error(res.error);
       return;
     }
-    if (res.gmailComposeUrl) setGmailLink(res.gmailComposeUrl);
-    toast.success(
-      res.emailSent
-        ? `Bill & payment link sent to ${customerEmail}`
-        : "Email link prepared! Click Open in Gmail if needed."
-    );
+    if (res.emailSent) {
+      setGmailLink(null);
+      toast.success(`Bill & payment link automatically sent to ${customerEmail}`);
+    } else {
+      if (res.gmailComposeUrl) setGmailLink(res.gmailComposeUrl);
+      toast.error(
+        res.emailError
+          ? `Auto-send blocked: ${res.emailError}`
+          : "Could not auto-send email. Use Open in Gmail as fallback."
+      );
+    }
   }
 
   async function handleIssueInvoice() {

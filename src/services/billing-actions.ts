@@ -664,6 +664,7 @@ export async function sendInvoiceBillEmailAction(input: {
 }): Promise<{
   success?: boolean;
   emailSent?: boolean;
+  emailError?: string;
   gmailComposeUrl?: string;
   error?: string;
 }> {
@@ -725,6 +726,7 @@ export async function sendInvoiceBillEmailAction(input: {
   return {
     success: true,
     emailSent: res.emailSent,
+    emailError: res.emailError,
     gmailComposeUrl,
   };
 }

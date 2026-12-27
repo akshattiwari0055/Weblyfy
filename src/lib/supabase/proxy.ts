@@ -13,6 +13,7 @@ const PROTECTED_PREFIXES = [
   "/overview",
   "/onboarding",
   "/pending-approval",
+  "/dashboard",
   "/admin",
 ];
 
@@ -27,7 +28,9 @@ export async function updateSessionAndGuard(request: NextRequest) {
   const isProtectedRoute = PROTECTED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix)
   );
-  const isAuthRoute = AUTH_ROUTES.some((route) => pathname.startsWith(route));
+  const isAuthRoute =
+    pathname !== "/register/restaurant" &&
+    AUTH_ROUTES.some((route) => pathname.startsWith(route));
 
   // If Supabase is not configured yet, allow auth/marketing pages so users see the setup notice,
   // and redirect protected dashboard routes to /login with a setup banner.

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { ApplicationsBoard } from "@/components/admin/applications-board";
-import { getAdminApplications } from "@/services/admin-service";
+import { OnboardingApplicationsTable } from "@/components/admin/onboarding-applications-table";
+import { getAdminOnboardingApplications } from "@/services/onboarding-service";
 
 export const metadata: Metadata = {
   title: "Applications",
 };
 
 export default async function AdminApplicationsPage() {
-  const applications = await getAdminApplications();
+  const applications = await getAdminOnboardingApplications();
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
@@ -16,12 +16,12 @@ export default async function AdminApplicationsPage() {
           Restaurant Applications
         </h1>
         <p className="mt-1 text-sm text-[#94A3B8]">
-          Review, verify, and approve or reject incoming hospitality
-          onboarding requests.
+          Review submitted restaurant &amp; hotel onboarding applications,
+          inspect private verification documents, and approve workspaces.
         </p>
       </div>
 
-      <ApplicationsBoard applications={applications} />
+      <OnboardingApplicationsTable applications={applications} />
     </div>
   );
 }

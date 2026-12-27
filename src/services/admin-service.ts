@@ -61,8 +61,9 @@ export async function getAdminOverviewData() {
     supabase.from("restaurant_outlets").select("*"),
     supabase.from("profiles").select("id, full_name, email, created_at"),
     supabase
-      .from("organisation_applications")
-      .select("*")
+      .from("restaurant_applications")
+      .select("id, legal_business_name, display_name, owner_full_name, owner_email, status, created_at")
+      .neq("status", "draft")
       .order("created_at", { ascending: false }),
     supabase
       .from("platform_activity_logs")
@@ -75,15 +76,36 @@ export async function getAdminOverviewData() {
   const outlets = (outletsRes.data as RestaurantOutlet[] | null) ?? [];
   const users = (usersRes.data as Profile[] | null) ?? [];
   const applications =
-    (appsRes.data as OrganisationApplication[] | null) ?? [];
+    (appsRes.data as
+      | {
+          id: string;
+          legal_business_name: string;
+          display_name: string;
+          owner_full_name: string;
+          owner_email: string;
+          status: string;
+          created_at: string;
+        }[]
+      | null) ?? [];
   const activityLogs = (logsRes.data as PlatformActivityLog[] | null) ?? [];
 
   const activeOutletsCount = outlets.filter(
     (o) => o.status === "active"
   ).length;
-  const pendingApps = applications.filter(
-    (a) => a.status === "pending" || a.status === "under_review"
-  );
+  const pendingApps = applications
+    .filter(
+      (a) =>
+        a.status === "submitted" ||
+        a.status === "under_review" ||
+        a.status === "more_info_required"
+    )
+    .map((a) => ({
+      id: a.id,
+      business_name: a.display_name || a.legal_business_name,
+      applicant_name: a.owner_full_name,
+      email: a.owner_email,
+      status: a.status,
+    }));
 
   // Demo metrics for modules not yet backed by database tables (orders & billing)
   const demoMrrInr = DEMO_SUBSCRIPTIONS.filter(

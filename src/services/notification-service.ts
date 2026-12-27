@@ -204,3 +204,114 @@ export async function sendStaffInvitationEmail(params: {
     return { emailSent: false, emailStatus: "failed" };
   }
 }
+
+export function buildInvoiceBillEmailBody(params: {
+  organisationName: string;
+  outletName: string;
+  invoiceNumber: string;
+  orderNumber: string;
+  grandTotal: string;
+  amountDue: string;
+  billUrl: string;
+  customerName?: string | null;
+}) {
+  const greeting = params.customerName ? `Dear ${params.customerName},` : "Hello,";
+  const subject = `Invoice ${params.invoiceNumber} & Payment Link — ${params.outletName}`;
+  const isPaid = Number(params.amountDue.replace(/[^0-9.]/g, "")) <= 0;
+
+  const textBody = [
+    greeting,
+    ``,
+    `Thank you for dining with ${params.outletName} (${params.organisationName}).`,
+    ``,
+    `Bill Summary:`,
+    `- Invoice Number: ${params.invoiceNumber}`,
+    `- Order Number: ${params.orderNumber}`,
+    `- Grand Total: ${params.grandTotal}`,
+    `- Balance Due: ${isPaid ? "Paid in Full" : params.amountDue}`,
+    ``,
+    isPaid
+      ? `View or download your official GST receipt here:`
+      : `View your itemized GST bill and complete payment here:`,
+    `${params.billUrl}`,
+    ``,
+    `Warm regards,`,
+    `${params.outletName}`,
+    `Powered by Weblyfy Restaurant OS`,
+  ].join("\n");
+
+  const htmlBody = `
+  <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F8FAFC; padding: 32px 16px; color: #111827;">
+    <div style="max-width: 560px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; overflow: hidden;">
+      <div style="background: #111827; padding: 22px 26px; color: #FFFFFF;">
+        <div style="font-size: 17px; font-weight: 700;">${params.outletName}</div>
+        <div style="font-size: 12px; color: #94A3B8; margin-top: 3px;">${params.organisationName} • Official GST Invoice</div>
+      </div>
+      <div style="padding: 26px;">
+        <p style="margin: 0 0 12px; font-size: 14px;">${greeting}</p>
+        <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #475569;">
+          Here is your official bill for order <strong>#${params.orderNumber}</strong>.
+        </p>
+        <div style="background: #F8FAFC; border: 1px solid #E5E7EB; border-radius: 12px; padding: 16px; margin-bottom: 22px; font-size: 13px;">
+          <div style="margin-bottom: 6px;"><span style="color: #64748B;">Invoice #:</span> <strong>${params.invoiceNumber}</strong></div>
+          <div style="margin-bottom: 6px;"><span style="color: #64748B;">Grand Total:</span> <strong>${params.grandTotal}</strong></div>
+          <div><span style="color: #64748B;">Balance Due:</span> <strong style="color: ${isPaid ? "#059669" : "#E62E4D"};">${isPaid ? "Paid in Full" : params.amountDue}</strong></div>
+        </div>
+        <div style="text-align: center; margin: 24px 0;">
+          <a href="${params.billUrl}" style="display: inline-block; background-color: #E62E4D; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: 10px;">
+            ${isPaid ? "View Official GST Bill" : "View Bill & Pay Now"}
+          </a>
+        </div>
+        <p style="margin: 0; font-size: 11px; color: #94A3B8; word-break: break-all;">
+          Link: ${params.billUrl}
+        </p>
+      </div>
+    </div>
+  </div>`;
+
+  return { subject, textBody, htmlBody };
+}
+
+export async function sendInvoiceBillEmail(params: {
+  recipientEmail: string;
+  organisationName: string;
+  outletName: string;
+  invoiceNumber: string;
+  orderNumber: string;
+  grandTotal: string;
+  amountDue: string;
+  billUrl: string;
+  customerName?: string | null;
+}): Promise<{ emailSent: boolean; emailStatus: "sent" | "skipped_no_provider" | "failed" }> {
+  const { subject, textBody, htmlBody } = buildInvoiceBillEmailBody(params);
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
+
+  if (!resendKey || !fromEmail) {
+    return { emailSent: false, emailStatus: "skipped_no_provider" };
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [params.recipientEmail],
+        subject,
+        text: textBody,
+        html: htmlBody,
+      }),
+    });
+
+    return {
+      emailSent: res.ok,
+      emailStatus: res.ok ? "sent" : "failed",
+    };
+  } catch {
+    return { emailSent: false, emailStatus: "failed" };
+  }
+}

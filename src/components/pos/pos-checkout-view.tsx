@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Copy,
   CreditCard,
+  Mail,
   Printer,
   Receipt,
 } from "lucide-react";
@@ -23,6 +24,7 @@ import {
   initiateRazorpayPaymentAction,
   issueOrderInvoiceAction,
   recordInvoicePaymentAction,
+  sendInvoiceBillEmailAction,
 } from "@/services/billing-actions";
 import type { RestaurantOutlet } from "@/types/database";
 import { PosShell } from "@/components/pos/pos-shell";
@@ -75,6 +77,36 @@ export function PosCheckoutView({
   );
   const [splitLabel, setSplitLabel] = React.useState("");
   const [paying, setPaying] = React.useState(false);
+  const urlEmail = React.useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get("email") ?? "",
+    () => ""
+  );
+  const [customerEmailInput, setCustomerEmailInput] = React.useState<string | null>(null);
+  const customerEmail = customerEmailInput ?? urlEmail;
+  const setCustomerEmail = (val: string) => setCustomerEmailInput(val);
+  const [sendingEmail, setSendingEmail] = React.useState(false);
+  const [gmailLink, setGmailLink] = React.useState<string | null>(null);
+
+  async function handleSendBillEmail() {
+    if (!invoice || sendingEmail) return;
+    setSendingEmail(true);
+    const res = await sendInvoiceBillEmailAction({
+      invoiceId: invoice.id,
+      recipientEmail: customerEmail,
+    });
+    setSendingEmail(false);
+    if (res.error) {
+      toast.error(res.error);
+      return;
+    }
+    if (res.gmailComposeUrl) setGmailLink(res.gmailComposeUrl);
+    toast.success(
+      res.emailSent
+        ? `Bill & payment link sent to ${customerEmail}`
+        : "Email link prepared! Click Open in Gmail if needed."
+    );
+  }
 
   async function handleIssueInvoice() {
     setIssuing(true);
@@ -301,6 +333,37 @@ export function PosCheckoutView({
                   <Copy className="mr-1.5 h-3.5 w-3.5" />
                   Share Customer Bill Link
                 </Button>
+              </div>
+
+              <div className="rounded-xl border border-border bg-muted/30 p-3.5 space-y-2.5">
+                <Label className="text-xs font-semibold">
+                  Send Bill &amp; Payment Link to Customer Gmail
+                </Label>
+                <div className="flex flex-wrap gap-2">
+                  <Input
+                    type="email"
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    placeholder="customer@gmail.com"
+                    className="h-9 flex-1 min-w-[200px] bg-white text-xs"
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={sendingEmail || !customerEmail.trim()}
+                    onClick={() => void handleSendBillEmail()}
+                  >
+                    <Mail className="mr-1.5 h-3.5 w-3.5" />
+                    {sendingEmail ? "Sending..." : "Send Bill & Pay Link"}
+                  </Button>
+                  {gmailLink && (
+                    <Button asChild type="button" size="sm" variant="outline">
+                      <a href={gmailLink} target="_blank" rel="noopener noreferrer">
+                        Open in Gmail
+                      </a>
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
           )}

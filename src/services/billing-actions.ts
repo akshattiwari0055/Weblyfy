@@ -1,9 +1,15 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { MANAGEMENT_ROLES } from "@/constants/roles";
+import { formatMoney } from "@/constants/ordering";
 import { hasPermission, requireAuthContext } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  buildInvoiceBillEmailBody,
+  sendInvoiceBillEmail,
+} from "@/services/notification-service";
 import {
   billingSettingsSchema,
   cashMovementSchema,
@@ -650,4 +656,75 @@ export async function saveBillingSettingsAction(
   revalidatePath("/dashboard/billing/settings");
   revalidatePath("/pos");
   return { success: true };
+}
+
+export async function sendInvoiceBillEmailAction(input: {
+  invoiceId: string;
+  recipientEmail: string;
+}): Promise<{
+  success?: boolean;
+  emailSent?: boolean;
+  gmailComposeUrl?: string;
+  error?: string;
+}> {
+  const email = input.recipientEmail.trim().toLowerCase();
+  if (!email || !email.includes("@")) {
+    return { error: "Please enter a valid customer email address." };
+  }
+
+  let ctx;
+  try {
+    ctx = await requirePosStaff();
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Unauthorized" };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "Database not configured." };
+
+  const { data: inv } = await supabase
+    .from("invoices")
+    .select(
+      "id, invoice_number, public_token, grand_total, amount_due, currency, customer_snapshot, outlet_snapshot, order:orders(order_number)"
+    )
+    .eq("id", input.invoiceId)
+    .eq("organisation_id", ctx.activeOrganisation!.id)
+    .maybeSingle();
+
+  if (!inv) return { error: "Invoice not found." };
+
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") ?? hdrs.get("host") ?? "localhost:3000";
+  const proto = hdrs.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
+  const origin = process.env.NEXT_PUBLIC_SITE_URL?.trim() || `${proto}://${host}`;
+  const billUrl = `${origin.replace(/\/$/, "")}/bill/${inv.public_token}`;
+
+  const outletSnap = (inv.outlet_snapshot ?? {}) as {
+    organisation_name?: string;
+    outlet_name?: string;
+  };
+  const custSnap = (inv.customer_snapshot ?? {}) as { name?: string };
+  const orderRel = inv.order as unknown as { order_number?: string } | null;
+
+  const payload = {
+    recipientEmail: email,
+    organisationName: outletSnap.organisation_name ?? ctx.activeOrganisation!.name,
+    outletName: outletSnap.outlet_name ?? ctx.activeOutlet?.name ?? "Restaurant",
+    invoiceNumber: inv.invoice_number,
+    orderNumber: orderRel?.order_number ?? inv.invoice_number,
+    grandTotal: formatMoney(Number(inv.grand_total), inv.currency || "INR"),
+    amountDue: formatMoney(Number(inv.amount_due), inv.currency || "INR"),
+    billUrl,
+    customerName: custSnap.name ?? null,
+  };
+
+  const res = await sendInvoiceBillEmail(payload);
+  const { subject, textBody } = buildInvoiceBillEmailBody(payload);
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(textBody)}`;
+
+  return {
+    success: true,
+    emailSent: res.emailSent,
+    gmailComposeUrl,
+  };
 }

@@ -114,6 +114,7 @@ export function PosTerminal({
   const [tableId, setTableId] = React.useState(tables[0]?.id ?? "");
   const [customerName, setCustomerName] = React.useState("");
   const [customerPhone, setCustomerPhone] = React.useState("");
+  const [customerEmail, setCustomerEmail] = React.useState("");
   const [orderNotes, setOrderNotes] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
 
@@ -304,7 +305,10 @@ export function PosTerminal({
     setCart([]);
     toast.success(`Order ${res.orderNumber} sent to kitchen!`);
     if (goToCheckout) {
-      router.push(`/pos/checkout/${res.orderId}?outlet=${outlet.id}`);
+      const emailParam = customerEmail.trim()
+        ? `&email=${encodeURIComponent(customerEmail.trim())}`
+        : "";
+      router.push(`/pos/checkout/${res.orderId}?outlet=${outlet.id}${emailParam}`);
     } else {
       router.refresh();
     }
@@ -556,6 +560,13 @@ export function PosTerminal({
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 placeholder="Phone (optional)"
+                className="h-8 text-xs"
+              />
+              <Input
+                type="email"
+                value={customerEmail}
+                onChange={(e) => setCustomerEmail(e.target.value)}
+                placeholder="Customer Gmail / email (optional)"
                 className="h-8 text-xs"
               />
               <Input

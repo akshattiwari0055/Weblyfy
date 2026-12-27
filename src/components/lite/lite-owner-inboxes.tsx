@@ -31,7 +31,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export function LiteOrdersInbox({
-  orders,
+  orders: initialOrders,
   settings,
   onlineGatewayConfigured,
 }: {
@@ -40,8 +40,28 @@ export function LiteOrdersInbox({
   onlineGatewayConfigured: boolean;
 }) {
   const router = useRouter();
+  const [orders, applyOrderPatch] = React.useOptimistic(
+    initialOrders,
+    (
+      state: Array<Record<string, unknown>>,
+      patch: { id: string; lite_status?: string; payment_status?: string }
+    ) =>
+      state.map((o) =>
+        String(o.id) === patch.id
+          ? {
+              ...o,
+              ...(patch.lite_status !== undefined
+                ? { lite_status: patch.lite_status }
+                : {}),
+              ...(patch.payment_status !== undefined
+                ? { payment_status: patch.payment_status }
+                : {}),
+            }
+          : o
+      )
+  );
   const [showSettings, setShowSettings] = React.useState(false);
-  const [busyId, setBusyId] = React.useState<string | null>(null);
+  const [busyId] = React.useState<string | null>(null);
   const [statusFilter, setStatusFilter] = React.useState<string>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
 
@@ -113,27 +133,31 @@ export function LiteOrdersInbox({
       if (!input || !input.trim()) return;
       reason = input.trim();
     }
-    setBusyId(orderId);
-    const res = await transitionLiteOrderStatusAction(orderId, nextStatus, reason);
-    setBusyId(null);
-    if (res.error) {
-      toast.error(res.error);
-      return;
-    }
-    toast.success(`Order updated to ${nextStatus.replace(/_/g, " ")}`);
-    router.refresh();
+    React.startTransition(async () => {
+      applyOrderPatch({ id: orderId, lite_status: nextStatus });
+      const res = await transitionLiteOrderStatusAction(orderId, nextStatus, reason);
+      if (res.error) {
+        toast.error(res.error);
+        router.refresh();
+        return;
+      }
+      toast.success(`Order updated to ${nextStatus.replace(/_/g, " ")}`);
+      router.refresh();
+    });
   }
 
   async function handleMarkPaid(orderId: string) {
-    setBusyId(orderId);
-    const res = await markLiteOrderPaidAction(orderId);
-    setBusyId(null);
-    if (res.error) {
-      toast.error(res.error);
-      return;
-    }
-    toast.success("Payment marked as paid.");
-    router.refresh();
+    React.startTransition(async () => {
+      applyOrderPatch({ id: orderId, payment_status: "paid" });
+      const res = await markLiteOrderPaidAction(orderId);
+      if (res.error) {
+        toast.error(res.error);
+        router.refresh();
+        return;
+      }
+      toast.success("Payment marked as paid.");
+      router.refresh();
+    });
   }
 
   async function handleSaveSettings(e: React.FormEvent) {

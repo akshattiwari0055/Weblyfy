@@ -32,30 +32,10 @@ import {
   dismissLiteChecklistAction,
   toggleLiteAvailabilityAction,
 } from "@/services/lite-ops-actions";
+import { playWhistleOrderSound } from "@/lib/utils/ui-sound";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-
-function playChime() {
-  try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(784, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(1046, ctx.currentTime + 0.15);
-    gain.gain.setValueAtTime(0.15, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.36);
-  } catch {
-    // Browser audio blocked until user interaction
-  }
-}
 
 export function LiteOwnerHome({
   organisation,
@@ -95,6 +75,16 @@ export function LiteOwnerHome({
 }) {
   const router = useRouter();
   const [soundEnabled, setSoundEnabled] = React.useState(true);
+  const [orders, applyOrderPatch] = React.useOptimistic(
+    initialOrders,
+    (
+      state: Array<Record<string, unknown>>,
+      patch: { id: string; lite_status?: string }
+    ) =>
+      state.map((o) =>
+        String(o.id) === patch.id ? { ...o, lite_status: patch.lite_status } : o
+      )
+  );
   const [connected, setConnected] = React.useState(false);
   const [busyId, setBusyId] = React.useState<string | null>(null);
   const [pauseReopen, setPauseReopen] = React.useState("");
@@ -133,9 +123,9 @@ export function LiteOwnerHome({
         (payload) => {
           if (payload.eventType === "INSERT") {
             toast.info("New customer order received!");
-            if (soundEnabled) playChime();
+            if (soundEnabled) playWhistleOrderSound();
           }
-          router.refresh();
+          React.startTransition(() => router.refresh());
         }
       )
       .on(
@@ -149,9 +139,9 @@ export function LiteOwnerHome({
         (payload) => {
           if (payload.eventType === "INSERT") {
             toast.info("New appointment booking received!");
-            if (soundEnabled) playChime();
+            if (soundEnabled) playWhistleOrderSound();
           }
-          router.refresh();
+          React.startTransition(() => router.refresh());
         }
       )
       .subscribe((status) => {
@@ -163,15 +153,15 @@ export function LiteOwnerHome({
     };
   }, [organisation.id, router, soundEnabled]);
 
-  const newOrders = initialOrders.filter(
+  const newOrders = orders.filter(
     (o) => (o.lite_status ?? "new") === "new"
   );
-  const activeOrders = initialOrders.filter((o) =>
+  const activeOrders = orders.filter((o) =>
     ["accepted", "preparing", "ready", "out_for_delivery"].includes(
       String(o.lite_status ?? "new")
     )
   );
-  const todayCompletedOrders = initialOrders.filter(
+  const todayCompletedOrders = orders.filter(
     (o) =>
       o.lite_status === "completed" &&
       String(o.created_at ?? "") >= todayStart
@@ -185,24 +175,25 @@ export function LiteOwnerHome({
   );
 
   async function handleOrderAction(orderId: string, target: string) {
-    setBusyId(orderId);
     let reason: string | undefined;
     if (target === "rejected") {
       const input = window.prompt("Reason for rejecting this order:");
       if (!input || !input.trim()) {
-        setBusyId(null);
         return;
       }
       reason = input.trim();
     }
-    const res = await transitionLiteOrderStatusAction(orderId, target, reason);
-    setBusyId(null);
-    if (res.error) {
-      toast.error(res.error);
-      return;
-    }
-    toast.success(`Order ${target}`);
-    router.refresh();
+    React.startTransition(async () => {
+      applyOrderPatch({ id: orderId, lite_status: target });
+      const res = await transitionLiteOrderStatusAction(orderId, target, reason);
+      if (res.error) {
+        toast.error(res.error);
+        router.refresh();
+        return;
+      }
+      toast.success(`Order ${target.replace(/_/g, " ")}`);
+      router.refresh();
+    });
   }
 
   async function handleBookingAction(bookingId: string, target: string) {

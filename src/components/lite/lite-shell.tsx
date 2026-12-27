@@ -17,8 +17,11 @@ import {
   Users,
 } from "lucide-react";
 import type { AuthContext } from "@/lib/auth/session";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
+import { playWhistleOrderSound, unlockAudioContext } from "@/lib/utils/ui-sound";
 import { signOutAction } from "@/services/auth-actions";
+import { toast } from "sonner";
 import { GuideLauncher, GuideProvider } from "@/components/guide/guide-provider";
 
 const LITE_NAV = [
@@ -44,6 +47,48 @@ export function LiteShell({
   const pathname = usePathname();
   const org = authContext.activeOrganisation;
   const orgName = org?.name ?? "My Business";
+
+  React.useEffect(() => {
+    const onGesture = () => unlockAudioContext();
+    window.addEventListener("pointerdown", onGesture, { passive: true });
+    window.addEventListener("keydown", onGesture, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", onGesture);
+      window.removeEventListener("keydown", onGesture);
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (!org?.id) return;
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) return;
+
+    const channel = supabase
+      .channel(`lite-shell-orders-${org.id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "orders",
+          filter: `organisation_id=eq.${org.id}`,
+        },
+        (payload) => {
+          playWhistleOrderSound();
+          const row = payload.new as { order_number?: string } | undefined;
+          toast.success(
+            row?.order_number
+              ? `New order ${row.order_number} received!`
+              : "New customer order received!"
+          );
+        }
+      )
+      .subscribe();
+
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, [org?.id]);
   const interactionMode = org?.interaction_mode ?? "ordering";
   const supportsOrdering = interactionMode === "ordering" || interactionMode === "both";
   const supportsBookings = interactionMode === "booking" || interactionMode === "both";

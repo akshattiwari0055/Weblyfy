@@ -47,9 +47,15 @@ export function LiteOrderDetailView({
 }) {
   const router = useRouter();
   const id = String(order.id);
-  const st = String(order.lite_status ?? "new");
+  const [st, setOptimisticSt] = React.useOptimistic(
+    String(order.lite_status ?? "new"),
+    (_curr: string, next: string) => next
+  );
+  const [payStatus, setOptimisticPayStatus] = React.useOptimistic(
+    String(order.payment_status ?? "unpaid"),
+    (_curr: string, next: string) => next
+  );
   const fulfilment = String(order.fulfilment_type ?? "pickup");
-  const payStatus = String(order.payment_status ?? "unpaid");
   const items = (order.order_items as Array<Record<string, unknown>>) ?? [];
   const deliveryAddr = order.delivery_address as Record<string, string> | null;
   const phone = String(order.customer_phone ?? "");
@@ -58,7 +64,7 @@ export function LiteOrderDetailView({
     String(order.internal_notes ?? "")
   );
   const [savingNotes, setSavingNotes] = React.useState(false);
-  const [busy, setBusy] = React.useState(false);
+  const [busy] = React.useState(false);
 
   async function handleStatus(target: string) {
     let reason: string | undefined;
@@ -67,27 +73,31 @@ export function LiteOrderDetailView({
       if (!input || !input.trim()) return;
       reason = input.trim();
     }
-    setBusy(true);
-    const res = await transitionLiteOrderStatusAction(id, target, reason);
-    setBusy(false);
-    if (res.error) {
-      toast.error(res.error);
-      return;
-    }
-    toast.success(`Order marked ${target.replace(/_/g, " ")}.`);
-    router.refresh();
+    React.startTransition(async () => {
+      setOptimisticSt(target);
+      const res = await transitionLiteOrderStatusAction(id, target, reason);
+      if (res.error) {
+        toast.error(res.error);
+        router.refresh();
+        return;
+      }
+      toast.success(`Order marked ${target.replace(/_/g, " ")}.`);
+      router.refresh();
+    });
   }
 
   async function handleMarkPaid() {
-    setBusy(true);
-    const res = await markLiteOrderPaidAction(id);
-    setBusy(false);
-    if (res.error) {
-      toast.error(res.error);
-      return;
-    }
-    toast.success("Payment recorded as paid.");
-    router.refresh();
+    React.startTransition(async () => {
+      setOptimisticPayStatus("paid");
+      const res = await markLiteOrderPaidAction(id);
+      if (res.error) {
+        toast.error(res.error);
+        router.refresh();
+        return;
+      }
+      toast.success("Payment recorded as paid.");
+      router.refresh();
+    });
   }
 
   async function handleSaveNotes() {

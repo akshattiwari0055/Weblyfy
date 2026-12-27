@@ -1,7 +1,8 @@
+import { cache } from "react";
 import type { PublicBusinessPagePayload } from "@/constants/business-page";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export async function getPublicBusinessPageBySlug(
+export const getPublicBusinessPageBySlug = cache(async function getPublicBusinessPageBySlug(
   slug: string
 ): Promise<PublicBusinessPagePayload | null> {
   if (!slug || !slug.trim()) return null;
@@ -14,7 +15,7 @@ export async function getPublicBusinessPageBySlug(
 
   if (error || !data) return null;
   return data as PublicBusinessPagePayload;
-}
+});
 
 export async function getOwnerBusinessPageData(organisationId: string) {
   const supabase = await createSupabaseServerClient();

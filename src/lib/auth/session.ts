@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ROLE_PERMISSIONS, type Permission } from "@/constants/roles";
@@ -36,7 +37,7 @@ export function hasPermission(
   return ROLE_PERMISSIONS[role].includes(permission);
 }
 
-export async function getAuthContext(): Promise<AuthContext | null> {
+export const getAuthContext = cache(async function getAuthContext(): Promise<AuthContext | null> {
   const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
 
@@ -115,7 +116,7 @@ export async function getAuthContext(): Promise<AuthContext | null> {
     outlets,
     activeOutlet,
   };
-}
+});
 
 export async function requireAuthContext(): Promise<AuthContext> {
   const ctx = await getAuthContext();

@@ -112,16 +112,16 @@ export function LoginForm({
         </div>
 
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <Label
               htmlFor="password"
-              className="text-[13px] font-medium text-zinc-200"
+              className="text-[13px] font-medium text-zinc-200 whitespace-nowrap"
             >
               Password
             </Label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-[#E92750] transition-colors hover:text-[#fb7185] hover:underline"
+              className="text-xs font-medium text-[#E92750] whitespace-nowrap transition-colors hover:text-[#fb7185] hover:underline"
             >
               Forgot password?
             </Link>

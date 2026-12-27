@@ -82,11 +82,11 @@ export function HeroShowcase() {
         </aside>
 
         {/* Main Dashboard Panel */}
-        <div className="min-w-0 flex-1 p-5 sm:p-6">
+        <div className="min-w-0 flex-1 p-4 sm:p-6">
           {/* Header */}
-          <div className="flex items-start justify-between gap-3 border-b border-white/[0.07] pb-4">
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#F4F4F6]">
+          <div className="flex items-start justify-between gap-2.5 border-b border-white/[0.07] pb-3.5 sm:gap-3 sm:pb-4">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-semibold text-[#F4F4F6] sm:text-sm">
                 Malabar Hospitality Group
               </p>
               <p className="mt-1 flex items-center gap-1.5 text-[11px] text-zinc-400">
@@ -94,33 +94,37 @@ export function HeroShowcase() {
                   className="h-3 w-3 shrink-0 text-emerald-400"
                   aria-hidden="true"
                 />
-                <span>All systems operational</span>
+                <span className="truncate">All systems operational</span>
               </p>
             </div>
-            <span className="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-400">
+            <span className="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-400 sm:px-2.5">
               VERIFIED
             </span>
           </div>
 
           {/* Metrics Row: Outlets, Roles, Isolation */}
-          <div className="mt-4 grid grid-cols-3 gap-2.5 tabular-nums">
-            <div className="rounded-xl border border-white/[0.07] bg-[#17171F] p-3">
-              <p className="text-[11px] font-medium text-zinc-400">Outlets</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-[#F4F4F6]">
+          <div className="mt-4 grid grid-cols-3 gap-2 tabular-nums sm:gap-2.5">
+            <div className="min-w-0 rounded-xl border border-white/[0.07] bg-[#17171F] p-2.5 sm:p-3">
+              <p className="truncate text-[10px] font-medium text-zinc-400 sm:text-[11px]">
+                Outlets
+              </p>
+              <p className="mt-1 font-mono text-base font-semibold text-[#F4F4F6] sm:text-lg">
                 04
               </p>
             </div>
-            <div className="rounded-xl border border-white/[0.07] bg-[#17171F] p-3">
-              <p className="text-[11px] font-medium text-zinc-400">Roles</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-[#F4F4F6]">
+            <div className="min-w-0 rounded-xl border border-white/[0.07] bg-[#17171F] p-2.5 sm:p-3">
+              <p className="truncate text-[10px] font-medium text-zinc-400 sm:text-[11px]">
+                Roles
+              </p>
+              <p className="mt-1 font-mono text-base font-semibold text-[#F4F4F6] sm:text-lg">
                 08
               </p>
             </div>
-            <div className="rounded-xl border border-[#E62E4D]/25 bg-[#1F1319] p-3">
-              <p className="text-[11px] font-medium text-rose-200/80">
+            <div className="min-w-0 rounded-xl border border-[#E62E4D]/25 bg-[#1F1319] p-2.5 sm:p-3">
+              <p className="truncate text-[10px] font-medium text-rose-200/80 sm:text-[11px]">
                 Isolation
               </p>
-              <p className="mt-1 font-mono text-lg font-semibold text-[#FB7185]">
+              <p className="mt-1 font-mono text-base font-semibold text-[#FB7185] sm:text-lg">
                 RLS
               </p>
             </div>
@@ -175,6 +179,15 @@ export function HeroShowcase() {
                   </span>
                 </div>
               ))}
+            </div>
+            {/* Mobile compact section bar */}
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/[0.07] pt-3 sm:hidden">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+                Access · Hotel Owner
+              </span>
+              <span className="font-mono text-[10px] text-rose-300">
+                5 Modules
+              </span>
             </div>
           </div>
         </div>

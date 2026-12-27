@@ -89,10 +89,10 @@ export function MarketingNavbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-2.5 sm:px-6 pointer-events-none">
+    <header className="fixed inset-x-0 top-0 z-40 px-2.5 pt-2 sm:px-6 sm:pt-2.5 pointer-events-none">
       <div
         className={cn(
-          "pointer-events-auto mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-2xl border px-4 transition-[background-color,border-color,box-shadow,max-width] duration-300 ease-out sm:px-5",
+          "pointer-events-auto mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3 transition-[background-color,border-color,box-shadow,max-width] duration-300 ease-out sm:gap-3 sm:px-5",
           scrolled
             ? "max-w-6xl border-white/[0.12] bg-[#101017]/85 shadow-[0_18px_48px_-14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
             : "border-white/[0.06] bg-[#0B0B10]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-lg"

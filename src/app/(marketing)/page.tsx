@@ -227,10 +227,10 @@ export default function MarketingPage() {
             className="pointer-events-none absolute right-[-10%] top-20 h-[420px] w-[420px] rounded-full bg-rose-700/15 blur-[120px]"
           />
 
-          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-24 lg:pt-20">
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-14 pt-8 sm:gap-12 sm:px-6 sm:pb-24 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-24 lg:pt-20">
             {/* Left Column: Left-Aligned Copy */}
             <Reveal className="lg:col-span-6">
-              <h1 className="text-[38px] font-bold leading-[1.08] tracking-[-0.03em] text-[#F4F4F6] sm:text-5xl xl:text-[56px]">
+              <h1 className="text-[31px] font-bold leading-[1.09] tracking-[-0.03em] text-[#F4F4F6] min-[390px]:text-[36px] sm:text-5xl xl:text-[56px]">
                 Hospitality software
                 <br />
                 built for{" "}
@@ -239,16 +239,16 @@ export default function MarketingPage() {
                 <span className="text-[#F43F5E]">scale.</span>
               </h1>
 
-              <p className="mt-6 max-w-lg text-base leading-[1.65] text-zinc-400">
+              <p className="mt-5 max-w-lg text-[15px] leading-[1.65] text-zinc-400 sm:mt-6 sm:text-base">
                 One platform. Every table. Every order. Unify restaurant dining
                 rooms, hotel outlets, kitchen preparation, and role-based access
                 control on a single commercial platform.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <Link
                   href="/register"
-                  className="group inline-flex h-11 items-center gap-2 rounded-lg bg-[#E62E4D] px-6 text-sm font-medium text-white transition-colors hover:bg-[#d42643] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/70"
+                  className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#E62E4D] px-6 text-sm font-medium text-white transition-colors hover:bg-[#d42643] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/70 sm:w-auto"
                 >
                   <span>Start workspace</span>
                   <ArrowRight
@@ -259,31 +259,31 @@ export default function MarketingPage() {
 
                 <Link
                   href="/login"
-                  className="inline-flex h-11 items-center rounded-lg border border-white/[0.14] bg-transparent px-6 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-white/[0.14] bg-transparent px-6 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60 sm:w-auto"
                 >
                   Sign in
                 </Link>
               </div>
 
               {/* Feature Highlights with Subtle Separators */}
-              <div className="mt-10 flex flex-wrap items-center gap-y-2.5 border-t border-white/[0.08] pt-6 text-xs font-medium text-zinc-400">
-                <span className="inline-flex items-center gap-2 pr-4 sm:border-r sm:border-white/[0.1]">
+              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-white/[0.08] pt-5 text-xs font-medium text-zinc-400 sm:mt-10 sm:gap-x-0 sm:pt-6">
+                <span className="inline-flex items-center gap-2 sm:border-r sm:border-white/[0.1] sm:pr-4">
                   <Building2
-                    className="h-3.5 w-3.5 text-[#F43F5E]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#F43F5E]"
                     aria-hidden="true"
                   />
                   Hotel &amp; Outlet Hierarchy
                 </span>
-                <span className="inline-flex items-center gap-2 pr-4 sm:border-r sm:border-white/[0.1] sm:pl-4">
+                <span className="inline-flex items-center gap-2 sm:border-r sm:border-white/[0.1] sm:px-4">
                   <ShieldCheck
-                    className="h-3.5 w-3.5 text-[#F43F5E]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#F43F5E]"
                     aria-hidden="true"
                   />
                   PostgreSQL RLS
                 </span>
                 <span className="inline-flex items-center gap-2 sm:pl-4">
                   <MonitorSmartphone
-                    className="h-3.5 w-3.5 text-[#F43F5E]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#F43F5E]"
                     aria-hidden="true"
                   />
                   Desktop &amp; Mobile
@@ -353,7 +353,7 @@ export default function MarketingPage() {
         {/* Core Architecture Pillars */}
         <section
           id="architecture"
-          className="relative scroll-mt-24 border-y border-white/[0.06] bg-[#0D0D14] py-20 sm:py-24"
+          className="relative scroll-mt-24 border-y border-white/[0.06] bg-[#0D0D14] py-14 sm:py-20 lg:py-24"
         >
           <div
             aria-hidden="true"
@@ -421,7 +421,7 @@ export default function MarketingPage() {
         </section>
 
         {/* Interactive Module Showcase */}
-        <section id="modules" className="relative scroll-mt-24 py-20 sm:py-24">
+        <section id="modules" className="relative scroll-mt-24 py-14 sm:py-20 lg:py-24">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(159,18,57,0.16)_0%,transparent_70%)] blur-3xl"
@@ -450,7 +450,7 @@ export default function MarketingPage() {
         {/* Operational Workflow */}
         <section
           id="workflow"
-          className="relative scroll-mt-24 border-y border-white/[0.06] bg-[#0D0D14] py-20 sm:py-24"
+          className="relative scroll-mt-24 border-y border-white/[0.06] bg-[#0D0D14] py-14 sm:py-20 lg:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="max-w-2xl">
@@ -489,7 +489,7 @@ export default function MarketingPage() {
         </section>
 
         {/* Venues Grid */}
-        <section id="venues" className="scroll-mt-24 py-20 sm:py-24">
+        <section id="venues" className="scroll-mt-24 py-14 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="mx-auto max-w-2xl text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
@@ -524,7 +524,7 @@ export default function MarketingPage() {
         </section>
 
         {/* Operator Perspectives */}
-        <section className="border-t border-white/[0.06] bg-[#0D0D14] py-20 sm:py-24">
+        <section className="border-t border-white/[0.06] bg-[#0D0D14] py-14 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
@@ -564,7 +564,7 @@ export default function MarketingPage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-24">
+        <section id="faq" className="scroll-mt-24 border-t border-white/[0.06] py-14 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <Reveal className="text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-400">
@@ -582,10 +582,10 @@ export default function MarketingPage() {
         </section>
 
         {/* Final CTA Banner */}
-        <section className="px-4 pb-24 pt-6 sm:px-6 lg:px-8">
+        <section className="px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-6 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <Reveal>
-              <div className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[#101017] px-6 py-16 text-center shadow-[0_24px_70px_-30px_rgba(0,0,0,0.85)] sm:px-12 sm:py-20">
+              <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101017] px-5 py-12 text-center shadow-[0_24px_70px_-30px_rgba(0,0,0,0.85)] sm:rounded-3xl sm:px-12 sm:py-20">
                 {/* Subtle architectural grid inside card */}
                 <div
                   aria-hidden="true"
@@ -608,7 +608,7 @@ export default function MarketingPage() {
                     <span aria-hidden="true" className="h-px w-5 bg-rose-500/60" />
                   </p>
 
-                  <h2 className="mt-5 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#F4F4F6] sm:text-[42px]">
+                  <h2 className="mt-5 text-[28px] font-bold leading-[1.14] tracking-[-0.03em] text-[#F4F4F6] sm:text-[42px]">
                     Ready to unify your
                     <br />
                     restaurant or{" "}
@@ -620,10 +620,10 @@ export default function MarketingPage() {
                     multi-outlet governance built in from day one.
                   </p>
 
-                  <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                  <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                     <Link
                       href="/register"
-                      className="group inline-flex h-11 items-center gap-2 rounded-lg bg-[#E62E4D] px-7 text-sm font-medium text-white transition-colors hover:bg-[#d42643] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/70"
+                      className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#E62E4D] px-7 text-sm font-medium text-white transition-colors hover:bg-[#d42643] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/70 sm:w-auto"
                     >
                       <span>Create workspace</span>
                       <ArrowRight
@@ -633,7 +633,7 @@ export default function MarketingPage() {
                     </Link>
                     <Link
                       href="/login"
-                      className="inline-flex h-11 items-center rounded-lg border border-white/[0.14] bg-white/[0.02] px-6 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62E4D]/60"
+                      className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-white/[0.14] bg-white/[0.02] px-6 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E92750]/60 sm:w-auto"
                     >
                       Sign in
                     </Link>
@@ -662,9 +662,9 @@ export default function MarketingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.07] bg-[#08080C] py-14">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-          <div className="space-y-4">
+      <footer className="border-t border-white/[0.07] bg-[#08080C] py-12 sm:py-14">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-4 lg:px-8">
+          <div className="col-span-2 space-y-4 lg:col-span-1">
             <WeblyfyLogo showTagline size="sm" inverted />
             <p className="text-xs leading-relaxed text-zinc-400">
               {SITE_CONFIG.tagline} Enterprise multi-tenant Restaurant Operating

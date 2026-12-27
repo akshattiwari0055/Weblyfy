@@ -155,12 +155,13 @@ export function FeatureTabs() {
 
   return (
     <div className="space-y-8">
-      {/* Pill Tabs */}
-      <div
-        role="tablist"
-        aria-label="Weblyfy Key Features"
-        className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-1.5 backdrop-blur-md sm:rounded-full"
-      >
+      {/* Pill Tabs — horizontally scrollable single strip on mobile */}
+      <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <div
+          role="tablist"
+          aria-label="Weblyfy Key Features"
+          className="mx-auto flex w-max min-w-0 items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.025] p-1.5 backdrop-blur-md sm:w-fit sm:max-w-full sm:flex-wrap sm:justify-center"
+        >
         {FEATURE_TABS.map((tab, idx) => {
           const isSelected = tab.id === activeId;
           const TabIcon = tab.icon;
@@ -196,6 +197,7 @@ export function FeatureTabs() {
             </button>
           );
         })}
+        </div>
       </div>
 
       {/* Tab Content Panel */}
@@ -204,7 +206,7 @@ export function FeatureTabs() {
         role="tabpanel"
         aria-labelledby={`feature-tab-${activeTab.id}`}
         tabIndex={0}
-        className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-gradient-to-b from-[#14141d]/95 to-[#0e0e15]/95 p-6 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60 sm:p-10"
+        className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-[#14141d]/95 to-[#0e0e15]/95 p-4 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60 sm:rounded-3xl sm:p-10"
       >
         {/* Subtle burgundy ambient light */}
         <div
@@ -216,11 +218,11 @@ export function FeatureTabs() {
           {/* Left Glass Console Preview */}
           <div className="lg:col-span-6">
             <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <div className="rounded-xl border border-white/[0.08] bg-[#0B0B10]/90 p-5">
+              <div className="rounded-xl border border-white/[0.08] bg-[#0B0B10]/90 p-3.5 sm:p-5">
                 {/* Minimal window chrome */}
-                <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                <div className="flex flex-col items-start gap-2 border-b border-white/[0.07] pb-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 max-w-full items-center gap-2.5">
+                    <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
                       <span className="h-2 w-2 rounded-full bg-white/15" />
                       <span className="h-2 w-2 rounded-full bg-white/15" />
                       <span className="h-2 w-2 rounded-full bg-rose-500/70" />
@@ -238,7 +240,7 @@ export function FeatureTabs() {
                   {activeTab.previewRows.map((row) => (
                     <div
                       key={row.label}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] px-4 py-3 text-xs transition-colors duration-200 hover:border-rose-500/25 hover:bg-white/[0.045]"
+                      className="flex items-center justify-between gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-2.5 text-xs transition-colors duration-200 hover:border-rose-500/25 hover:bg-white/[0.045] sm:gap-3 sm:px-4 sm:py-3"
                     >
                       <div className="min-w-0">
                         <p className="truncate font-medium text-zinc-100">

@@ -45,7 +45,7 @@ export function FaqAccordion({ items, variant = "light" }: FaqAccordionProps) {
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               className={cn(
-                "flex w-full items-center justify-between gap-4 rounded-2xl px-6 py-4 text-left focus-visible:outline-none focus-visible:ring-2 cursor-pointer",
+                "flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 cursor-pointer sm:gap-4 sm:px-6 sm:py-4",
                 isDark
                   ? "focus-visible:ring-rose-500/60"
                   : "focus-visible:ring-ring"
@@ -89,7 +89,7 @@ export function FaqAccordion({ items, variant = "light" }: FaqAccordionProps) {
               <div className="overflow-hidden">
                 <p
                   className={cn(
-                    "px-6 pb-5 text-sm leading-relaxed",
+                    "px-4 pb-4 text-sm leading-relaxed sm:px-6 sm:pb-5",
                     isDark ? "text-zinc-400" : "text-muted-foreground"
                   )}
                 >

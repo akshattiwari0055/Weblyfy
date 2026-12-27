@@ -28,7 +28,7 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
   const { isConfigured } = getSupabaseEnv();
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col overflow-hidden bg-[#0B0B10] text-[#F4F4F6] selection:bg-[#E92750]/30 selection:text-white">
+    <div className="relative flex min-h-dvh w-full flex-col overflow-x-clip bg-[#0B0B10] text-[#F4F4F6] selection:bg-[#E92750]/30 selection:text-white">
       {/* Subtle architectural grid matching the landing page */}
       <div
         aria-hidden="true"
@@ -49,9 +49,9 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
       />
 
       {/* Main Content Grid */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 py-8 sm:px-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-12 xl:gap-16">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-6 sm:px-8 sm:py-10 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-12 xl:gap-16">
         {/* Mobile Compact Brand Header */}
-        <div className="mb-8 flex items-center lg:hidden">
+        <div className="mb-6 flex items-center lg:hidden">
           <Link
             href="/"
             className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E92750]/60"
@@ -192,7 +192,7 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
             </div>
           )}
 
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0F0F15] p-6 shadow-[0_28px_72px_-24px_rgba(0,0,0,0.9)] sm:p-8">
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0F0F15] p-5 shadow-[0_28px_72px_-24px_rgba(0,0,0,0.9)] sm:p-8">
             {/* Subtle burgundy ambient corner accents inside card */}
             <svg
               aria-hidden="true"
@@ -258,7 +258,7 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
       </div>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/[0.06] px-5 py-4 text-xs text-zinc-400 sm:px-8">
+      <footer className="relative z-10 border-t border-white/[0.06] px-4 py-4 text-[11px] text-zinc-400 sm:px-8 sm:text-xs">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
           <span>© 2026 Weblyfy Technologies.</span>
           <span className="hidden text-zinc-400 md:inline-flex md:items-center md:gap-4">

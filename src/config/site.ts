@@ -30,24 +30,22 @@ export const DASHBOARD_NAV_ITEMS: NavItem[] = [
   {
     id: "overview",
     label: "Overview",
-    href: "/overview",
+    href: "/dashboard",
     icon: "layout-dashboard",
   },
   {
     id: "outlets",
     label: "Outlets",
-    href: "/overview?section=outlets",
+    href: "/dashboard/outlets",
     icon: "store",
     requiredPermission: "outlet:view",
-    comingSoon: true,
   },
   {
     id: "tables",
     label: "Tables & Floor",
-    href: "/overview?section=tables",
+    href: "/dashboard/tables",
     icon: "utensils",
     requiredPermission: "operations:tables",
-    comingSoon: true,
   },
   {
     id: "kitchen",
@@ -68,10 +66,9 @@ export const DASHBOARD_NAV_ITEMS: NavItem[] = [
   {
     id: "team",
     label: "Team & Roles",
-    href: "/overview?section=team",
+    href: "/dashboard/business",
     icon: "users",
     requiredPermission: "membership:manage",
-    comingSoon: true,
   },
   {
     id: "platform",
@@ -83,9 +80,8 @@ export const DASHBOARD_NAV_ITEMS: NavItem[] = [
   {
     id: "settings",
     label: "Organisation",
-    href: "/overview?section=settings",
+    href: "/dashboard/business",
     icon: "settings",
     requiredPermission: "organisation:manage",
-    comingSoon: true,
   },
 ];

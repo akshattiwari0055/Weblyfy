@@ -126,8 +126,8 @@ export async function requireAuthContext(): Promise<AuthContext> {
 }
 
 export function resolveLandingRoute(ctx: AuthContext): string {
-  if (ctx.isPlatformAdmin) {
-    return "/overview";
+  if (ctx.isPlatformAdmin && ctx.memberships.length === 0) {
+    return "/admin";
   }
 
   if (ctx.memberships.length === 0) {
@@ -139,5 +139,9 @@ export function resolveLandingRoute(ctx: AuthContext): string {
     return "/pending-approval";
   }
 
-  return "/overview";
+  if (orgStatus === "approved") {
+    return "/dashboard";
+  }
+
+  return ctx.isPlatformAdmin ? "/admin" : "/dashboard";
 }

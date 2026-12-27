@@ -590,10 +590,6 @@ $$;
 REVOKE ALL ON FUNCTION public.place_lite_storefront_order(TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, JSONB, JSONB, BOOLEAN) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.place_lite_storefront_order(TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, JSONB, JSONB, BOOLEAN) TO anon, authenticated;
 
-
-REVOKE ALL ON FUNCTION public.place_lite_storefront_order(TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, JSONB, JSONB) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.place_lite_storefront_order(TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, JSONB, JSONB) TO anon, authenticated;
-
 -- 10. Public Order Tracking RPC (safe fields only, no internal IDs exposed)
 CREATE OR REPLACE FUNCTION public.get_lite_order_by_token(p_order_token TEXT)
 RETURNS JSONB

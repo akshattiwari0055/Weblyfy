@@ -149,6 +149,9 @@ export function resolveLandingRoute(ctx: AuthContext): string {
     if (ctx.activeRole === "cashier") {
       return "/pos";
     }
+    if (ctx.activeOrganisation?.business_mode === "lite") {
+      return "/dashboard/lite";
+    }
     return "/dashboard";
   }
 

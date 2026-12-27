@@ -6,6 +6,11 @@ import {
 } from "../../src/constants/inventory.ts";
 import { computeSalesMetrics } from "../../src/lib/utils/analytics-math.ts";
 import { checkRateLimit } from "../../src/lib/utils/rate-limit.ts";
+import {
+  DEFAULT_LITE_HOURS,
+  getLiteEnabledModules,
+  LITE_BUSINESS_TYPES,
+} from "../../src/constants/lite.ts";
 
 test("convertInventoryUnit converts compatible metric units accurately", () => {
   assert.equal(convertInventoryUnit(2, "kg", "g"), 2000);
@@ -83,4 +88,22 @@ test("checkRateLimit enforces sliding window limits", () => {
   assert.equal(checkRateLimit(key, 2, 60_000).allowed, true);
   assert.equal(checkRateLimit(key, 2, 60_000).allowed, true);
   assert.equal(checkRateLimit(key, 2, 60_000).allowed, false);
+});
+
+test("Weblyfy Lite enabled modules match interaction modes", () => {
+  const ord = getLiteEnabledModules("ordering");
+  assert.equal(ord.ordering, true);
+  assert.equal(ord.bookings, false);
+
+  const book = getLiteEnabledModules("booking");
+  assert.equal(book.ordering, false);
+  assert.equal(book.bookings, true);
+
+  const both = getLiteEnabledModules("both");
+  assert.equal(both.ordering, true);
+  assert.equal(both.bookings, true);
+  assert.equal(both.enquiries, true);
+
+  assert.equal(DEFAULT_LITE_HOURS.length, 7);
+  assert.ok(LITE_BUSINESS_TYPES.some((t) => t.value === "salon"));
 });

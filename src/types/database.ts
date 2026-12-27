@@ -194,6 +194,10 @@ export interface Organisation {
   slug: string;
   organisation_type: OrganisationType;
   status: OrganisationStatus;
+  business_mode?: "lite" | "pro";
+  business_type?: string;
+  interaction_mode?: "ordering" | "booking" | "both" | "enquiry";
+  enabled_modules?: Record<string, boolean>;
   logo_url: string | null;
   legal_name?: string | null;
   description?: string | null;

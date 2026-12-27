@@ -130,3 +130,25 @@ export async function createServiceRequestAction(
     message: "Request sent to your server.",
   };
 }
+
+export async function submitQuickOrderFeedbackAction(input: {
+  orderToken: string;
+  rating: number;
+  message?: string;
+}): Promise<{ success?: boolean; error?: string }> {
+  if (!input.orderToken || input.rating < 1 || input.rating > 5) {
+    return { error: "Please select a rating between 1 and 5 stars." };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "Database not configured." };
+
+  const { error } = await supabase.rpc("submit_quick_order_feedback", {
+    p_order_token: input.orderToken.trim(),
+    p_rating: Math.round(input.rating),
+    p_message: input.message?.trim() || null,
+  });
+
+  if (error) return { error: error.message };
+  return { success: true };
+}

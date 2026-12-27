@@ -41,6 +41,7 @@ export function RestaurantsTable({
   const [search, setSearch] = React.useState(initialQuery);
   const [statusFilter, setStatusFilter] = React.useState<string>("all");
   const [subFilter, setSubFilter] = React.useState<string>("all");
+  const [modeFilter, setModeFilter] = React.useState<string>("all");
   const [page, setPage] = React.useState(1);
 
   const [selectedOrg, setSelectedOrg] =
@@ -63,9 +64,11 @@ export function RestaurantsTable({
         statusFilter === "all" || org.status === statusFilter;
       const matchesSub =
         subFilter === "all" || org.subscriptionStatus === subFilter;
-      return matchesSearch && matchesStatus && matchesSub;
+      const matchesMode =
+        modeFilter === "all" || org.business_mode === modeFilter;
+      return matchesSearch && matchesStatus && matchesSub && matchesMode;
     });
-  }, [organisations, search, statusFilter, subFilter]);
+  }, [organisations, search, statusFilter, subFilter, modeFilter]);
 
   const totalPages = Math.max(Math.ceil(filtered.length / PAGE_SIZE), 1);
   const currentPage = Math.min(page, totalPages);
@@ -135,6 +138,20 @@ export function RestaurantsTable({
           </select>
 
           <select
+            aria-label="Filter by business mode"
+            value={modeFilter}
+            onChange={(e) => {
+              setModeFilter(e.target.value);
+              setPage(1);
+            }}
+            className="h-9 rounded-lg border border-border bg-background px-3 text-xs text-foreground focus:border-accent focus:outline-none"
+          >
+            <option value="all">All Modes (Lite &amp; Pro)</option>
+            <option value="lite">Weblyfy Lite</option>
+            <option value="pro">Weblyfy Pro</option>
+          </select>
+
+          <select
             aria-label="Filter by subscription status"
             value={subFilter}
             onChange={(e) => {
@@ -176,9 +193,14 @@ export function RestaurantsTable({
                 {paginated.map((org) => (
                   <tr key={org.id} className="transition-colors hover:bg-muted/40">
                     <td className="px-4 py-3.5 font-medium text-foreground">
-                      <div>{org.name}</div>
+                      <div className="flex items-center gap-2">
+                        <span>{org.name}</span>
+                        <Badge variant="outline" className="text-[10px] uppercase">
+                          {org.business_mode}
+                        </Badge>
+                      </div>
                       <div className="font-mono text-[11px] text-muted-foreground">
-                        /{org.slug}
+                        /{org.slug} • {org.business_type.replace(/_/g, " ")}
                       </div>
                     </td>
                     <td className="px-4 py-3.5 text-muted-foreground">

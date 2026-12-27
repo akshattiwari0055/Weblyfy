@@ -204,3 +204,151 @@ export async function markAllLiteNotificationsReadAction() {
   revalidatePath("/dashboard/lite");
   return { success: true };
 }
+
+export async function saveLiteBusinessInfoAction(params: {
+  name: string;
+  description?: string;
+  phone?: string;
+  email?: string;
+  address?: string;
+  city?: string;
+  postal_code?: string;
+  website?: string;
+  whatsapp_enabled?: boolean;
+  whatsapp_number?: string;
+  instagram_url?: string;
+  facebook_url?: string;
+}) {
+  let org;
+  try {
+    org = (await requireOrgOwner()).org;
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Unauthorized" };
+  }
+
+  if (!params.name || params.name.trim().length < 2) {
+    return { error: "Business name must be at least 2 characters." };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "Database not configured." };
+
+  const [orgRes, settingsRes, brandRes] = await Promise.all([
+    supabase
+      .from("organisations")
+      .update({
+        name: params.name.trim(),
+        description: params.description?.trim() || null,
+        phone: params.phone?.trim() || null,
+        email: params.email?.trim() || null,
+        full_address: params.address?.trim() || null,
+        city: params.city?.trim() || null,
+        postal_code: params.postal_code?.trim() || null,
+        website: params.website?.trim() || null,
+      })
+      .eq("id", org.id),
+    supabase.from("business_page_settings").upsert(
+      {
+        organisation_id: org.id,
+        whatsapp_enabled: Boolean(params.whatsapp_enabled),
+        whatsapp_number: params.whatsapp_number?.trim() || null,
+      },
+      { onConflict: "organisation_id" }
+    ),
+    supabase.from("organisation_branding").upsert(
+      {
+        organisation_id: org.id,
+        instagram_url: params.instagram_url?.trim() || null,
+        facebook_url: params.facebook_url?.trim() || null,
+      },
+      { onConflict: "organisation_id" }
+    ),
+  ]);
+
+  if (orgRes.error) return { error: orgRes.error.message };
+  if (settingsRes.error) return { error: settingsRes.error.message };
+  if (brandRes.error) return { error: brandRes.error.message };
+
+  revalidatePath("/dashboard/lite");
+  revalidatePath("/dashboard/lite/settings");
+  revalidatePath(`/b/${org.slug}`);
+  return { success: true };
+}
+
+export async function saveLiteNotificationPrefsAction(prefs: {
+  new_order: boolean;
+  new_booking: boolean;
+  cancellations: boolean;
+  payments: boolean;
+  sound: boolean;
+}) {
+  let org;
+  try {
+    org = (await requireOrgOwner()).org;
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Unauthorized" };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "Database not configured." };
+
+  const { error } = await supabase.from("business_page_settings").upsert(
+    {
+      organisation_id: org.id,
+      notification_preferences: prefs,
+    },
+    { onConflict: "organisation_id" }
+  );
+
+  if (error) return { error: error.message };
+  revalidatePath("/dashboard/lite/settings");
+  return { success: true };
+}
+
+export async function dismissLiteChecklistAction() {
+  let org;
+  try {
+    org = (await requireOrgOwner()).org;
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Unauthorized" };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "Database not configured." };
+
+  const { error } = await supabase
+    .from("business_page_settings")
+    .upsert(
+      { organisation_id: org.id, setup_checklist_dismissed: true },
+      { onConflict: "organisation_id" }
+    );
+
+  if (error) return { error: error.message };
+  revalidatePath("/dashboard/lite");
+  return { success: true };
+}
+
+export async function upgradeLiteToProAction(planId?: string) {
+  let org;
+  try {
+    org = (await requireOrgOwner()).org;
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Unauthorized" };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "Database not configured." };
+
+  const { data, error } = await supabase.rpc("upgrade_lite_to_pro", {
+    p_organisation_id: org.id,
+    p_plan_id: planId || null,
+  });
+
+  if (error) return { error: error.message };
+
+  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/lite");
+  revalidatePath("/dashboard/upgrade");
+  revalidatePath(`/b/${org.slug}`);
+  return { success: true, data };
+}

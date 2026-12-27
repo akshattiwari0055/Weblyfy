@@ -15,6 +15,8 @@ export interface AdminOrganisationRow {
   name: string;
   slug: string;
   organisation_type: Organisation["organisation_type"];
+  business_mode: "lite" | "pro";
+  business_type: string;
   status: Organisation["status"];
   created_at: string;
   ownerName: string;
@@ -171,6 +173,8 @@ export async function getAdminOrganisations(): Promise<AdminOrganisationRow[]> {
       name: org.name,
       slug: org.slug,
       organisation_type: org.organisation_type,
+      business_mode: org.business_mode === "lite" ? "lite" : "pro",
+      business_type: org.business_type ?? org.organisation_type,
       status: org.status,
       created_at: org.created_at,
       ownerName: owner?.profile?.full_name || "Unassigned",

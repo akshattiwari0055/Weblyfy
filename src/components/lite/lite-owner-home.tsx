@@ -28,7 +28,10 @@ import {
   transitionLiteBookingStatusAction,
   transitionLiteOrderStatusAction,
 } from "@/services/lite-ordering-actions";
-import { toggleLiteAvailabilityAction } from "@/services/lite-ops-actions";
+import {
+  dismissLiteChecklistAction,
+  toggleLiteAvailabilityAction,
+} from "@/services/lite-ops-actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -66,6 +69,8 @@ export function LiteOwnerHome({
   initialOrders,
   initialBookings,
   unreadNotifications,
+  checklist,
+  checklistDismissed,
 }: {
   organisation: {
     id: string;
@@ -85,6 +90,8 @@ export function LiteOwnerHome({
   initialOrders: Array<Record<string, unknown>>;
   initialBookings: Array<Record<string, unknown>>;
   unreadNotifications: number;
+  checklist: Array<{ label: string; done: boolean; href: string }>;
+  checklistDismissed: boolean;
 }) {
   const router = useRouter();
   const [soundEnabled, setSoundEnabled] = React.useState(true);
@@ -614,6 +621,51 @@ export function LiteOwnerHome({
           </Link>
         </div>
       </section>
+
+      {/* Setup Completion Checklist */}
+      {!checklistDismissed && (
+        <section className="rounded-2xl border border-[#E5E7EB] dark:border-[#263244] bg-white dark:bg-[#111827] p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC]">
+                Business Setup Checklist
+              </h2>
+              <p className="text-xs text-[#64748B]">
+                {checklist.filter((c) => c.done).length} of {checklist.length} completed
+              </p>
+            </div>
+            {checklist.every((c) => c.done) && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  void dismissLiteChecklistAction().then(() => router.refresh())
+                }
+              >
+                Dismiss
+              </Button>
+            )}
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {checklist.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={cn(
+                  "flex items-center justify-between rounded-xl border px-3 py-2.5 text-xs transition",
+                  item.done
+                    ? "border-emerald-200 bg-emerald-50/50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300"
+                    : "border-[#E5E7EB] dark:border-[#263244] hover:border-[#CBD5E1]"
+                )}
+              >
+                <span className="font-medium">{item.label}</span>
+                <span className="font-bold">{item.done ? "Done" : "Set up →"}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

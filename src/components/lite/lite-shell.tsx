@@ -10,7 +10,9 @@ import {
   Home,
   LogOut,
   Package,
+  Settings,
   ShoppingBag,
+  Sparkles,
   Store,
   Users,
 } from "lucide-react";
@@ -27,6 +29,8 @@ const LITE_NAV = [
   { label: "Notifications", href: "/dashboard/lite/notifications", icon: Bell },
   { label: "Products", href: "/dashboard/business-page/catalogue", icon: Package },
   { label: "My Business", href: "/dashboard/business-page", icon: Store },
+  { label: "Settings", href: "/dashboard/lite/settings", icon: Settings },
+  { label: "Upgrade to Pro", href: "/dashboard/upgrade", icon: Sparkles },
 ];
 
 const MOBILE_NAV = [

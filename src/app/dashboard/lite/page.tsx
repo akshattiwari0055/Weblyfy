@@ -31,6 +31,51 @@ export default async function LiteDashboardHomePage() {
     LITE_BUSINESS_TYPES.find((t) => t.value === org.business_type)?.label ??
     "Local Business";
 
+  const paymentConfigured = Boolean(
+    ops.settings?.pay_at_shop_enabled ||
+      ops.settings?.cod_enabled ||
+      ops.settings?.online_payment_enabled
+  );
+  const isPublished = ops.settings?.is_published !== false;
+
+  const checklist = [
+    {
+      label: "Add business logo",
+      done: Boolean(org.logo_url),
+      href: "/dashboard/business-page/appearance",
+    },
+    {
+      label: "Add business description",
+      done: Boolean(org.description && org.description.trim().length > 5),
+      href: "/dashboard/lite/settings",
+    },
+    {
+      label: "Add products or services",
+      done: ops.productCount > 0,
+      href: "/dashboard/business-page/catalogue",
+    },
+    {
+      label: "Set business hours",
+      done: ops.hours.length > 0,
+      href: "/dashboard/lite/settings",
+    },
+    {
+      label: "Configure payment methods",
+      done: paymentConfigured,
+      href: "/dashboard/lite/settings",
+    },
+    {
+      label: "Publish business page",
+      done: isPublished,
+      href: "/dashboard/business-page/appearance",
+    },
+    {
+      label: "Generate QR code",
+      done: ops.qrCount > 0,
+      href: "/dashboard/business-page/qr",
+    },
+  ];
+
   return (
     <LiteOwnerHome
       organisation={{
@@ -51,6 +96,8 @@ export default async function LiteDashboardHomePage() {
       initialOrders={ops.orders}
       initialBookings={ops.bookings}
       unreadNotifications={ops.unreadNotifications}
+      checklist={checklist}
+      checklistDismissed={Boolean(ops.settings?.setup_checklist_dismissed)}
     />
   );
 }

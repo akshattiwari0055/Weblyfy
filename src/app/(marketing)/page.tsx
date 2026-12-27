@@ -229,18 +229,6 @@ export default function MarketingPage() {
 
           <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28">
             <Reveal className="space-y-7 lg:col-span-6">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-zinc-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-500" />
-                </span>
-                <span>{SITE_CONFIG.productName}</span>
-                <span aria-hidden="true" className="h-3 w-px bg-white/15" />
-                <span className="font-mono text-[11px] text-rose-300">
-                  Enterprise
-                </span>
-              </div>
-
               <h1 className="text-4xl font-extrabold tracking-[-0.035em] text-white sm:text-5xl xl:text-[58px] lg:leading-[1.06]">
                 <span className="bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent">
                   Hospitality software built for{" "}

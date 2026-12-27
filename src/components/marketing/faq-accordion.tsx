@@ -11,10 +11,12 @@ export interface FaqItem {
 
 interface FaqAccordionProps {
   items: FaqItem[];
+  variant?: "light" | "dark";
 }
 
-export function FaqAccordion({ items }: FaqAccordionProps) {
+export function FaqAccordion({ items, variant = "light" }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = React.useState<number | null>(0);
+  const isDark = variant === "dark";
 
   return (
     <div className="space-y-3">
@@ -26,8 +28,14 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
           <div
             key={item.question}
             className={cn(
-              "rounded-2xl border bg-surface transition-colors",
-              isOpen ? "border-accent/35 shadow-xs" : "border-border"
+              "rounded-2xl border transition-all duration-200",
+              isDark
+                ? isOpen
+                  ? "border-rose-500/30 bg-white/[0.045] shadow-[0_14px_40px_-20px_rgba(230,46,77,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-sm"
+                  : "border-white/[0.08] bg-white/[0.02] hover:border-white/[0.15] hover:bg-white/[0.035]"
+                : isOpen
+                ? "border-accent/35 bg-surface shadow-xs"
+                : "border-border bg-surface"
             )}
           >
             <button
@@ -36,18 +44,35 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 rounded-2xl px-6 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+              className={cn(
+                "flex w-full items-center justify-between gap-4 rounded-2xl px-6 py-4 text-left focus-visible:outline-none focus-visible:ring-2 cursor-pointer",
+                isDark
+                  ? "focus-visible:ring-rose-500/60"
+                  : "focus-visible:ring-ring"
+              )}
             >
-              <span className="text-sm font-semibold text-foreground sm:text-base">
+              <span
+                className={cn(
+                  "text-sm font-semibold sm:text-base",
+                  isDark ? "text-white" : "text-foreground"
+                )}
+              >
                 {item.question}
               </span>
-              <ChevronDown
+              <span
                 className={cn(
-                  "h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200",
-                  isOpen && "rotate-180 text-accent"
+                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-200",
+                  isDark
+                    ? isOpen
+                      ? "rotate-180 border-rose-500/30 bg-rose-500/15 text-rose-400"
+                      : "border-white/[0.1] bg-white/[0.03] text-zinc-400"
+                    : isOpen
+                    ? "rotate-180 border-accent/30 bg-accent/10 text-accent"
+                    : "border-border bg-muted/50 text-muted-foreground"
                 )}
-                aria-hidden="true"
-              />
+              >
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
             </button>
 
             <div
@@ -62,7 +87,12 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="px-6 pb-5 text-sm leading-relaxed text-muted-foreground">
+                <p
+                  className={cn(
+                    "px-6 pb-5 text-sm leading-relaxed",
+                    isDark ? "text-zinc-400" : "text-muted-foreground"
+                  )}
+                >
                   {item.answer}
                 </p>
               </div>

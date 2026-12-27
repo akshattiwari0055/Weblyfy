@@ -6,6 +6,7 @@ interface WeblyfyLogoProps {
   showTagline?: boolean;
   collapsed?: boolean;
   size?: "sm" | "md" | "lg";
+  inverted?: boolean;
 }
 
 export function WeblyfyMark({ className }: { className?: string }) {
@@ -108,6 +109,7 @@ export function WeblyfyLogo({
   showTagline = false,
   collapsed = false,
   size = "md",
+  inverted = false,
 }: WeblyfyLogoProps) {
   const sizeClasses = {
     sm: {
@@ -136,14 +138,20 @@ export function WeblyfyLogo({
         <div className="flex flex-col leading-none">
           <span
             className={cn(
-              "font-extrabold tracking-[-0.035em] text-foreground",
+              "font-extrabold tracking-[-0.035em]",
+              inverted ? "text-white" : "text-foreground",
               sizeClasses.text
             )}
           >
             Weblyfy
           </span>
           {showTagline && (
-            <span className="mt-1 text-[11px] font-medium tracking-wide text-muted-foreground">
+            <span
+              className={cn(
+                "mt-1 text-[11px] font-medium tracking-wide",
+                inverted ? "text-zinc-400" : "text-muted-foreground"
+              )}
+            >
               Restaurant Operating System
             </span>
           )}

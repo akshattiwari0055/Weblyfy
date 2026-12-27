@@ -3,6 +3,8 @@ import { OrderTrackingView } from "@/components/ordering/order-tracking-view";
 import { QrInvalidView } from "@/components/ordering/qr-invalid-view";
 import { getPublicOrderByToken } from "@/services/ordering-service";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Order Status",
   description: "Track your live restaurant order status.",

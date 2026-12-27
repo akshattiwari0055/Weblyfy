@@ -1,10 +1,15 @@
 "use server";
 
 import crypto from "node:crypto";
+import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { MANAGEMENT_ROLES, OWNER_ROLES } from "@/constants/roles";
+import { MANAGEMENT_ROLES, OWNER_ROLES, ROLE_LABELS } from "@/constants/roles";
 import { requireAuthContext } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  buildStaffInvitationEmailBody,
+  sendStaffInvitationEmail,
+} from "@/services/notification-service";
 import {
   correctAttendanceSchema,
   createShiftSchema,
@@ -34,6 +39,8 @@ async function requireManagerOrg() {
 export async function inviteEmployeeAction(input: unknown): Promise<{
   success?: boolean;
   inviteUrl?: string;
+  gmailComposeUrl?: string;
+  emailSent?: boolean;
   employeeId?: string;
   error?: string;
 }> {
@@ -144,11 +151,46 @@ export async function inviteEmployeeAction(input: unknown): Promise<{
     metadata: { email: normalizedEmail, role: parsed.data.role },
   });
 
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") ?? hdrs.get("host") ?? "localhost:3000";
+  const proto = hdrs.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
+  const origin = process.env.NEXT_PUBLIC_SITE_URL?.trim() || `${proto}://${host}`;
+  const invitePath = `/staff/accept-invite?token=${rawToken}`;
+  const fullInviteUrl = `${origin.replace(/\/$/, "")}${invitePath}`;
+
+  const outletNames = ctx.outlets
+    .filter((o) => parsed.data.outletIds.includes(o.id))
+    .map((o) => o.name);
+  const roleLabel = ROLE_LABELS[parsed.data.role] ?? parsed.data.role;
+  const inviterName = ctx.profile?.full_name || ctx.email;
+
+  const emailRes = await sendStaffInvitationEmail({
+    recipientEmail: normalizedEmail,
+    recipientName: parsed.data.fullName,
+    organisationName: org.name,
+    roleLabel,
+    outletNames,
+    inviteUrl: fullInviteUrl,
+    inviterName,
+  });
+
+  const { subject, textBody } = buildStaffInvitationEmailBody({
+    recipientName: parsed.data.fullName,
+    organisationName: org.name,
+    roleLabel,
+    outletNames,
+    inviteUrl: fullInviteUrl,
+    inviterName,
+  });
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(normalizedEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(textBody)}`;
+
   revalidatePath("/dashboard/staff");
   return {
     success: true,
     employeeId: emp.id,
-    inviteUrl: `/staff/accept-invite?token=${rawToken}`,
+    inviteUrl: invitePath,
+    gmailComposeUrl,
+    emailSent: emailRes.emailSent,
   };
 }
 

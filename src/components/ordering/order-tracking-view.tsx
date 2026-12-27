@@ -36,6 +36,12 @@ export function OrderTrackingView({
 }) {
   const [order, setOrder] = React.useState<PublicOrderPayload>(initialOrder);
   const [isRefreshing, setIsRefreshing] = React.useState(false);
+  const savedQrToken = React.useSyncExternalStore(
+    () => () => {},
+    () => window.localStorage.getItem("weblyfy_last_qr_token"),
+    () => null
+  );
+  const backMenuHref = savedQrToken ? `/menu/${savedQrToken}` : null;
 
   const refreshStatus = React.useCallback(async () => {
     setIsRefreshing(true);
@@ -88,6 +94,11 @@ export function OrderTrackingView({
               </p>
             </div>
           </div>
+          {backMenuHref && (
+            <Button asChild variant="outline" size="sm" className="text-xs">
+              <Link href={backMenuHref}>Order More</Link>
+            </Button>
+          )}
 
           <Button
             type="button"

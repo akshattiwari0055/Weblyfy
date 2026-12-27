@@ -90,3 +90,117 @@ export async function dispatchNotification({
     };
   }
 }
+
+export function buildStaffInvitationEmailBody(params: {
+  recipientName: string;
+  organisationName: string;
+  roleLabel: string;
+  outletNames: string[];
+  inviteUrl: string;
+  inviterName: string;
+}) {
+  const outletText =
+    params.outletNames.length > 0
+      ? params.outletNames.join(", ")
+      : "Assigned Outlets";
+  const subject = `Official Staff Invitation: Join ${params.organisationName} on Weblyfy Restaurant OS`;
+  const textBody = [
+    `Dear ${params.recipientName},`,
+    ``,
+    `You have been invited by ${params.inviterName} to join ${params.organisationName} on Weblyfy Restaurant OS.`,
+    ``,
+    `Invitation Details:`,
+    `- Organisation: ${params.organisationName}`,
+    `- Assigned Role: ${params.roleLabel}`,
+    `- Outlet(s): ${outletText}`,
+    `- Validity: 7 days`,
+    ``,
+    `Please click the link below to verify your email and activate your staff account:`,
+    `${params.inviteUrl}`,
+    ``,
+    `If you were not expecting this invitation, you may safely ignore this email.`,
+    ``,
+    `Warm regards,`,
+    `${params.organisationName} Operations Team`,
+    `Powered by Weblyfy Restaurant OS`,
+  ].join("\n");
+
+  const htmlBody = `
+  <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F8FAFC; padding: 32px 16px; color: #111827;">
+    <div style="max-width: 560px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; overflow: hidden;">
+      <div style="background: #111827; padding: 24px 28px; color: #FFFFFF;">
+        <div style="font-size: 18px; font-weight: 700; letter-spacing: 0.04em;">WEBLYFY <span style="color: #E62E4D;">OS</span></div>
+        <div style="font-size: 12px; color: #94A3B8; margin-top: 4px;">Official Staff Onboarding Invitation</div>
+      </div>
+      <div style="padding: 28px;">
+        <p style="margin: 0 0 14px; font-size: 15px;">Dear <strong>${params.recipientName}</strong>,</p>
+        <p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #475569;">
+          <strong>${params.inviterName}</strong> has invited you to join <strong>${params.organisationName}</strong> on Weblyfy Restaurant OS.
+        </p>
+        <div style="background: #F8FAFC; border: 1px solid #E5E7EB; border-radius: 12px; padding: 16px 18px; margin-bottom: 24px; font-size: 13px;">
+          <div style="margin-bottom: 6px;"><span style="color: #64748B;">Organisation:</span> <strong>${params.organisationName}</strong></div>
+          <div style="margin-bottom: 6px;"><span style="color: #64748B;">Assigned Role:</span> <strong>${params.roleLabel}</strong></div>
+          <div><span style="color: #64748B;">Outlet(s):</span> <strong>${outletText}</strong></div>
+        </div>
+        <div style="text-align: center; margin: 24px 0;">
+          <a href="${params.inviteUrl}" style="display: inline-block; background-color: #E62E4D; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: 10px;">
+            Accept Invitation &amp; Activate Account
+          </a>
+        </div>
+        <p style="margin: 0 0 8px; font-size: 12px; color: #64748B;">
+          This invitation link is valid for <strong>7 days</strong> and is tied to your official email address.
+        </p>
+        <p style="margin: 0; font-size: 11px; color: #94A3B8; word-break: break-all;">
+          Direct link: ${params.inviteUrl}
+        </p>
+      </div>
+      <div style="border-top: 1px solid #E5E7EB; background: #F8FAFC; padding: 14px 28px; font-size: 11px; color: #64748B;">
+        Weblyfy Restaurant OS • One platform. Every table. Every order.
+      </div>
+    </div>
+  </div>`;
+
+  return { subject, textBody, htmlBody };
+}
+
+export async function sendStaffInvitationEmail(params: {
+  recipientEmail: string;
+  recipientName: string;
+  organisationName: string;
+  roleLabel: string;
+  outletNames: string[];
+  inviteUrl: string;
+  inviterName: string;
+}): Promise<{ emailSent: boolean; emailStatus: "sent" | "skipped_no_provider" | "failed" }> {
+  const { subject, textBody, htmlBody } = buildStaffInvitationEmailBody(params);
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
+
+  if (!resendKey || !fromEmail) {
+    return { emailSent: false, emailStatus: "skipped_no_provider" };
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [params.recipientEmail],
+        subject,
+        text: textBody,
+        html: htmlBody,
+      }),
+    });
+
+    return {
+      emailSent: res.ok,
+      emailStatus: res.ok ? "sent" : "failed",
+    };
+  } catch {
+    return { emailSent: false, emailStatus: "failed" };
+  }
+}

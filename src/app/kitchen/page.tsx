@@ -8,6 +8,8 @@ import {
   requireKitchenOutletContext,
 } from "@/services/kitchen-service";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Kitchen Display System",
   description: "Live kitchen order queue and station operations.",

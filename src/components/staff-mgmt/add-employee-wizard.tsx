@@ -32,6 +32,8 @@ export function AddEmployeeWizard({
   const [step, setStep] = React.useState(1);
   const [submitting, setSubmitting] = React.useState(false);
   const [inviteLink, setInviteLink] = React.useState<string | null>(null);
+  const [gmailUrl, setGmailUrl] = React.useState<string | null>(null);
+  const [emailSent, setEmailSent] = React.useState(false);
 
   // Step 1
   const [fullName, setFullName] = React.useState("");
@@ -95,7 +97,13 @@ export function AddEmployeeWizard({
         ? `${window.location.origin}${res.inviteUrl}`
         : res.inviteUrl;
     setInviteLink(fullUrl);
-    toast.success("Employee invitation created!");
+    setGmailUrl(res.gmailComposeUrl ?? null);
+    setEmailSent(Boolean(res.emailSent));
+    toast.success(
+      res.emailSent
+        ? "Official invitation email sent!"
+        : "Employee invitation created!"
+    );
   }
 
   if (inviteLink) {
@@ -104,8 +112,9 @@ export function AddEmployeeWizard({
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
         <h1 className="text-xl font-bold">Invitation Ready</h1>
         <p className="text-sm text-muted-foreground">
-          Share this secure onboarding link with <strong>{fullName}</strong> (
-          {email}). It expires in 7 days and verifies their email on acceptance.
+          {emailSent
+            ? `An official HTML invitation email has been sent to ${email}.`
+            : `Share this official onboarding link with ${fullName} (${email}) or send it directly via Gmail. It expires in 7 days.`}
         </p>
         <div className="flex items-center gap-2 rounded-xl border border-border bg-muted/40 p-3 text-left">
           <code className="flex-1 truncate text-xs">{inviteLink}</code>
@@ -121,7 +130,14 @@ export function AddEmployeeWizard({
             <Copy className="h-3.5 w-3.5" />
           </Button>
         </div>
-        <div className="flex justify-center gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
+          {gmailUrl && (
+            <Button asChild type="button">
+              <a href={gmailUrl} target="_blank" rel="noopener noreferrer">
+                Send Official Invite via Gmail
+              </a>
+            </Button>
+          )}
           <Button
             type="button"
             variant="outline"

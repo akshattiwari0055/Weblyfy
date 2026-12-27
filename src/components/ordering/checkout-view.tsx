@@ -119,6 +119,26 @@ export function CheckoutView({
       return;
     }
 
+    try {
+      const storageKey = `weblyfy_table_orders_${qrToken}`;
+      const existingRaw = window.localStorage.getItem(storageKey);
+      const existing = existingRaw
+        ? (JSON.parse(existingRaw) as Array<{ orderToken: string; orderNumber: string; placedAt: string }>)
+        : [];
+      const updated = [
+        {
+          orderToken: result.orderToken,
+          orderNumber: result.orderNumber ?? "ORDER",
+          placedAt: new Date().toISOString(),
+        },
+        ...existing.filter((o) => o.orderToken !== result.orderToken),
+      ].slice(0, 5);
+      window.localStorage.setItem(storageKey, JSON.stringify(updated));
+      window.localStorage.setItem("weblyfy_last_qr_token", qrToken);
+    } catch {
+      // Ignore storage quota errors
+    }
+
     clearCart();
     toast.success(`Order ${result.orderNumber} placed!`);
     router.replace(`/order/${result.orderToken}`);

@@ -184,7 +184,7 @@ export function KitchenStationsView({
               >
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1">
-                    <Label htmlFor="st-name" className="text-xs">
+                    <Label htmlFor="st-name" className="text-xs text-[#E2E8F0]">
                       Station Name
                     </Label>
                     <Input
@@ -197,7 +197,7 @@ export function KitchenStationsView({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label htmlFor="st-type" className="text-xs">
+                    <Label htmlFor="st-type" className="text-xs text-[#E2E8F0]">
                       Station Type
                     </Label>
                     <select
@@ -291,7 +291,7 @@ export function KitchenStationsView({
             <form onSubmit={handleSavePrefs} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="prep-target" className="text-xs">
+                  <Label htmlFor="prep-target" className="text-xs text-[#E2E8F0]">
                     Prep Target (minutes)
                   </Label>
                   <Input
@@ -306,7 +306,7 @@ export function KitchenStationsView({
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="urgent-thresh" className="text-xs">
+                  <Label htmlFor="urgent-thresh" className="text-xs text-[#E2E8F0]">
                     Urgent Alert Threshold (minutes)
                   </Label>
                   <Input

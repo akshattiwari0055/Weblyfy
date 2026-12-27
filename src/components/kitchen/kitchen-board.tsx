@@ -144,6 +144,19 @@ export function KitchenBoard({
   );
   const alertedUrgentRef = React.useRef<Set<string>>(new Set());
 
+  // Unlock browser WebAudio on first user interaction so new-order chimes play reliably
+  React.useEffect(() => {
+    const unlock = () => {
+      unlockKitchenAudio();
+    };
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
+
   // Tick every 15s for live timers & clock
   React.useEffect(() => {
     const timer = window.setInterval(() => {
@@ -152,10 +165,13 @@ export function KitchenBoard({
     return () => window.clearInterval(timer);
   }, []);
 
-  // Browser online/offline listeners + authoritative resync on reconnect
+  // Browser online/offline + focus listeners + authoritative resync
   React.useEffect(() => {
     const handleOnline = () => {
       setConnectionState("connected");
+      router.refresh();
+    };
+    const handleFocus = () => {
       router.refresh();
     };
     const handleOffline = () => {
@@ -163,9 +179,11 @@ export function KitchenBoard({
     };
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
+    window.addEventListener("focus", handleFocus);
     return () => {
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
+      window.removeEventListener("focus", handleFocus);
     };
   }, [router]);
 
@@ -210,10 +228,10 @@ export function KitchenBoard({
         }
       });
 
-    // Periodic safety resync every 30s in case a websocket frame was dropped
+    // Periodic safety resync every 5s so new orders appear promptly even if Realtime is off
     const safetySync = window.setInterval(() => {
       router.refresh();
-    }, 30000);
+    }, 5000);
 
     return () => {
       window.clearInterval(safetySync);

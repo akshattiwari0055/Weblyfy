@@ -88,6 +88,32 @@ export function CustomerMenuView({
   );
   const { items: cartItems, setItems: setCartItems, clear: clearCart } =
     useTableCart(qrToken, tableSignature);
+  const recentOrdersJson = React.useSyncExternalStore(
+    () => () => {},
+    () => window.localStorage.getItem(`weblyfy_table_orders_${qrToken}`),
+    () => null
+  );
+  const recentOrders = React.useMemo(() => {
+    if (!recentOrdersJson) return [] as Array<{ orderToken: string; orderNumber: string; placedAt: string }>;
+    try {
+      const parsed = JSON.parse(recentOrdersJson) as Array<{
+        orderToken: string;
+        orderNumber: string;
+        placedAt: string;
+      }>;
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }, [recentOrdersJson]);
+
+  React.useEffect(() => {
+    try {
+      window.localStorage.setItem("weblyfy_last_qr_token", qrToken);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [qrToken]);
 
   const [selectedMenuId, setSelectedMenuId] = React.useState<string>(
     () => menus[0]?.id ?? ""
@@ -570,6 +596,29 @@ export function CustomerMenuView({
       </header>
 
       <main className="mx-auto max-w-3xl px-4 py-5 space-y-5">
+        {/* Recent / Active Orders Retrieval Banner */}
+        {recentOrders.length > 0 && (
+          <div className="rounded-2xl border border-[#FECDD3] bg-[#FFF1F3] p-3.5 space-y-2">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#E62E4D]">
+                Your Recent Orders (Table {table.table_number})
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {recentOrders.map((ord) => (
+                <Link
+                  key={ord.orderToken}
+                  href={`/order/${ord.orderToken}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#FECDD3] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] shadow-2xs hover:border-[#E62E4D] hover:text-[#E62E4D]"
+                >
+                  <Clock className="h-3.5 w-3.5 text-[#E62E4D]" />
+                  <span>Track #{ord.orderNumber}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Closed Outlet Banner */}
         {!is_open_now && (
           <div className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-rose-900">
